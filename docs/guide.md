@@ -2,7 +2,7 @@
 
 第一次使用请从第一节开始。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
 
-[第一次编译](#第一次编译) · [填写封面和摘要](#填写封面和摘要) · [分章与目录](#分章与目录) · [插图和表格](#插图和表格) · [公式与定理](#公式与定理) · [算法与代码](#算法与代码) · [文献与脚注](#文献与脚注) · [附录与致谢](#附录与致谢) · [盲审与定稿](#盲审与定稿) · [排错](#排错)
+[第一次编译](#第一次编译) · [跟做一次完整修改](#跟做一次完整修改) · [填写封面和摘要](#填写封面和摘要) · [分章与目录](#分章与目录) · [插图和表格](#插图和表格) · [公式与定理](#公式与定理) · [算法与代码](#算法与代码) · [文献与脚注](#文献与脚注) · [附录与致谢](#附录与致谢) · [盲审与定稿](#盲审与定稿) · [排错](#排错)
 
 ## 第一次编译
 
@@ -33,6 +33,74 @@ cd thesis
 **选择入口。** 第一个参数是 `bachelor`（本科）、`master`（硕士）或 `doctor`（博士），第二个是 `blind`、`electronic` 或 `print`。只写学位会依次生成三个版本。完全省略参数生成九份论文，练习册单独编译。第一次拉取镜像较慢，后续可复用本地镜像。
 
 **日常写作。** 在 VS Code 打开整个文件夹，用内置终端执行命令，点击 `build/` 下相应 PDF 预览。若安装了 LaTeX Workshop，可用其 PDF 查看器。编译仍用本仓库脚本，单独编译 `content.tex` 缺少文档类。控制台最后应出现 `missing=0 unresolved=0` 和 `Written:`。失败时上一次的 PDF 仍可能存在。
+
+## 跟做一次完整修改
+
+这组练习使用虚构的自习室数据。先在项目副本中操作。每完成一步就编译一次，出现错误时只需检查最后一步。
+
+### 第一步，增加一章
+
+在项目包的 `chapters/pilot.tex` 中写入以下内容。使用仓库源码时，在 `example/chapters/` 下创建同名文件。
+
+~~~tex
+\chapter{试测设计}\label{ch:pilot}
+\section{观测口径}
+每次记录开放座位数和已占用座位数。临时停用的座位不计入分母。
+观测前应明确抽样单位\cite{cochran}。
+~~~
+
+在正文 `content.tex` 的绪论之后、下一章之前加入 `\input{chapters/pilot}`。在讨论中用 `第~\ref{ch:pilot}~章` 回指。确认目录多出一章，点击编号能跳转到正确位置。示例文献库已包含 cochran，文末只应有一条相应的书目。
+
+### 第二步，让公式、三线表与图共用一组数据
+
+在刚写的章节中追加以下代码。先把图表所需的 `\input{charts/style}` 加到项目包的 `content-preamble.tex`，或仓库版 `example/content.tex` 的文档环境之前，只加载一次。
+
+~~~tex
+\begin{equation}\label{eq:pilot}
+  r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
+\end{equation}
+按式~\eqref{eq:pilot}计算表~\ref{tab:pilot}的利用率，
+结果见图~\ref{fig:pilot}。
+\begin{table}[htbp]
+  \centering
+  \caption{试测结果（模拟）}\label{tab:pilot}
+  \begin{tabular}{lrrr}
+    \toprule
+    时点 & 开放座位 & 占用座位 & 利用率 \\
+    \midrule
+    09:00 & 80 & 32 & 40\% \\
+    14:00 & 80 & 56 & 70\% \\
+    19:00 & 80 & 72 & 90\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[htbp]
+  \centering\input{charts/line}
+  \caption{三个时点的座位利用率（模拟）}\label{fig:pilot}
+\end{figure}
+~~~
+
+### 第三步，修正一次观测
+
+把表中 19 点的人数从 72 改成 68，利用率从 90% 改成 85%。在 `charts/line.tex` 中把最后的坐标从 `(19,90)` 改成 `(19,85)`。图表不会互相同步。晚间与早间相差 45 个百分点。搜索正文、中英文摘要和结论中沿用旧值的句子，逐一判断是否属于这组观测。练习册与论文共用绘图文件，若需保留原图，先复制该文件并修改引入路径。
+
+### 第四步，交叉检查
+
+| 检查对象 | 合格结果 | 若有异常 |
+| --- | --- | --- |
+| 目录与交叉引用 | 新章、公式、图、表均有正确编号 | 搜索重复的标签，重新运行 latexmk |
+| 数据 | 表中 68 / 80 与图中 85% 一致 | 核对修改的是实际引用的文件 |
+| 引文 | 同一文献沿用同一编号 | 检查引用键、Biber 日志与文献库路径 |
+| 盲审 PDF | 姓名、签名、私人链接均已移除 | 同时检查图片、文件名、书签和 PDF 元数据 |
+
+在本地安装 Poppler 后，可用以下命令辅助核对。在线项目下载的 PDF 请替换为实际文件名。图片中的文字仍需逐页查看。
+
+~~~sh
+pdftotext -layout build/master-blind.pdf - | less
+pdfinfo build/master-blind.pdf
+~~~
+
+仍无法定位时，在[反馈入口](https://github.com/sysuthesis/thesis/issues/new/choose)附上用示例数据复现的步骤和首条错误，避免公开整篇论文与原始日志。
 
 ## 填写封面和摘要
 
@@ -276,6 +344,7 @@ Git 忽略 `example/private/` 和 PDF，其他正文、图片、BibTeX 数据库
 | `Cannot connect to the Docker daemon` | 启动 Docker，检查 `docker version` 的服务端和当前上下文 |
 | `Permission denied` | 确认在项目根目录；ZIP 解压后可用 `sh build-docker master blind` |
 | 找不到 `sysuthesis.cls` | 用仓库脚本编译入口。脚本会在临时目录从 `sysuthesis.dtx` 提取类文件 |
+| 提示缺少 `sysu-emblem.pdf` 或 `sysu-name-cn.pdf` | 上游类会加载 `sysuvisual` 作为后备。检查封面是否正确显示校徽或校名，再判断是否需要单独提供图片 |
 | 图片找不到 | 核对相对 `example/` 的路径和文件名大小写，避免链接到工程外的文件 |
 | `Missing character` | 查首个缺字提示，检查生僻字、特殊符号和字体，数学符号放入数学模式 |
 | `??` 或 `undefined citation` | 检查标签唯一性、引用键大小写、BibTeX 逗号与括号，以及 `\appendix` 是否保留 |

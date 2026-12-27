@@ -1,8 +1,16 @@
-# SYSUThesis General — v1.3.0-beta.1
+# SYSUThesis General — v1.3.0-beta.2
 
 Community-maintained thesis examples and formatting extensions for Sun Yat-sen University. This is an unofficial companion to Renier Tan's sysuthesis class. It provides three degree tracks, anonymous review, electronic and duplex output, and a separate typesetting workbook. Always check your department's current requirements.
 
+## Start without installing software
+
+Import sysuthesis-online.zip in Overleaf or TeXPage. Select main.tex and XeLaTeX. Switch to GB/T 7714-2015 by changing only the style in setup.tex to gb7714-2015. The writing ZIP includes the 2015 numeric and both 2025 styles.
+
 ## Compile
+
+The online ZIP also works locally. With Docker running, extract the project and run `sh build-docker.sh` beside main.tex on macOS, Linux or Docker-enabled WSL. The first run downloads the image. Open build/main.pdf. The CTAN ZIP omits this launcher and requires a TeX installation.
+
+For native compilation, install full [MacTeX](https://tug.org/mactex/mactex-download.html) or [TeX Live](https://tug.org/texlive/quickinstall.html). With a current upstream TeX Live, missing dependencies for the CTAN archive can be installed with `tlmgr install sysuthesis biblatex biber latexmk biblatex-gb7714-2015`.
 
 Use XeLaTeX, UTF-8 and a recent full TeX Live installation with sysuthesis 1.1.0 (2026-12-15) or newer, its sysuvisual package, Chinese fonts, latexmk and BibLaTeX/Biber with gb7714-2025.bbx and .cbx. The online archive bundles the tested upstream sources and generated class files. The CTAN archive requires the separate upstream installation.
 
@@ -16,11 +24,11 @@ Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind
 
 Dependencies include ctex, fontspec, unicode-math, etoolbox, booktabs, biblatex-gb7714-2015 (including 2025 styles or install the four 2025 files separately), listings, keytheorems, pdfpages, subcaption, longtable, algorithm2e, TikZ and PGFPlots. The class selects system fonts or substitutes depending on the environment. Only XeLaTeX is supported here.
 
-The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb7714-2015 or gb7714-2025ay if required. The online archive includes four unmodified styles by Hu Zhenzhen (LPPL 1.3c or later). See https://github.com/hushidong/biblatex-gb7714-2025 for the sources.
+The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb7714-2015 or gb7714-2025ay if required. The online archive includes six unmodified style files by Hu Zhenzhen (LPPL 1.3c or later). See https://github.com/hushidong/biblatex-gb7714-2025 for the sources.
 
 ## License and maintenance
 
-Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep charts/ next to the manual source. The manual uses fvextra to show the same source it compiles for each figure.
+Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/ and charts/ next to the manual source. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
 
 The upstream class and sysuvisual are maintained by Renier Tan, copyright 2024–2026, LPPL 1.3c or later. https://ctan.org/pkg/sysuthesis · https://github.com/irenier/sysuthesis
 

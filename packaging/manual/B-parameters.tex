@@ -1,0 +1,25 @@
+\topic{通用版公开配置项}
+本表列出发行包示例使用的写作参数。星号表示对应的英文字段。文档类的其他低层选项请查上游说明。先修改已有值，再编译核对。
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 参数 & 含义与取值\\\midrule
+\multicolumn{2}{@{}l}{\heiti 主文件 main.tex}\\
+\file{DegreeName} & \file{bachelor}、\file{master}、\file{doctor}。\\
+\file{OutputMode} & \file{electronic}、\file{blind}、\file{print}、\file{guide}。\\
+\multicolumn{2}{@{}l}{\heiti 公共配置 setup.tex}\\
+\file{title}、\file{title*} & 中英文题名，避免将姓名和单位写进题名。\\
+\file{major}、\file{major*} & 专业的中英文名称。\\
+\file{keywords}、\file{keywords*} & 用英文逗号分隔，整体放在花括号里。\\
+\file{backend} & 本项目采用 \file{biblatex}，由 Biber 处理。\\
+\file{resource} & 默认 \file{references.bib}，改名后更新路径。\\
+\file{style} & \file{gb7714-2025}、\file{gb7714-2015} 或 \file{gb7714-2025ay}。\\
+\multicolumn{2}{@{}l}{\heiti 非盲审身份配置 private/identity.tex}\\
+\file{author}、\file{author*} & 中英文姓名。\\
+\file{student-id} & 学号，保留开头的零。\\
+\file{department}、\file{department*} & 院系的中英文全称。\\
+\file{supervisors}、\file{supervisors*} & 导师姓名与职称，顺序以备案信息为准。\\
+\file{date} & 按年、月、日填写，例如 \file{2026/06/01}。\\
+\file{secret-level}、\file{thesis-code} & 按正式材料填写密级与编号。\\
+\bottomrule
+\end{tabularx}
+\sub{哪些变量不用改}
+\file{BodyFile} 由入口根据输出模式选择。学位分支和匿名标志由宏包或主文件设置。不要为了隐藏姓名把所有作者字段永久清空，保留身份副本并切换到盲审模式。

@@ -12,7 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 IMAGE = os.getenv("SYSU_TEX_IMAGE", "ghcr.io/sysuthesis/texlive:debian13")
 UPSTREAM_SHA256 = "676ab54766531a6573374443d4614700af32df23ab40f928f7e445a379c2b9d1"
-STYLES = [f"gb7714-2025{suffix}.{ext}" for suffix in ("", "ay") for ext in ("bbx", "cbx")]
+STYLES = [f"gb7714-{style}.{ext}" for style in ("2015", "2025", "2025ay")
+          for ext in ("bbx", "cbx")]
+MANUAL_FILES = [f"manual/{name}.tex" for name in """
+    cover 01-overview 02-environment 03-editors 04-basics 05-project
+    06-typography 07-settings 08-structure 09-writing 10-references 11-floats
+    12-mathematics 13-charts 14-requirements 15-submission A-commands
+    B-parameters C-faq D-dependencies E-migration F-community G-tools
+""".split()]
 CHARTS = "bars box errorbars flow gallery gantt heatmap histogram interval line pie scatter style tree"
 FILES = ["sysuthesis-general.sty", "setup.tex", "identity.tex", "references.bib"]
 FILES += [f"chapters/{s}.tex" for s in ("bounds", "fieldwork", "weights")]
@@ -77,6 +84,10 @@ def build(ref):
         for chart in CHARTS.split():
             path = f"charts/{chart}.tex"
             (work / path).write_bytes(common[path])
+        chapters = {path: read("packaging/" + path) for path in MANUAL_FILES}
+        (work / "manual").mkdir()
+        for path, data in chapters.items():
+            (work / path).write_bytes(data)
         manual = "sysuthesis-manual"
         (work / (manual + ".tex")).write_bytes(read("packaging/" + manual + ".tex"))
         docker("sh", "-ec", """
@@ -85,7 +96,7 @@ def build(ref):
           latexmk -norc -silent -xelatex -no-shell-escape -halt-on-error sysuthesis-manual.tex
           ! grep -E 'Missing character:|Overfull|undefined references' sysuthesis-manual.log
         """, mounts=[(work, "/work")])
-        ctan = dict(common)
+        ctan = {**common, **chapters}
         for ext in ("tex", "pdf"):
             filename = manual + "." + ext
             ctan[filename] = (work / filename).read_bytes()
@@ -93,6 +104,7 @@ def build(ref):
         write_zip(BUILD / "sysuthesis-general.zip", ctan, "sysuthesis-general/")
 
         online = dict(common)
+        online["build-docker.sh"] = read("packaging/build-docker.sh")
         for name in ("sysuthesis.cls", "sysuvisual.sty"):
             online[name] = (work / name).read_bytes()
         online["upstream/sysuthesis.dtx"] = dtx

@@ -1,0 +1,25 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{SYSUThesis General 使用手册}{cover}
+{\color{pine}\sffamily\bfseries SYSUThesis General\hfill v1.3.0-beta.2\par}
+{\color{pine}\hrule height 1.5pt}
+\vspace*{18mm}
+{\color{pine}\heiti\zihao{3}中山大学本硕博论文模板\par}
+{\color{ink}\heiti\zihao{0}使用手册\par}
+{\large 从第一份中文 PDF 到交稿\par}
+\vspace{9mm}
+\begin{tikzpicture}[x=.01\linewidth,y=1cm]
+\fill[pine!5] (0,0) rectangle (99,4.6);
+\foreach \x/\y/\h in {7/0.6/2,16/0.6/3,25/0.6/1.2,34/0.6/2.5}{
+  \fill[pine!24] (\x,\y) rectangle ++(6,\h);}
+\draw[pine,very thick] (10,2.6)--(19,3.6)--(28,1.8)--(37,3.1);
+\foreach \x/\y in {10/2.6,19/3.6,28/1.8,37/3.1}\fill[pine] (\x,\y) circle (2pt);
+\foreach \y/\w in {3.6/32,3.0/40,2.4/28,1.8/36,1.2/23}{
+  \draw[ink!55,line width=1.4pt] (52,\y)--++(\w,0);}
+\end{tikzpicture}
+\vspace{6mm}
+\sub{第一次使用，从这里开始}
+\href{\projecturl}{下载本版内置项目包 sysuthesis-online.zip}，将 ZIP 直接导入 Overleaf 或 TeXPage，选 \file{main.tex} 和 XeLaTeX。先编译原样示例，再修改自己的信息。使用在线编辑器无需在电脑上安装 TeX。
+\tryit{院系要求 2015 版？}{打开 \file{setup.tex}，把 \file{style=gb7714-2025} 改为 \file{style=gb7714-2015}，重新编译。项目包已带齐样式。}
+\vfill
+{\small\color{ink}校友社区维护的非官方通用版\quad / \quad 提交前请核对本院当届通知\par}
+\href{https://github.com/sysuthesis/thesis}{github.com/sysuthesis/thesis}

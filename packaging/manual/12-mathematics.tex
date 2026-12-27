@@ -1,0 +1,89 @@
+\topic{多行推导与矩阵}
+\sub{让等号对齐}
+把多行推导放进同一个编号公式，使用对齐标记标出各行共同的等号。按以下写法，两行只有一个编号。
+\begin{latexblock}
+\begin{equation}\label{eq:weighted}
+  \begin{aligned}
+    r &= \frac{n_1+n_2}{N_1+N_2}\\
+      &= \frac{72+20}{80+40}
+       = \frac{23}{30}.
+  \end{aligned}
+\end{equation}
+\end{latexblock}
+\begin{equation}\tag{1}
+\begin{aligned}
+ r &= \frac{n_1+n_2}{N_1+N_2}\\
+   &= \frac{72+20}{80+40}=\frac{23}{30}.
+\end{aligned}
+\end{equation}
+两室容量不同，合计利用率要先合并人数和容量。这与直接平均两个房间的利用率不同。
+\sub{同一组数排成矩阵}
+\begin{latexblock}
+\[
+  X=\begin{bmatrix}
+    72 & 20\\
+    68 & 22\\
+    76 & 18
+  \end{bmatrix}
+\]
+\end{latexblock}
+\[
+ X=\begin{bmatrix}72&20\\68&22\\76&18\end{bmatrix}
+\]
+行代表日期，列代表教室。需要圆括号时，把首尾两处 \file{bmatrix} 改成 \file{pmatrix}。矩阵中的列分隔符和换行命令与表格相似。
+\topic{定义定理并写出证明}
+练习册已使用 \file{keytheorems}。将定理移入论文前，检查导言区是否已加载该宏包以及是否已有同名环境。以下以新环境名避免和示例冲突。
+\begin{latexblock}
+\usepackage{keytheorems}
+\newkeytheorem{occupancy}[name=命题]
+\end{latexblock}
+把以下内容放在正文中。若工程已加载宏包，只需补上环境定义一次。
+\begin{latexblock}
+\begin{occupancy}\label{prop:bound}
+若 $N>0$ 且 $0\le n\le N$，则 $0\le n/N\le1$。
+\end{occupancy}
+\begin{proof}
+不等式各项除以正数 $N$，不等号方向保持不变。
+\end{proof}
+根据命题~\ref{prop:bound}，利用率不能大于一。
+\end{latexblock}
+\sub{排印示意}
+{\heiti 命题 1}\quad 若 $N>0$ 且 $0\le n\le N$，则 $0\le n/N\le1$。\par
+{\kaishu 证明}\quad 不等式各项除以正数 $N$，不等号方向保持不变。\hfill$\square$\par
+根据命题 1，利用率不能大于一。
+\sub{如何判断方框是不是缺字}
+证明末尾右侧的小空方框是证毕符号。若正文中的姓名、标点或数学符号变成方框，才需要检查日志中的缺字提示和当前字体。
+\tryit{检查条件}{设开放座位数为零，原式就没有定义。不要为计算方便把缺失观测直接写成零利用率。}
+\topic{算法步骤与可运行的代码}
+算法环境适合说明输入、判断和返回值。在导言区加载 \verb|\usepackage[ruled]{algorithm2e}|，在正文中插入以下片段。
+\begin{latexblock}
+\begin{algorithm}[htbp]
+  \caption{计算单次利用率}\label{alg:usage}
+  \KwIn{占用数 $n$，可用数 $N$}
+  \KwOut{利用率或无效标记}
+  \If{$N\le0$ 或 $n<0$ 或 $n>N$}{\Return 无效\;}
+  \Return $n/N$\;
+\end{algorithm}
+\end{latexblock}
+\sub{在附录列出对应的 Python 实现}
+论文示例已加载 \file{listings}。将以下环境放进正文，使用等宽字体和自动折行。代码作为文本排印，编译论文不会运行其中的程序。
+\begin{latexblock}
+\begin{lstlisting}[language=Python,breaklines=true]
+def occupancy(n, total):
+    if total <= 0 or not 0 <= n <= total:
+        return None
+    return n / total
+
+print(occupancy(72, 80))
+\end{lstlisting}
+\end{latexblock}
+\sub{用边界值核对两种写法}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule 输入 & 返回 & 解释\\\midrule
+(72, 80) & 0.9 & 转成百分数为 90\%。\\
+(0, 80) & 0 & 有开放座位，暂时无人使用。\\
+(0, 0) & None & 分母为零，结果无定义。\\
+(81, 80) & None & 占用数超过容量，需要复核。\\
+\bottomrule
+\end{tabularx}
+\tryit{完整示例}{查看练习册里的算法和程序清单。引用算法时，把标签放在算法标题之后，再用交叉引用命令调用。}

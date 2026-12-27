@@ -141,8 +141,8 @@ jobs:
             echo "::error::Unsupported release tag"
             exit 1
           fi
-          if [[ "$TAG" == v1.3.0-beta.1 ]]; then
-            intro+=$'\n\n本次更新将使用手册扩展至 28 页，逐页对照十二种图表的实际成图与完整绘图源码，增加字体字号、标题层级、引用脚注、段落与分页示范，加入书签、分章练习、公式与三线表、可编辑折线图、跨页长表、引用示范和交稿检查。欢迎通过[反馈表单](https://github.com/sysuthesis/thesis/issues/new/choose)报告问题。\n\n'
+          if [[ "$TAG" == v1.3.0-beta.2 ]]; then
+            intro+=$'\n\n本版新增 64 页使用手册，分五篇十五章、七个附录。内含 LaTeX 入门、项目文件结构、十二种图表与源码对照、Zotero、版式速查、院系规范核对和开发工具指南。\n\n**无需在电脑上安装 TeX**，把 sysuthesis-online.zip 导入在线编辑器即可。项目包已含 2015 顺序编码及两种 2025 文献样式。院系指定 2015 时，将 setup.tex 中的 style 改成 gb7714-2015 并重新编译。已有 Docker 的用户可解压后执行 sh build-docker.sh。\n\n'
           fi
           gh release create "${flags[@]}" \
             --title "SYSUThesis $TAG · 中山大学本硕博论文模板（通用版）" \

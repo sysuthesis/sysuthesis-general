@@ -1,0 +1,41 @@
+\topic{从第一条日志定位问题}
+\sub{编译失败时，先找第一条错误}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 日志提示 & 优先检查\\\midrule
+\file{Undefined control sequence} & 命令拼写、反斜杠、所需宏包。\\
+\file{Missing \$ inserted} & 普通文字里是否有未转义的下划线，或公式少了一个美元符号。\\
+\file{Runaway argument?} & 上几行是否缺少右花括号，或被百分号注释掉。\\
+\file{File ... not found} & 文件名、大小写和相对主文件的路径。\\
+\bottomrule
+\end{tabularx}
+每次只改一处，再保存编译。修复第一条错误后，后面由它引起的报错往往会一起消失。
+\sub{故障定位}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+症状 & 检查方法\\\midrule
+类或样式找不到 & 确认上传的是在线项目包，主文件与类文件同级。本地用第~\pageref{deps}~页的命令检查依赖。\\
+引文仍为问号 & 检查键名与大小写、Biber 日志和文献表位置。切换引擎后从头编译。\\
+编译超时 & 先用盲审模式检查正文。将复杂绘图分开测试，缩小过大的图片。\\
+前五页未替换 & 检查学位、输出模式、扫描件路径、文件名大小写与页数。\\
+\bottomrule
+\end{tabularx}
+\topic{定位文献错误和旧缓存}
+\sub{只有一条文献显示问号}
+核对引用键的大小写，检查 \file{references.bib} 中该条记录及其前一条的逗号和右花括号。在副本中只引用 \file{cochran}，若示例键正常，可把范围缩小到新条目。
+\sub{整篇文献都没有生成}
+查看第一轮 XeLaTeX 是否已经报错，确认没有误删附录入口。在线编辑器先选择从头编译，Docker 脚本每次在临时目录重建。使用原生编译时在主文件目录依次执行以下命令。
+\begin{shellblock}
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
+\end{shellblock}
+第二行接收主文件名，不带扩展名。先查看 \file{main.blg} 的第一处错误。若使用的是仓库学位入口，请按实际文件名替换。
+\sub{提示找不到 2015 样式}
+检查是否使用了本版的内置项目包，确认下列文件与 \file{main.tex} 同级。只改设置，不需要下载其他宏包。旧版项目可按附录 E 迁移。
+\begin{treeblock}
+gb7714-2015.bbx    文末书目样式
+gb7714-2015.cbx    正文引用样式
+\end{treeblock}
+\sub{换了样式，但 PDF 看起来没变}
+两套顺序编码样式都可能显示同一个编号。查看日志中加载的文件名，再对照文末条目的著录格式。切换样式不会自动补全作者、出版年、访问日期等缺失信息。

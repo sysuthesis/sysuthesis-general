@@ -1,0 +1,51 @@
+\topic{切换学位，填写自己的论文}\label{writing}
+打开项目包的 \file{main.tex}，只需先改开头两行。下面是硕士盲审稿的设置。
+\begin{latexblock}
+\def\DegreeName{master}
+\def\OutputMode{blind}
+\end{latexblock}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+参数 & 可选值与用途\\\midrule
+\file{DegreeName} & \file{bachelor} 本科、\file{master} 硕士、\file{doctor} 博士。\\
+\file{OutputMode} & \file{electronic} 电子提交、\file{blind} 盲审、\file{print} 双面印刷、\file{guide} 排版练习册。练习册不读取个人信息，忽略学位选择。\\
+\bottomrule
+\end{tabularx}
+
+\sub{按顺序替换示例}
+1.\quad 在 \file{setup.tex} 修改中英文题名、专业和关键词。把 \file{identity.tex} 复制为 \file{private/identity.tex}，在副本中修改院系、姓名、学号、导师、日期与论文编号。缺少副本时会用示例身份。
+
+2.\quad 在 \file{content.tex} 填写双语摘要、章节、附录和致谢。项目包已在主文件中提供文档环境。新增章节可放入 \file{chapters/}，在正文中用下列方式插入。
+\begin{latexblock}
+\input{chapters/method}
+\end{latexblock}
+3.\quad 在 \file{references.bib} 加入真实文献，正文使用相同的引用键。图题放在图下方，表题放在表上方，标签紧跟标题。
+
+\sub{改完后检查}
+在电子版中核对身份是否正确，再切换到盲审稿，检查正文和图片是否泄漏身份。练习册模式会忽略所选学位。
+\sub{把同一篇论文导出两次}
+先编译上方的硕士盲审配置，下载或另存为 \file{review.pdf}。随后只把第二行改为下面的配置。
+\begin{latexblock}
+\def\OutputMode{electronic}
+\end{latexblock}
+重新编译并另存为 \file{final-check.pdf}。两次生成的默认文件名相同，第二次会更新第一次的输出。不要把旧文件当作定稿。
+\topic{安全地填写姓名、导师与日期}
+\sub{第一步：建立自己的身份文件}
+在 \file{main.tex} 旁新建 \file{private/}，将根目录的 \file{identity.tex} 复制进去。打开副本，修改已有的字段。以下值均为虚构示例。
+\begin{latexblock}
+\sysusetup[info]{
+  author = {示例同学}, author* = {Example Student},
+  student-id = {00000000},
+  department = {数学学院},
+  department* = {School of Mathematics},
+  supervisors = {示例导师~教授},
+  supervisors* = {Prof.~Example},
+  date = {2026/06/01},
+  secret-level = {公开}, thesis-code = {00000000}
+}
+\end{latexblock}
+\sub{第二步：保持中英文一致}
+英文姓名和院系名按学籍或院系提供的正式写法填写。不要把学号当作数值处理。日期、保密级别和论文编号要与实际审批材料核对。
+\sub{第三步：核对读取结果}
+先生成电子稿。如果仍显示“示例同学”，检查文件位置和扩展名，尤其是 Windows 隐藏扩展名后的 \file{identity.tex.txt}。若生成的是盲审稿，就不会读取身份副本。
+\tryit{文件夹名不能保护隐私}{任何能够读取项目的协作者都可能读到该目录。共享源码前另做一份脱敏副本，检查压缩包清单和历史版本。}

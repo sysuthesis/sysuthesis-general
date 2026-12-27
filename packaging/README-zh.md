@@ -2,6 +2,16 @@
 
 本项目由校友社区独立维护。请根据本人院系当届通知检查版式、参考文献和匿名要求。本文档与配套扩展采用 LPPL 1.3c 或后续版本，文档类由 Renier Tan 维护。
 
+## 直接在浏览器写作
+
+将 sysuthesis-online.zip 整包导入 Overleaf 或 TeXPage，选 main.tex 和 XeLaTeX 后编译。默认使用 2025 顺序编码制。若院系要求 2015，打开 setup.tex，将 `style=gb7714-2025` 改为 `style=gb7714-2015`，重新编译即可。三种样式已经随项目提供。
+
+## 选择编译环境
+
+- 项目包（sysuthesis-online.zip）可在本地使用。已内置 sysuthesis.cls、sysuvisual.sty、2015 顺序编码及两种 2025 样式。解压后，在 main.tex 所在目录运行 `sh build-docker.sh`，打开 build/main.pdf。需先启动 Docker，首次下载镜像需联网。支持 macOS、Linux 和已接入 Docker 的 Windows WSL。
+- 不用 Docker 时，安装完整版 [MacTeX](https://tug.org/mactex/mactex-download.html) 或 [TeX Live](https://tug.org/texlive/quickinstall.html)。重开终端，在 main.tex 所在目录运行 `latexmk -xelatex -no-shell-escape main.tex`，打开 main.pdf。
+- CTAN 格式包（sysuthesis-general.zip）另需上游依赖。使用当年度官方 TeX Live 时可运行 `tlmgr install sysuthesis biblatex biber latexmk biblatex-gb7714-2015`。已装旧版时参阅手册附录 D。Linux 发行版管理的 TeX 请用系统包管理器维护。
+
 ## 开始使用
 
 1. 在线项目包直接上传 ZIP，保留根目录 main.tex，选 XeLaTeX，开启自动文献编译。使用 CTAN 源码包时先安装上游 sysuthesis 1.1.0 及文献样式，进入 main.tex 所在目录执行 `latexmk -xelatex -no-shell-escape main.tex`。

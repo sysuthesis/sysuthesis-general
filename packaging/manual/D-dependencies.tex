@@ -1,0 +1,26 @@
+\topic{手动安装和依赖检查}\label{deps}
+\sub{已经有 TeX Live}
+在有 \file{main.tex} 的目录打开终端。先检查编译程序，再查项目文件。前三条命令应显示版本，后面每条应显示文件路径。
+\begin{shellblock}
+xelatex --version
+latexmk -v
+biber --version
+kpsewhich biblatex.sty
+kpsewhich sysuthesis.cls
+kpsewhich sysuvisual.sty
+kpsewhich gb7714-2025.bbx
+kpsewhich gb7714-2025.cbx
+\end{shellblock}
+如果路径以 \file{./} 开头，说明当前目录已提供该文件。使用在线项目包时，这是预期结果。检查系统安装时，请在不含项目文件的空目录再查一次。
+\sub{使用 CTAN 格式包时补装}
+\file{sysuthesis-general.zip} 单独发行扩展，依赖上游文档类。使用当年度的官方 TeX Live 或 MacTeX，在有安装权限的终端执行
+\begin{shellblock}
+tlmgr install sysuthesis biblatex biber latexmk
+tlmgr install biblatex-gb7714-2015
+\end{shellblock}
+\file{sysuthesis} 提供文档类和配套的 \file{sysuvisual}，需要 1.1.0 或更新版。文献宏包沿用 2015 的包名，新版本也提供 2025 样式。若已安装旧版，可在同一年度仓库内更新，再运行上面的检查。
+\begin{shellblock}
+tlmgr update sysuthesis biblatex biber biblatex-gb7714-2015
+\end{shellblock}
+\sub{仍然缺少文件}
+系统包管理器安装的 TeX 请用原包管理器维护。若年份不兼容或没有安装权限，可直接使用第~\pageref{start}~页的内置项目包和 Docker。切换项目时，先在新目录编译公开示例，再迁移正文，避免覆盖自己的论文。

@@ -1,0 +1,67 @@
+\topic{按任务选择工具}
+浏览器写作、文献整理、绘图和模板开发可以分开选择。表中列的是备选工具，只选能解决眼前问题的一项即可。
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 任务 & 推荐起点与替代选择\\\midrule
+不装软件就写作 & \href{https://www.overleaf.com/}{Overleaf} 或 \href{https://www.texpage.com/}{TeXPage}。上传内置 ZIP，平台承担编译。已有在线平台账号时可先沿用。\\
+本地写作与预览 & \href{https://code.visualstudio.com/}{VS Code} 配合 \href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}{LaTeX Workshop}，或使用 \href{https://www.texstudio.org/}{TeXstudio}。编辑器仍需能调用编译环境。\\
+复现仓库版式 & 已有 Docker 可直接使用项目脚本，无需单独管理 TeX 宏包。\\
+原生 TeX 环境 & Windows、Linux 可选 TeX Live，macOS 可选 MacTeX。已有 MiKTeX 时先检查所需类、字体与 Biber 版本。\\
+整理参考文献 & 直接编辑 \file{references.bib} 即可。资料多时可用 \href{https://www.zotero.org/}{Zotero} 或 \href{https://www.jabref.org/}{JabRef} 管理，先导出一条测试。\\
+绘图 & 先用项目自带的 TikZ 和 PGFPlots 示例。已有外部图可用 PDF 或 PNG 插入。需要手工改矢量图时可选 Inkscape。\\
+检查 PDF & 先用阅读器搜索文字和查看文档属性。批量核验可用 Poppler 和 qpdf。\\
+管理版本 & 个人练习可按日期保存副本。多人协作时可用 Git 记录修改，真实资料仅存放在受信任的私有空间。\\
+\bottomrule
+\end{tabularx}
+\sub{最少需要什么}
+只想开始写作时，浏览器和内置项目包已经够用。已有本地工具时，先用原样示例试编译一次。若不能正常输出，再按下页分层检查。
+\topic{编辑器、编译环境和辅助工具的分工}
+\begin{treeblock}
+VS Code / TeXstudio     编辑与预览
+  latexmk               调度编译次数
+    XeLaTeX             排版正文，生成文献请求
+    Biber               读取文献库，处理排序与条目
+    XeLaTeX             回填目录、交叉引用和文献
+  PDF                   核对版式与跳转
+\end{treeblock}
+在线写作时平台执行中间环节。本地 Docker 模式由镜像提供相应程序，宿主机查不到 \file{xelatex} 并不代表容器内缺少它。
+\sub{按现象判断哪一层出了问题}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 现象 & 下一步\\\midrule
+终端成功，编辑器失败 & 确认编辑器打开的是项目根目录，检查配方、工作目录和 PATH。不要同时启用两套自动构建。\\
+PDF 已更新，预览仍旧 & 查看预览文件的实际路径。Docker 与原生命令的输出目录不同。\\
+正文正常，文献失败 & 核对引用键、样式名和 Biber 日志，确认项目保留了文献表入口。\\
+同源文件分页不同 & 比较字体和引擎版本。尽量用同一个环境完成最终校对与提交。\\
+\bottomrule
+\end{tabularx}
+\sub{记录一次可复现的环境}
+原生用户可记录以下命令的版本信息。Docker 用户记录脚本使用的镜像标识，在线用户记录平台项目的编译器和可见的 TeX Live 年份。
+\begin{shellblock}
+xelatex --version
+latexmk -v
+biber --version
+\end{shellblock}
+\topic{模板维护者的开发环境}
+本页适用于从 GitHub 克隆源码的贡献者。日常论文写作可跳过。准备 Git、Python 3、Docker、Poppler 和 qpdf，进入仓库根目录。先用原样模拟数据运行测试。
+\sub{验证一个学位，再跑完整示例}
+\begin{shellblock}
+sh build-docker master blind
+sh build-docker
+python3 tests/check.py
+sh tests/front.sh
+sh build-docker guide
+\end{shellblock}
+回归测试以公开示例的题名、页数、匿名字段和模拟数据为基准。学生改过的论文可能不符合这些断言。签字页替换测试只用模拟页面。
+\sub{重建发行包}
+修改手册后，将相关文件提交在自己的本地分支。打包工具读取 Git 提交中的文件，工作区未提交的修改不会自动进入压缩包。
+\begin{shellblock}
+python3 scripts/bundles.py --ref HEAD
+python3 scripts/check_bundles.py online
+python3 scripts/check_bundles.py ctan
+\end{shellblock}
+在 \file{build/} 核对手册、两个 ZIP 和各自的清单。抽查嵌入的手册是否与独立 PDF 一致。修改图片时应同时检查手册和练习册。
+\sub{只编译手册}
+解压同版本 CTAN 格式包，进入带有手册源文件的目录，保留 \file{manual/} 和 \file{charts/} 两个子目录。
+\begin{shellblock}
+latexmk -xelatex -no-shell-escape sysuthesis-manual.tex
+\end{shellblock}
+\tryit{发布边界}{普通分支和合并请求用于验证。仓库维护者推送版本标签会触发发布，测试本地修改不需要创建远程标签。}

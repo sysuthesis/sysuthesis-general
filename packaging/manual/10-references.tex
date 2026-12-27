@@ -1,0 +1,79 @@
+\topic{按院系要求切换文献样式}\label{styles}
+\sub{在 setup.tex 中切换文献样式}
+本硕博统一采用 BibLaTeX 与 Biber。默认采用 GB/T 7714-2025 数字顺序制。若学院仍指定 2015 版，请按要求切换。保留一处文献设置，修改其中的 \file{style}。
+\begin{latexblock}
+\sysusetup[bib]{
+  backend=biblatex,
+  resource=references.bib,
+  style=gb7714-2025
+}
+\end{latexblock}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+样式名 & 使用场景\\\midrule
+\file{gb7714-2025} & 2025 版数字顺序制，正文按编号引用。\\
+\file{gb7714-2015} & 院系要求 2015 版时使用。项目包已内置，改一处即可。\\
+\file{gb7714-2025ay} & 2025 版著者与出版年制。请确认专业允许。\\
+\bottomrule
+\end{tabularx}
+
+用 \verb|\cite{cochran}| 引用示例图书。多个条目的键以英文逗号隔开。作者之间用 \file{and}。请保留 \verb|\appendix|，文档类在这里输出文献表。不要再手写第二份文献表。
+
+\sub{直接切换到 2015 版}
+在现有的 \file{setup.tex} 中仅替换样式名。改完后的完整设置如下。
+\begin{latexblock}
+\sysusetup[bib]{backend=biblatex,resource=references.bib,
+  style=gb7714-2015}
+\end{latexblock}
+正文里的引用键和文献库都保持原样。重新编译，查看文末参考文献。两种顺序编码制的正文标记可能相同，可在编译日志里搜索 \file{gb7714-2015.bbx} 确认切换成功。
+\tryit{旧项目}{下载本版写作 ZIP 后先试编译，再迁移自己的内容。无需自己去查找和安装各个样式文件。}
+\topic{从一条文献到整篇论文的引用}
+\sub{先用已有条目做一次实验}
+打开 \file{references.bib}。下面是示例库中已有的图书条目，保留一份即可。第一行的 \file{cochran} 是引用键。标题中的英文大小写、作者顺序和版次应与实际使用的版本一致。
+\begin{bibblock}
+@book{cochran,
+  author = {Cochran, William G.},
+  title = {Sampling Techniques},
+  edition = {3},
+  address = {New York},
+  publisher = {Wiley},
+  year = {1977}
+}
+\end{bibblock}
+在绪论里写下这两句，然后查看正文标记与文末文献表。
+\begin{latexblock}
+观测前应明确抽样单位\cite{cochran}。
+抽样设计可参考两本教材\cite{cochran,lohr}。
+\end{latexblock}
+使用顺序编码制时，同一本书两次出现应沿用同一编号。第二次引用还包含另一位作者的书。不要直接输入方括号和数字，增删条目后它们不会自动调整。
+\sub{加入自己的来源}
+从文献管理工具导出 BibLaTeX，先合并一条并检查编译结果。对期刊论文核对期刊名、年份、卷期、页码与 DOI，对网页记录访问日期。多位作者之间用 \file{and}，机构整体作作者时可用双层花括号保护名称。
+\begin{bibblock}
+author = {{Example Research Group}},
+\end{bibblock}
+\sub{引用不显示时}
+先核对引用键和花括号。只有一条失败时，在 \file{main.blg} 搜索该键。所有引用都失败时，先检查第一次 XeLaTeX 是否成功生成 \file{main.bcf}，再按附录 C 的顺序运行 Biber 和后续编译。
+
+\topic{从 Zotero 导出文献到项目}
+已有 \file{references.bib} 就可以直接编辑。文献很多时，可用 Zotero 统一整理作者、出版信息和引用键。此路径可选。
+\sub{一、先导出一条测试记录}
+在 Zotero 选中一条已核对的记录，从导出条目操作中选择 BibLaTeX，保存为 UTF-8 编码的 \file{trial.bib}。不需要导出附件。打开文件，找到左花括号与第一个逗号之间的键。
+\begin{bibblock}
+@book{lohr,
+  author = {Lohr, Sharon L.},
+  title = {Sampling: Design and Analysis},
+  edition = {2},
+  publisher = {Brooks/Cole},
+  address = {Boston},
+  year = {2010}
+}
+\end{bibblock}
+示例库已有这条书目。上面的键是 \file{lohr}。你导出的键可能完全不同，引用时应照抄自己文件中的键。
+\sub{二、合并并验证}
+把测试条目复制到 \file{references.bib} 并排除重复项。在正文加入引用命令，重新编译。核对文末作者顺序、版次、出版地、年份和正文编号。
+\begin{latexblock}
+抽样设计可参考相关教材\cite{lohr}。
+\end{latexblock}
+\sub{三、批量维护}
+为论文建立独立文献集合。每次重新导出前保留备份，先比较条目键和字段变化，再替换文献库。项目中手动修改的条目应同步回管理器，防止下一次导出覆盖。
+\tryit{共享前}{检查导出文件中的本机路径、附件链接、个人备注和内部网址。公开项目只保留已获授权的公开元数据。}

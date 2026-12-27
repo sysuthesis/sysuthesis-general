@@ -3,13 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
 import hashlib
+import json
 import os
 import shutil
 import subprocess
 import tempfile
 from zipfile import ZipFile
 
-from bundles import ROOT, BUILD, FILES, STYLES, UPSTREAM_SHA256, docker
+from bundles import ROOT, BUILD, FILES, MANUAL_FILES, STYLES, UPSTREAM_SHA256, docker
 
 MODES = [(d, m) for d in ("bachelor", "master", "doctor")
          for m in ("blind", "electronic", "print")] + [("bachelor", "guide")]
@@ -33,7 +34,7 @@ def install(tree, source):
         xetex -interaction=nonstopmode -no-shell-escape -halt-on-error sysuthesis.dtx
         cp sysuthesis.cls sysuvisual.sty /texmf/tex/latex/sysuthesis/
         cd /
-        for file in sysuthesis.cls sysuvisual.sty gb7714-2025.bbx gb7714-2025.cbx; do
+        for file in sysuthesis.cls sysuvisual.sty gb7714-2015.bbx gb7714-2015.cbx gb7714-2025.bbx gb7714-2025.cbx; do
             path=$(kpsewhich "$file")
             echo "$file -> $path"
             test "$path" = "/texmf/tex/latex/sysuthesis/$file"
@@ -43,16 +44,41 @@ def install(tree, source):
         env=["TEXMFHOME=/texmf"])
 
 
+def check_manual(pdf):
+    subprocess.run(["qpdf", "--check", pdf], check=True)
+    doc = json.loads(subprocess.check_output(["qpdf", "--json", pdf]))
+    parts = doc["outlines"][2:]
+    require([len(p["kids"]) for p in parts] == [3, 3, 4, 3, 2, 7], "manual chapters")
+    topics = [t for p in parts for c in p["kids"] for t in c["kids"]]
+    require([t["destpageposfrom1"] for t in topics] == list(range(4, len(doc["pages"]) + 1)),
+            "manual pagination or bookmark targets")
+    require("开发环境" in parts[-1]["kids"][-1]["title"], "tools appendix")
+
+    def resolve(ref):
+        return doc["qpdf"][1]["obj:" + ref]["value"] if isinstance(ref, str) else ref
+
+    def links(page):
+        annotations = resolve(resolve(page["object"])["/Annots"])
+        return [resolve(a).get("/A", {}).get("/D") for a in annotations]
+
+    toc = {target for page in doc["pages"][1:3] for target in links(page) if target}
+    entries = sum(1 + len(p["kids"]) for p in parts)
+    entries += sum(len(c["kids"]) for p in parts[:-1] for c in p["kids"])
+    require(len(toc) == entries, "manual contents links")
+    require(all("u:contents.0" in links(page) for page in doc["pages"][3:]), "return links")
+
+
 def unpack(channel, dest):
     expected = set(FILES) | {"main.tex", "LICENSE", "README.md", "README-zh.md",
         "MANIFEST.txt", "content.tex", "content-preamble.tex", "workbook.tex",
         "workbook-preamble.tex"}
     if channel == "ctan":
         filename, prefix = "sysuthesis-general.zip", "sysuthesis-general/"
+        expected.update(MANUAL_FILES)
         expected.update(("sysuthesis-manual.pdf", "sysuthesis-manual.tex"))
     else:
         filename, prefix = "sysuthesis-online.zip", ""
-        expected.update([*STYLES, "BIBLIOGRAPHY.md", "sysuthesis.cls", "sysuvisual.sty",
+        expected.update([*STYLES, "build-docker.sh", "BIBLIOGRAPHY.md", "sysuthesis.cls", "sysuvisual.sty",
                          "upstream/sysuthesis.dtx", "upstream/README-CTAN.md"])
     with ZipFile(BUILD / filename) as z:
         require(sorted(z.namelist()) == sorted(prefix + n for n in expected), "unexpected ZIP contents")
@@ -60,9 +86,16 @@ def unpack(channel, dest):
         z.extractall(dest)
     project = dest / prefix
     if channel == "ctan":
+        check_manual(project / "sysuthesis-manual.pdf")
         require((project / "sysuthesis-manual.pdf").read_bytes() ==
                 (BUILD / "sysuthesis-manual.pdf").read_bytes(), "manual mismatch")
     else:
+        for style in STYLES:
+            require((project / style).read_bytes() == (ROOT / "example" / style).read_bytes(),
+                    "bundled bibliography style mismatch")
+        docker("sh", "-ec", 'cd /work; for f in "$@"; do test "$(kpsewhich "$f")" = "./$f"; done',
+               "sh", *STYLES, mounts=[(project, "/work:ro")])
+        subprocess.run(["sh", "-n", project / "build-docker.sh"], check=True)
         entries = [p.name for p in project.rglob("*.tex") if r"\documentclass" in p.read_text()]
         require(entries == ["main.tex"], "ambiguous online main")
     return project

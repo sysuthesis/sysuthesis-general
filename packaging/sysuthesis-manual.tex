@@ -2,546 +2,137 @@
 % Copyright 2026 SYSUThesis Community. LPPL 1.3c or later.
 \documentclass[UTF8,zihao=-4,a4paper,fontset=fandol]{ctexart}
 \usepackage[margin=26mm,headheight=18pt]{geometry}
-\usepackage{tikz,xcolor,booktabs,tabularx,fancyhdr,hyperref}
+\usepackage{amsmath,amssymb,multirow,tikz,xcolor,booktabs,tabularx,fancyhdr,hyperref}
 \definecolor{pine}{HTML}{005A45}
 \definecolor{ink}{HTML}{20384B}
-\hypersetup{colorlinks,urlcolor=pine,pdftitle={SYSUThesis General 使用手册}}
+\hypersetup{colorlinks,urlcolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={SYSUThesis General 使用手册}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}\sffamily SYSUThesis General}
-\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.1}
-\fancyfoot[L]{\small\color{ink}中山大学本硕博论文模板\quad / \quad 校友社区维护}
+\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.2}
+\fancyfoot[L]{\small\hyperlink{contents.0}{返回目录}\quad{\color{ink} / \quad 中山大学本硕博论文模板}}
 \fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \renewcommand{\arraystretch}{1.32}
-\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{topic\thepage}{\large\color{pine}\sffamily #1}\par
-  {\LARGE\heiti\color{ink}#2}\par\medskip}
+% Each topic writes its own destination, title and page to the .toc file.
+\makeatletter
+\newcommand{\appendixtoc}{\let\l@manualtopic\@gobbletwo}
+\newcommand{\l@manualpart}[2]{\par\addvspace{9pt}%
+  {\color{pine}\heiti\fontsize{13}{16}\selectfont #1\par}\smallskip}
+\newcommand{\l@manualchapter}[2]{\par\addvspace{2pt}%
+  {\heiti\fontsize{11}{14}\selectfont#1\hfill #2\par}}
+\newcommand{\l@manualtopic}[2]{\noindent\hspace*{1.3em}#1\enspace
+  {\color{pine!35}\leaders\hbox to .65em{\hss.\hss}\hfill}%
+  \makebox[2em][r]{\sffamily #2}\par}
+\newcommand{\toclevel@manualpart}{0}
+\newcommand{\toclevel@manualchapter}{1}
+\newcommand{\toclevel@manualtopic}{2}
+\newcommand{\contentshead}{\thispagestyle{empty}%
+  {\sffamily\bfseries\color{pine}SYSUThesis General\hfill v1.3.0-beta.2\par}
+  {\color{pine}\hrule height 1pt}\vspace{7pt}
+  {\LARGE\heiti\color{ink}目录\hfill{\small 点击标题跳转，点击页脚返回目录}\par}}
+\newcommand{\manualcontents}{%
+  \clearpage\pdfbookmark[0]{目录}{contents}%
+  \begingroup
+    \setlength{\parskip}{0pt}\linespread{1}\fontsize{10}{13.6}\selectfont
+    \hypersetup{linkcolor=ink,linktoc=all}\contentshead\@starttoc{toc}%
+  \endgroup
+  \clearpage\pagenumbering{arabic}}
+\makeatother
+\newcommand{\manualpart}[1]{\clearpage\phantomsection\addcontentsline{toc}{manualpart}{#1}}
+\newcommand{\manualchapter}[3]{%
+  \par\ifdim\pagetotal>1pt\clearpage\fi\def\currentchapter{#1\quad #2}\phantomsection
+  \addcontentsline{toc}{manualchapter}{#1\texorpdfstring{\quad}{ }#2}\input{manual/#3}}
+\newcommand{\topic}[1]{\par\ifdim\pagetotal>1pt\clearpage\fi\phantomsection\addcontentsline{toc}{manualtopic}{#1}%
+  {\large\color{pine}\sffamily\currentchapter}\par
+  {\LARGE\heiti\color{ink}#1}\par\medskip}
 \newcommand{\sub}[1]{\par\smallskip{\large\heiti\color{pine}#1}\par}
 \newcommand{\file}[1]{\texttt{#1}}
-\usepackage{fvextra}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins}
+\usepackage{xeCJK-listings}
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=1.03,Ligatures=NoCommon]
+\definecolor{codepaper}{HTML}{F2F6F7}
+\definecolor{codeedge}{HTML}{D6E2E3}
+\definecolor{codecommand}{HTML}{185798}
+\definecolor{codecomment}{HTML}{456B5E}
+\definecolor{codekey}{HTML}{79488A}
+\lstdefinestyle{source}{
+  basicstyle=\ttfamily\fontsize{10.5}{13}\selectfont\color{ink},
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  breaklines=true,breakatwhitespace=false,breakindent=1em,
+  aboveskip=0pt,belowskip=0pt,tabsize=2,
+  keywordstyle=\color{codecommand}\bfseries,
+  commentstyle=\color{codecomment},stringstyle=\color{codekey}}
+\lstdefinestyle{latexcode}{style=source,language=[LaTeX]TeX,texcsstyle=*\color{codecommand}\bfseries,
+  moretexcs={DegreeName,OutputMode,sysusetup,addplot,toprule,midrule,bottomrule,
+  eqref,printbibliography,zihao,kaishu,heiti,songti,fangsong,linespread,
+  endfirsthead,endhead,endfoot,endlastfoot,foreach,node,draw,fill,filldraw,
+  pgfmathsetmacro,pgfmathtruncatemacro,pgfmathprintnumber}}
+\lstdefinestyle{shellcode}{style=source,language=bash,
+  morekeywords={sh,latexmk,xelatex,biber,pdftotext,pdfinfo,kpsewhich,tlmgr}}
+\lstdefinestyle{bibcode}{style=source,morekeywords={book,author,title,edition,address,publisher,year},
+  morecomment=[l]{\%}}
+\tcbset{manualcode/.style={enhanced,listing only,boxrule=.4pt,arc=2pt,
+  colback=codepaper,colframe=codeedge,boxsep=0pt,
+  borderline west={2pt}{0pt}{pine},left=10pt,right=38pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=9pt,
+  overlay={\node[anchor=north east,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,
+    text=pine,inner sep=0pt] at ([xshift=-6pt,yshift=-7pt]frame.north east) {#1};}}}
+\newtcblisting{treeblock}{manualcode=Files,listing options={style=source}}
+\newtcblisting{jsonblock}{manualcode=JSON,listing options={style=source}}
+\newtcblisting{latexblock}{manualcode=LaTeX,listing options={style=latexcode}}
+\newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
+\newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
+
+\newcommand{\tryit}[2]{\begin{tcolorbox}[colback=codepaper,colframe=pine,
+  boxrule=0pt,borderline west={2pt}{0pt}{pine},arc=1pt]
+  {\heiti\color{pine}#1}\quad #2\end{tcolorbox}}
+\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip}
 \input{charts/style}
 \newcommand{\chartpage}[6]{%
-  \newpage
-  \topic{#1\quad charts/#2.tex}{#3}
-  #4\par
+  \topic{#3}\noindent\file{charts/#2.tex}\quad #4\par
   \begin{center}\input{charts/#2}\end{center}
   \sub{绘图源码}
-  \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere,
-     frame=leftline,rulecolor=\color{pine},framesep=5pt,xleftmargin=6pt]{charts/#2.tex}
+  \tcbinputlisting{manualcode=TikZ,listing file={charts/#2.tex},
+    listing options={style=latexcode,basicstyle=\ttfamily\fontsize{10}{12}\selectfont\color{ink}}}
   #5\par
   \sub{动手改一次}
   #6\par
 }
 \begin{document}
 \raggedright
-\topic{01\quad START}{从一份可编译的示例开始}
-本手册适用于 SYSUThesis General 通用版。模板以模拟数据展示论文结构。请先核对所在学院当届通知，特别是题名、声明、匿名范围和文献样式。
-
-\sub{选择工作方式}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-使用方式 & 操作步骤\\\midrule
-Overleaf / TeXPage & 上传 \file{sysuthesis-online.zip}，将根目录的 \file{main.tex} 设为主文件，选择 XeLaTeX。保留目录结构，使用自动文献编译。\\
-本地 TeX Live & 解压 \file{sysuthesis-general.zip}。安装上游类与样式后，在 \file{main.tex} 所在目录运行下方命令。\\
-GitHub 源码 & 启动 Docker，在仓库根目录运行 \file{./build-docker bachelor electronic}，在 \file{build/} 中查看 PDF。\\
-\bottomrule
-\end{tabularx}
-\begin{verbatim}
-latexmk -xelatex -no-shell-escape main.tex
-\end{verbatim}
-
-\sub{第一次编译前}
-本地建议使用完整 TeX Live，安装 Renier Tan 的 \file{sysuthesis} 1.1.0 及配套的 \file{sysuvisual}、BibLaTeX、Biber 和 GB/T 7714 样式。在终端执行以下命令，每行都应输出文件路径。
-\begin{verbatim}
-kpsewhich sysuthesis.cls
-kpsewhich sysuvisual.sty
-kpsewhich gb7714-2025.bbx
-kpsewhich gb7714-2025.cbx
-\end{verbatim}
-\sub{阅读路线}
-第 2--3 页替换示例，第 4--6 页排公式与图表，第 7--8 页管理引用，第 9--10 页核对交稿。第 11--22 页每页对照一幅图和完整绘图源码。使用前按第 2 页加载共享样式。第 23--28 页对照字体、字号、标题、引用脚注与分页。可用 PDF 书签跳转。
-
-若缺少 2025 样式，可从在线包复制配套的四个样式文件到主文件旁。在线包已提供上述文档类和 2025 样式。不同平台的字体和分页可能有差异。
-\newpage
-\topic{02\quad WRITE}{切换学位，填写自己的论文}
-打开项目包的 \file{main.tex}，只需先改开头两行。下面是硕士盲审稿的设置。
-\begin{verbatim}
-\def\DegreeName{master}
-\def\OutputMode{blind}
-\end{verbatim}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-参数 & 可选值与用途\\\midrule
-\file{DegreeName} & \file{bachelor} 本科、\file{master} 硕士、\file{doctor} 博士。\\
-\file{OutputMode} & \file{electronic} 电子提交、\file{blind} 盲审、\file{print} 双面印刷、\file{guide} 排版练习册。练习册不读取个人信息，忽略学位选择。\\
-\bottomrule
-\end{tabularx}
-
-\sub{按顺序替换示例}
-1.\quad 在 \file{setup.tex} 修改中英文题名、专业和关键词。把 \file{identity.tex} 复制为 \file{private/identity.tex}，在副本中修改院系、姓名、学号、导师、日期与论文编号。缺少副本时会用示例身份。
-
-2.\quad 在 \file{content.tex} 填写双语摘要、章节、附录和致谢。项目包已在主文件中提供文档环境。新增章节可放入 \file{chapters/}，在正文中用下列方式插入。
-\begin{verbatim}
-\input{chapters/method}
-\end{verbatim}
-3.\quad 在 \file{references.bib} 加入真实文献，正文使用相同的引用键。图题放在图下方，表题放在表上方，标签紧跟标题。
-
-\sub{从练习册复制图表}
-将输出设为 \file{guide}，参考第 5 章选图。要把图放进论文，先在项目包的 \file{content-preamble.tex} 加入 \verb|\input{charts/style}|，再将下面的环境放入正文。修改 \file{charts/line.tex} 中的数据，并同步核对正文、坐标轴和单位。
-\begin{verbatim}
-\begin{figure}[htbp]
-  \centering\input{charts/line}
-  \caption{分时利用率}\label{fig:usage}
-\end{figure}
-\end{verbatim}
-\newpage
-\topic{03\quad STRUCTURE}{把示例改成自己的第一章}
-\sub{先找到要改的文件}
-以下步骤以在线包和 CTAN 格式包为例。用 GitHub 源码时，路径前加 \file{example/}，导言区直接写在 \file{content.tex} 的文档环境前。先保存一份可以正常编译的副本。
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-位置 & 建议先做的小改动\\\midrule
-\file{setup.tex} & 修改 \file{title} 和 \file{title*}，在电子稿封面核对换行。星号字段用于英文。\\
-\file{private/identity.tex} & 从示例复制整份配置，保留学号开头的零。日期按年、月、日填写，例 \file{2026/06/01}。\\
-\file{content.tex} & 将两个摘要环境的内容换成研究问题、方法、结果及局限。同步修改中英文关键词。\\
-\file{chapters/} & 每一章单独建立一个文件。保留目录与正文起始命令，按阅读顺序引入章节。\\
-\bottomrule
-\end{tabularx}
-\sub{练习：新增一个能在目录里找到的章节}
-创建 \file{chapters/pilot.tex}，输入下面的四行。章节文件不需要文档类或文档环境。
-\begin{verbatim}
-\chapter{试测设计}\label{ch:pilot}
-\section{观测口径}
-每次记录开放座位数和已占用座位数。
-临时停用的座位不计入分母。
-\end{verbatim}
-在 \file{content.tex} 中找到已有的 \verb|\mainmatter|，在其后、绪论之后插入 \verb|\input{chapters/pilot}|。在讨论一章写下
-\begin{verbatim}
-沿用第~\ref{ch:pilot}~章的观测口径。
-\end{verbatim}
-\sub{验收}
-重编译直至编号稳定。核对目录里的章名、正文中的章号和跳转目标。若出现重复标签警告，搜索整个项目中的 \file{ch:pilot}，只保留一次定义。替换示例时也要检查硕博专用的条件分支，避免残留示例结论。
-
-\newpage
-\begingroup\small
-\topic{04\quad DATA}{用同一组数据写公式和三线表}
-一间有 80 个可用座位的自习室，三个时点分别有 32、56、72 人就座。以下是模拟数据。先规定分母，再给出计算和结果。
-\sub{写出指标}
-{\footnotesize\begin{verbatim}
-\begin{equation}\label{eq:pilot}
-  r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
-\end{equation}
-按式~\eqref{eq:pilot}，晚间利用率为 90\%。
-\end{verbatim}
-}
-\[
- r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
-\]
-没有开放座位时，利用率无定义。应标明缺测原因，不能把它当成零利用率。正文中的百分号写作 \verb|\%|，单独的百分号会把后面的内容变成注释。
-\sub{把可复算的数值留在表中}
-{\footnotesize\begin{verbatim}
-\begin{table}[htbp]
-  \centering
-  \caption{试测结果（模拟）}\label{tab:pilot}
-  \begin{tabular}{lrrr}
-    \toprule
-    时点 & 开放座位 & 占用座位 & 利用率 \\
-    \midrule
-    09:00 & 80 & 32 & 40\% \\
-    14:00 & 80 & 56 & 70\% \\
-    19:00 & 80 & 72 & 90\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-\end{verbatim}
-}
-\begin{center}\renewcommand{\arraystretch}{1.12}
-试测结果（模拟）\par
-\begin{tabular}{lrrr}
-\toprule 时点 & 开放座位 & 占用座位 & 利用率\\\midrule
-09:00 &80&32&40\%\\14:00&80&56&70\%\\19:00&80&72&90\%\\\bottomrule
-\end{tabular}
-\end{center}
-
-\endgroup
-\newpage
-\topic{05\quad FIGURES}{把表格变成一张能读懂的图}
-\sub{什么时候用折线图}
-如果读者关心的是一天之内的变化趋势，可以把上一页的利用率画成折线图。三个点之间的连线用于引导阅读，没有测量的时点不能直接当作观测值。
-\begin{center}
-\begin{tikzpicture}[x=0.92cm,y=0.042cm,font=\small]
-\foreach \v in {0,20,40,60,80,100}{
-  \draw[ink!18] (0,\v)--(13,\v);
-  \node[left] at (0,\v) {\v};}
-\draw[ink] (0,100)--(0,0)--(13,0);
-\node[rotate=90] at (-1.55,50) {利用率（\%）};
-\draw[pine,very thick] (1,40)--(6,70)--(11,90);
-\foreach \x/\y/\t in {1/40/09,6/70/14,11/90/19}{
-  \fill[pine] (\x,\y) circle (2.4pt);
-  \node[above,pine] at (\x,\y) {\y};
-  \node[below] at (\x,0) {\t:00};}
-\end{tikzpicture}\par
-三个时点的座位利用率（模拟）
-\end{center}
-\sub{照着图改一次}
-按第 2 页引入绘图样式。打开 \file{charts/line.tex}，找到三个坐标对。横坐标是小时，纵坐标是百分数，输入 90 即可。
-\begin{verbatim}
-coordinates {(9,40) (14,70) (19,90)};
-\end{verbatim}
-假设重新核对后发现晚间仅有 68 人，改成 \file{(19,85)}，表中同时改成 68 和 85\%。正文写“晚间比早间高 45 个百分点”。检查摘要与结论是否仍在使用旧数值。
-\sub{换一种图形}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-问题 & 在 \file{charts/} 下选文件\\\midrule
-各类别占整体多少 & \file{pie.tex}，确认互斥且合计为 100\%。\\
-观测工作分几步 & \file{flow.tex}，写清起点、顺序和终点。\\
-达到阈值后怎么办 & \file{tree.tex}，给每个分支写明条件和行动。\\
-各组分布是否相似 & \file{box.tex}，比较中位数和四分位距。\\
-\bottomrule
-\end{tabularx}
-
-\newpage
-\topic{06\quad LAYOUT}{处理长表、图片与跨页问题}
-\sub{长表需要重复表头}
-在项目包的 \file{content-preamble.tex} 加入 \verb|\usepackage{longtable}|。下面的代码直接放在正文。不要在外层套 \file{table} 浮动体，否则长表无法自行分页。
-\begin{verbatim}
-\begin{longtable}{lr}
-\caption{观测记录}\label{tab:log}\\
-\toprule 时点 & 开放座位 \\ \midrule
-\endfirsthead
-\multicolumn{2}{c}{续表~\thetable}\\
-\toprule 时点 & 开放座位 \\ \midrule
-\endhead
-\midrule \multicolumn{2}{r}{下页续}\\
-\endfoot
-\bottomrule
-\endlastfoot
-09:00 & 80 \\
-14:00 & 80 \\
-\end{longtable}
-\end{verbatim}
-复制数据行直到跨页。第一页应有表题，中间页应有续表和表头，最后一页只保留底线。若单行文字过长，可以把第一列改为 \verb|p{8cm}| 让文字在单元格内换行。
-\sub{插入自己绘制的外部图片}
-将图片放到新建的 \file{figures/} 目录，文件名与大小写保持一致。使用 PDF 保存矢量图，使用 PNG 保存界面截图。导言区确保已加载 \file{graphicx}。
-\begin{verbatim}
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=.85\linewidth]{figures/site.pdf}
-  \caption{观测区域分布}\label{fig:site}
-\end{figure}
-\end{verbatim}
-用 \verb|图~\ref{fig:site}| 引用编号。浮动体可能移到下一页，避免写“下图”。若图题和图片一起超出页高，先裁掉图片的空白边缘，再缩小宽度。打印一页确认灰度下仍能区分各条曲线。
-
-\newpage
-\topic{07\quad CITE}{文献样式与旧项目迁移}
-\sub{在 setup.tex 中切换文献样式}
-本硕博统一采用 BibLaTeX 与 Biber。默认采用 GB/T 7714-2025 数字顺序制。若学院仍指定 2015 版，请按要求切换。保留一处文献设置，修改其中的 \file{style}。
-\begin{verbatim}
-\sysusetup[bib]{
-  backend=biblatex,
-  resource=references.bib,
-  style=gb7714-2025
-}
-\end{verbatim}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-样式名 & 使用场景\\\midrule
-\file{gb7714-2025} & 2025 版数字顺序制，正文按编号引用。\\
-\file{gb7714-2015} & 院系要求 2015 版时使用。需安装对应样式。\\
-\file{gb7714-2025ay} & 2025 版著者与出版年制。请确认专业允许。\\
-\bottomrule
-\end{tabularx}
-
-用 \verb|\cite{cochran}| 引用示例图书。多个条目的键以英文逗号隔开。作者之间用 \file{and}。请保留 \verb|\appendix|，文档类在这里输出文献表。不要再手写第二份文献表。
-
-\sub{从 v1.1.0 迁移}
-先备份旧工程。在新项目中先编译原样示例，然后迁移自己的正文、文献、图片和个人配置。旧版的导言区和文档起止命令勿重复复制到项目包正文中。原有自定义宏包放入 \file{content-preamble.tex}。
-
-检查旧的 \verb|\citep| 等命令并按语义改写。需要括号引用可用 \verb|\parencite|。切换样式后清理缓存再编译。若编辑器没有自动调用 Biber，在主文件目录依次执行下列命令。
-\begin{verbatim}
-xelatex main.tex
-biber main
-xelatex main.tex
-xelatex main.tex
-\end{verbatim}
-\newpage
-\topic{08\quad SOURCES}{从一条文献到整篇论文的引用}
-\sub{先用已有条目做一次实验}
-打开 \file{references.bib}。下面是示例库中已有的图书条目，保留一份即可。第一行的 \file{cochran} 是引用键。标题中的英文大小写、作者顺序和版次应与实际使用的版本一致。
-\begin{verbatim}
-@book{cochran,
-  author = {Cochran, William G.},
-  title = {Sampling Techniques},
-  edition = {3},
-  address = {New York},
-  publisher = {Wiley},
-  year = {1977}
-}
-\end{verbatim}
-在绪论里写下这两句，然后查看正文标记与文末文献表。
-\begin{verbatim}
-观测前应明确抽样单位\cite{cochran}。
-抽样设计可参考两本教材\cite{cochran,lohr}。
-\end{verbatim}
-使用顺序编码制时，同一本书两次出现应沿用同一编号。第二次引用还包含另一位作者的书。不要直接输入方括号和数字，增删条目后它们不会自动调整。
-\sub{加入自己的来源}
-从文献管理工具导出 BibLaTeX，先合并一条并检查编译结果。对期刊论文核对期刊名、年份、卷期、页码与 DOI，对网页记录访问日期。多位作者之间用 \file{and}，机构整体作作者时可用双层花括号保护名称。
-\begin{verbatim}
-author = {{Example Research Group}},
-\end{verbatim}
-\sub{引用不显示时}
-先核对引用键和花括号。只有一条失败时，在 \file{main.blg} 搜索该键。所有引用都失败时，先检查第一次 XeLaTeX 是否成功生成 \file{main.bcf}，再按上一页的顺序运行 Biber 和后续编译。
-
-\newpage
-\topic{09\quad REVIEW}{交稿前做一次独立复核}
-\sub{第一轮：清理残留的示例}
-在项目中搜索“示例同学”“校园自习”“模拟数据”和 \file{Example Student}。逐一检查摘要、关键词、图片标题、附录代码和英文封面。改过的标题如果只在一处生效，检查是否打开了旧 PDF 或选错主文件。
-\sub{第二轮：检查匿名与跳转}
-以仓库版硕士盲审稿为例。安装 Poppler 后，在本机终端提取文本和元数据。项目包用户将文件名改为 \file{main.pdf}。请勿把含个人信息的结果粘贴到公开平台。
-\begin{verbatim}
-pdftotext -layout build/master-blind.pdf - | less
-pdfinfo build/master-blind.pdf
-\end{verbatim}
-逐页检查无法提取的图片、二维码和扫描件。随机点击目录中的两章、一个图表编号、一条文献引用，确认跳转到正确位置。检查全文是否还有问号、越界表格或缺字方框。证明末尾的小空方框通常是证毕符号。
-\sub{第三轮：按用途验收}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-交付物 & 可以交给另一位同学复核的要点\\\midrule
-盲审 PDF & 使用匿名文件名。正文、页眉、元数据、附录和自引均按学院匿名要求处理。\\
-电子 PDF & 标题、学位、日期和导师信息与提交系统一致。检查声明、签字页顺序和可读性。\\
-印刷 PDF & 抽印封面、摘要和一章起止页。检查正反方向、内侧装订边与章首页。\\
-归档副本 & 保存源文件、图片、文献库、引擎版本和最终 PDF。将含签字的材料单独加密保管。\\
-\bottomrule
-\end{tabularx}
-\sub{仍有疑问}
-保留一份能复现问题的最小示例，用虚构信息替代个人数据。在\href{https://github.com/sysuthesis/thesis/issues/new/choose}{反馈入口}注明模板版本、学位、输出模式、编译环境与首条错误。涉及学院格式时，请提供可公开访问的规范和页码。
-
-\newpage
-\topic{10\quad SUBMIT}{送审、签字与归档}
-\sub{盲审稿}
-选择 \file{blind}。模板跳过身份文件和前置签名页。请自行搜索中英文姓名、学号、邮箱、院系、项目编号，逐项检查图片、自引、致谢性文字、附件、书签、PDF 作者与文件名。若学院要求专用盲审封面，请按通知另备。
-
-\sub{印刷稿与电子稿}
-选择 \file{print}，按 A4 实际大小、长边翻转试打。先检查奇数页起章、装订边和空白背页。本科电子稿连续排页，保留声明栏。
-
-硕博电子稿默认沿用印刷页序。需要真实签字时，将前五页按封面、空白、已签扉页、空白、已签声明的顺序制作成一个 A4 PDF。硕士使用 \file{private/master-front.pdf}，博士使用 \file{private/doctor-front.pdf}。仅在对应电子模式下自动导入。第六页留白，第七页开始摘要。请自行核实签字内容。涉及隐私的扫描件建议在本地合并。
-
-\sub{故障定位}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-症状 & 检查方法\\\midrule
-类或样式找不到 & 确认上传的是在线项目包，主文件与类文件同级。本地用第一页的命令检查依赖。\\
-引文仍为问号 & 检查键名与大小写、Biber 日志和文献表位置。切换引擎后从头编译。\\
-编译超时 & 先用盲审模式检查正文。将复杂绘图分开测试，缩小过大的图片。\\
-前五页未替换 & 检查学位、输出模式、扫描件路径、文件名大小写与页数。\\
-\bottomrule
-\end{tabularx}
-\sub{项目与许可}
-\href{https://github.com/sysuthesis/thesis}{SYSUThesis General} 由校友社区维护。上游文档类 \href{https://ctan.org/pkg/sysuthesis}{sysuthesis} 由 Renier Tan 维护，2025 文献样式来自 \href{https://github.com/hushidong/biblatex-gb7714-2025}{Hu Zhenzhen 的项目}。本手册和配套扩展采用 LPPL 1.3c 或后续版本。请以所在院系的当届通知为准。
-\chartpage{01}{line}{折线图}{一天之内，利用率如何变化？}{每个坐标按“小时，百分数”填写。横轴的刻度和值一一对应，纵轴固定在 0 到 100。}{把 (19,90) 改成 (19,85)。末点应下降 5 个百分点，另两个点保持不变。若增加午间观测，记得同时增加刻度和时间标签。}
-\chartpage{02}{pie}{饼图}{两间自习室的 120 个座位如何分配？}{前三个计数分别表示甲室已占、乙室已占和两室空余。扇区与标注依据总数自动计算。}{把 72 和 28 改成 60 和 40。总数应仍为 120，甲室已占的扇区恰好占一半。}
-\chartpage{03}{bars}{分组柱状图}{工作日和周末，哪间自习室更满？}{每组数据对应一间教室。坐标中的中文类别需与横轴类别完全一致。图例按绘制顺序排列。}{把乙室周末的 85 改成 50，检查斜线柱是否低于实心柱。纵轴从零开始，避免放大差距。}
-\chartpage{04}{scatter}{散点图}{同一晚两个房间的占用数有何关系？}{每个点来自一次配对观测。圆点和三角形区分两种日期。两次 (72,20) 重合，空心外圈与文字强调重复。}{把第二个 (72,20) 改成 (74,24)，删除空心外圈和“两次”标注。现在六次观测应有六个可见位置。}
-\chartpage{05}{flow}{流程图}{容量异常的记录会去哪里？}{节点圆括号中是标识符，花括号中是显示文字。先定义各节点，再按处理次序连接。箭头上的“是”和“否”指明条件。}{把“记录异常原因”改成“人工复核”。保留节点标识符 audit，沿“否”分支检查能否到达异常清单。}
-\chartpage{06}{tree}{决策树}{达到利用率阈值后，需要现场复核吗？}{每组三元数据依次表示父节点、子节点和分支条件。横坐标控制左右间距，纵坐标控制层级。这是人工制定的规则示例。}{把阈值从 75\% 改成 80\%。取利用率 78\% 走一遍，结果应从继续判断等候情况变为维持日常观测。}
-\chartpage{07}{heatmap}{热力图}{两室的高峰集中在哪几天？}{一列对应一天，每行给出六个百分数。色深随数值变化。超过 70 时切换为白字，有助于阅读深色单元格。}{把甲室周六的 60 改成 85，检查第五个格子的底色和字色。新增一天时，两行数值也要各增加一个。}
-\chartpage{08}{interval}{区间图}{不同假设下，周利用率可能落在哪里？}{每行的两个横坐标表示下界和上界，纵坐标决定所在行。虚线标出 75\% 阈值。这里的范围来自容量约束。}{将虚线的两个横坐标都改为 76，观察中间一行能否达到新阈值。只改一个端点会把竖线画成斜线。}
-\chartpage{09}{histogram}{直方图}{观测值集中在哪个区间？}{横坐标是分组边界，纵坐标是该组的观测次数。最后的 (100,0) 只封闭右边界，各组频数之和为 12。}{将一条记录从 50 到 60 这一组移入 60 到 70 这一组。相邻两柱应变成 3 和 2，总频数保持 12。}
-\chartpage{10}{box}{箱线图}{两间自习室的中位数和离散程度有何差异？}{这里直接填写已经计算的须端、上下四分位数和中位数。横轴表示利用率。箱体中央的线表示中位数。}{试把甲室的中位数 87.5 改成 75，查看箱内竖线的位置。正式写作时要用原始观测重新计算全部统计量。}
-\chartpage{11}{errorbars}{误差棒图}{平均水平相差多少，观测值波动有多大？}{每组先填写横坐标与均值，随后填写横向和纵向误差。图中为均值上下各一个样本标准差，每室六次观测。}{将第一组的 17.15129 临时改为 10。圆点应保持原位，竖线应缩短。图注需写明误差的定义与单位。}
-\chartpage{12}{gantt}{甘特图}{哪些工作可以并行开展？}{每行依次填写行号、任务、起始周、结束周和颜色。起止周均计入工期，代码将起点向左移一格以对齐周界。}{将“同步观测”的结束周从 5 改成 6。任务应延长一周，并与“核对与分析”在第 4 至 6 周重叠。}
-\newpage
-\topic{01\quad TYPE}{中文字体、西文与局部强调}
-论文正文、封面和标题的默认字体由模板选择。以下样张在手册的 Fandol 字体环境中排印。不同操作系统的字形可能不同。先用花括号限制范围，再检查下一段是否恢复原样。
-\sub{同一句话换四种字体}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 写入正文的代码 & 实际效果\\\midrule
-\verb|{\songti 观测记录与分析}| & {\songti 观测记录与分析}\\
-\verb|{\heiti 观测记录与分析}| & {\heiti 观测记录与分析}\\
-\verb|{\kaishu 观测记录与分析}| & {\kaishu 观测记录与分析}\\
-\verb|{\fangsong 观测记录与分析}| & {\fangsong 观测记录与分析}\\
-\bottomrule
-\end{tabularx}
-\sub{同一行混排中英文}
-\begin{verbatim}
-{\heiti 指标定义}：占用率记作 $r_t$。
-英文术语为 \emph{occupancy rate}，
-字段名为 \texttt{seat\_count}。
-\end{verbatim}
-{\heiti 指标定义}：占用率记作 $r_t$。英文术语为 \emph{occupancy rate}，字段名为 \texttt{seat\_count}。
-\sub{粗体、斜体和等宽体}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 代码及效果 & 适合表达的内容\\\midrule
-\verb|\textbf{Total}| \quad \textbf{Total} & 西文粗体，用于表格汇总项等。\\
-\verb|\textit{in situ}| \quad \textit{in situ} & 明确要求斜体的西文。\\
-\verb|\texttt{main.tex}| \quad \texttt{main.tex} & 文件名、短命令和变量名。\\
-\verb|$\mathbf{x}$| \quad $\mathbf{x}$ & 数学模式中的粗体拉丁字母。\\
-\bottomrule
-\end{tabularx}
-\sub{检查字体问题}
-中文字体未必提供粗体或斜体。若出现字体替代警告，先看日志中的字体名和缺失字形，再核对 PDF。生僻姓名、数学符号和英文摘要要分别检查。不要在正文里为每段重复设置主字体。
-
-\newpage
-\begingroup\small\topic{02\quad SIZE}{字号、行距与段间距}
-\sub{用中文字号作局部调整}
-\verb|\zihao| 的负号表示“小”字号，例如 \verb|\zihao{-4}| 是小四号。下表仅供比较字形大小，不规定各类标题应使用哪一种。
-{\renewcommand{\arraystretch}{1.20}
-\begin{tabularx}{\linewidth}{@{}llX@{}}
-\toprule 字号 & 命令 & 同一段文字的实际大小\\\midrule
-二号 & \verb|\zihao{2}| & {\zihao{2}研究设计 2026}\\
-小二 & \verb|\zihao{-2}| & {\zihao{-2}研究设计 2026}\\
-三号 & \verb|\zihao{3}| & {\zihao{3}研究设计 2026}\\
-小三 & \verb|\zihao{-3}| & {\zihao{-3}研究设计 2026}\\
-四号 & \verb|\zihao{4}| & {\zihao{4}研究设计 2026}\\
-小四 & \verb|\zihao{-4}| & {\zihao{-4}研究设计 2026}\\
-五号 & \verb|\zihao{5}| & {\zihao{5}研究设计 2026}\\
-小五 & \verb|\zihao{-5}| & {\zihao{-5}研究设计 2026}\\
-\bottomrule
-\end{tabularx}\par}
-\sub{指定字号和基线距离}
-\begin{verbatim}
-{\fontsize{11pt}{18pt}\selectfont
-第一行说明观测范围。\\
-第二行说明计数方法。\par}
-\end{verbatim}
-{\fontsize{11pt}{18pt}\selectfont
-第一行说明观测范围。\\
-第二行说明计数方法。\par}
-第一个长度是字号，第二个是基线距离参数。已有行距倍率也会影响实际间距。把 \verb|\par| 放在右花括号前，让段落以当前设置结束。
-\sub{只改变一小段的间距}
-\begin{verbatim}
-{\setlength{\parskip}{4pt}
- \linespread{1.1}\selectfont
- 第一段说明。\par 第二段说明。\par}
-\end{verbatim}
-空行表示分段。普通正文让引擎自动换行，避免连续使用强制换行命令制造段间距。调整后检查跨页表格、图题与页脚是否受影响。
-
-\newpage
-\endgroup\topic{03\quad HEADINGS}{章、节、小节和目录层级}
-\sub{在正文中建立四级结构}
-在 \verb|\mainmatter| 后使用以下命令。标题中只写题名，编号由文档类生成。先观察学位对应的默认效果，再根据学院要求决定是否调整深度。
-\begin{verbatim}
-\chapter{研究设计}\label{ch:design}
-\section{样本选择}\label{sec:sample}
-\subsection{纳入条件}
-\subsubsection{开放时段}
-仅统计开放时段内的座位。
-\end{verbatim}
-\sub{层级示意}
-{\heiti\zihao{3}研究设计\par}
-\hspace*{1em}{\heiti\zihao{4}样本选择}\par
-\hspace*{2em}{\heiti\zihao{-4}纳入条件}\par
-\hspace*{3em}{\songti\bfseries 开放时段}\par
-这里用缩进表示父子关系，实际编号、对齐和字号请查看对应学位的样例 PDF。不要用粗体段落代替标题，否则目录和书签无法识别。
-\sub{控制目录和编号}
-章为第 0 级，节为第 1 级，小节为第 2 级，再下一层为第 3 级。下面示例让正文编号到第 3 级，目录只列到第 2 级。把设置放在已有目录命令前，保留一个目录命令。
-\begin{verbatim}
-\setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{2}
-\tableofcontents
-\end{verbatim}
-\sub{无编号标题}
-\begin{verbatim}
-\chapter*{符号说明}
-\addcontentsline{toc}{chapter}{符号说明}
-\end{verbatim}
-第二行将标题写进目录。若不打算收录则省略。模板已经生成的摘要、文献等条目无需重复添加。重新编译后检查目录、页眉和书签。
-
-\newpage
-\topic{04\quad NOTES}{文献引用、原文引述与脚注}
-\sub{同一句话里标注出处和说明}
-\begin{verbatim}
-先界定抽样单位\cite{cochran}。
-本次统计开放座位\footnote{检修中的座位不计入总数。}。
-\end{verbatim}
-\textcolor{pine}{排印示意}\quad 先界定抽样单位\textsuperscript{[1]}。
-本次统计开放座位\footnote{检修中的座位不计入总数。}。
-\par
-请在本页底部查看脚注。手册使用普通数字脚注，论文类使用带圈数字。这里的 [1] 表示示例文献在该段中最先出现，论文中的实际编号由 Biber 处理后生成。
-\sub{根据目的选命令}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 代码 & 用法\\\midrule
-\verb|\cite{cochran,lohr}| & 同时引用两本书，用英文逗号隔开。\\
-\verb|\parencite{lohr}| & 括号式引用，具体标点随文献样式变化。\\
-\verb|\cite[23]{cochran}| & 指定页码的语法示例。请用原书实际页码替换 23。\\
-\verb|\footnote{补充说明}| & 在页脚解释计算口径或术语。\\
-\verb|\ref{sec:sample}| & 引用论文内部的节号。\\
-\verb|\pageref{sec:sample}| & 引用该节所在的页码。\\
-\bottomrule
-\end{tabularx}
-\sub{较长引文单独成段}
-\begin{verbatim}
-\begin{quote}
-仅在开放时段记录可用座位数。
-\end{quote}
-\end{verbatim}
-\begin{quote}
-仅在开放时段记录可用座位数。
-\end{quote}
-这句为自拟示例。引用原文时按学院要求注明出处与页码。脚注尽量放在正常正文里，避免把脚注写进标题、图题或目录。表格中的解释可放在表下作表注。
-
-\newpage
-\begingroup\small\topic{05\quad PARAGRAPHS}{段落、对齐、列表与特殊字符}
-\sub{局部缩进与对齐}
-\begin{verbatim}
-{\setlength{\parindent}{2em}
- \indent 第一段说明抽样地点。\par
- \noindent 第二段直接列出数据来源。\par}
-{\centering 居中的图示说明\par}
-{\raggedleft 资料整理日期：2026 年 6 月\par}
-\end{verbatim}
-{\setlength{\parindent}{2em}
- \indent 第一段说明抽样地点。\par
- \noindent 第二段直接列出数据来源。\par}
-{\centering 居中的图示说明\par}
-{\raggedleft 资料整理日期：2026 年 6 月\par}
-\sub{按顺序列出操作}
-\begin{verbatim}
-\begin{enumerate}
-  \item 核对当日开放座位。
-  \item 记录同一时点的占用数。
-\end{enumerate}
-\end{verbatim}
-\begin{enumerate}
-  \item 核对当日开放座位。
-  \item 记录同一时点的占用数。
-\end{enumerate}
-并列项目可以将首尾两处 \file{enumerate} 改成 \file{itemize}。若每项开头都有术语，用 \file{description} 和 \verb|\item[术语]| 组织说明。
-\sub{容易触发编译错误的字符}
-\begin{tabularx}{\linewidth}{@{}llX@{}}
-\toprule 源码 & 输出 & 原因\\\midrule
-\verb|85\%| & 85\% & 百分号用于开始注释。\\
-\verb|A\&B| & A\&B & 表格用与号分列。\\
-\verb|room\_id| & room\_id & 下划线在数学环境中表示下标。\\
-\verb|\#1| & \#1 & 井号用于宏参数。\\
-\verb|\{x\}| & \{x\} & 花括号用于分组。\\
-\bottomrule
-\end{tabularx}
-网址优先用 \verb|\url{https://example.org/a_b}| 排印。行内代码可用 \verb|\verb+room_id+|，不要放进标题或图题参数。
-
-\newpage
-\endgroup\topic{06\quad PAGES}{分页、浮动体和交叉引用}
-\sub{从具体问题选择命令}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 目标 & 建议做法\\\midrule
-另起一页 & \verb|\newpage| 结束当前页，待排图表可能留到后面。\\
-先排完图表再换页 & \verb|\clearpage| 先输出尚未放置的浮动体，适合检查章末积压。\\
-双面稿从右页开始 & \verb|\cleardoublepage| 在双面模式可能补空白页。先让模板处理章首页。\\
-图表尽量靠近正文 & 用 \verb|[htbp]| 允许当前位置、页顶、页底或独立浮动页。位置并非固定。\\
-图太宽 & 用 \verb|width=.9\linewidth| 按当前栏宽调整，保留纵横比。\\
-图表目录 & 在目录后、正文前按需加入 \verb|\listoffigures| 和 \verb|\listoftables|。\\
-\bottomrule
-\end{tabularx}
-\sub{给不同对象使用不同的标签}
-\begin{verbatim}
-\section{观测结果}\label{sec:results}
-% 在对应的 figure 或 table 环境内
-\caption{晚间利用率}\label{fig:evening}
-% 在后文中
-见第~\ref{sec:results}~节的图~\ref{fig:evening}。
-\end{verbatim}
-图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
-\sub{最后检查一遍版面}
-1.\quad 在 PDF 中点击目录和图表编号，确认落点。若引用显示问号，先检查拼写与重复标签，再重新编译。\par
-2.\quad 用双页视图核对章首页、空白页和装订方向。电子稿与印刷稿的页序可能不同，避免手工删除空白页。\par
-3.\quad 调整页边距、页眉、行距或全局字号前保存原版，逐个比较封面、摘要、目录、正文、文献和附录。若学院有专用规范，按当届文件执行。
-\label{manualend}\end{document}
+\pagenumbering{roman}
+\input{manual/cover}
+\manualcontents
+\manualpart{第一篇\texorpdfstring{\quad}{ }快速开始}
+\manualchapter{第 1 章}{模板介绍}{01-overview}
+\manualchapter{第 2 章}{安装与环境配置}{02-environment}
+\manualchapter{第 3 章}{编辑器与首次编译}{03-editors}
+\manualpart{第二篇\texorpdfstring{\quad}{ }LaTeX 基础}
+\manualchapter{第 4 章}{LaTeX 入门}{04-basics}
+\manualchapter{第 5 章}{项目文件结构}{05-project}
+\manualchapter{第 6 章}{基础排版}{06-typography}
+\manualpart{第三篇\texorpdfstring{\quad}{ }使用 SYSUThesis 撰写论文}
+\manualchapter{第 7 章}{模板配置}{07-settings}
+\manualchapter{第 8 章}{论文基本结构}{08-structure}
+\manualchapter{第 9 章}{正文写作}{09-writing}
+\manualchapter{第 10 章}{参考文献}{10-references}
+\addtocontents{toc}{\protect\newpage\protect\contentshead}
+\manualpart{第四篇\texorpdfstring{\quad}{ }高级排版与数据可视化}
+\manualchapter{第 11 章}{图片与表格}{11-floats}
+\manualchapter{第 12 章}{数学与程序}{12-mathematics}
+\manualchapter{第 13 章}{数据可视化}{13-charts}
+\manualpart{第五篇\texorpdfstring{\quad}{ }审核与提交}
+\manualchapter{第 14 章}{中山大学论文规范}{14-requirements}
+\manualchapter{第 15 章}{论文提交}{15-submission}
+\addtocontents{toc}{\protect\appendixtoc}
+\manualpart{附录\texorpdfstring{\quad}{ }速查与维护}
+\manualchapter{附录 A}{常用 LaTeX 命令速查}{A-commands}
+\manualchapter{附录 B}{模板配置参数}{B-parameters}
+\manualchapter{附录 C}{编译错误与常见问题}{C-faq}
+\manualchapter{附录 D}{依赖宏包与手动安装}{D-dependencies}
+\manualchapter{附录 E}{版本迁移与兼容性}{E-migration}
+\manualchapter{附录 F}{项目许可、致谢与贡献}{F-community}
+\manualchapter{附录 G}{常用 LaTeX 工具与开发环境}{G-tools}
+\label{manualend}
+\end{document}

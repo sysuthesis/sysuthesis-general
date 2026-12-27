@@ -1,0 +1,45 @@
+\topic{先选成品，再选工具}
+同一份正文可以生成三种用途的 PDF。写作时先固定学位和用途，等内容稳定后再切换版本，比较封面、页序和身份信息。
+\sub{先确定手里的任务}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule 想完成的事 & 第一次操作 & 跳到\\\midrule
+直接写论文 & 先用浏览器导入项目并编译示例 & 第~\pageref{cloud}~页\\
+从零学语法 & 在副本里练习一页中文短文 & 第~\pageref{first}~页\\
+已有论文 & 保留新模板入口，分批迁移正文 & 第~\pageref{migrate}~页\\
+按要求改引用 & 选顺序编码或著者出版年制 & 第~\pageref{styles}~页\\
+准备盲审 & 导出后逐项检查身份线索 & 第~\pageref{anonymous}~页\\
+\bottomrule
+\end{tabularx}
+\sub{学位决定样式，用途决定交付方式}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule 学位 & 盲审 & 电子提交 & 双面印刷\\\midrule
+本科 & 匿名单面 & 连续排页 & 双面排页\\
+硕士 & 匿名单面 & 保留双面页序 & 双面排页\\
+博士 & 匿名单面 & 保留双面页序 & 双面排页\\
+\bottomrule
+\end{tabularx}
+示例研究的是校园自习空间。本科演示描述统计，硕士增加分层加权，博士进一步分析缺失观测。不同层次的模拟材料用于展示写法，不规定实际论文应采用哪种方法。
+\sub{三个 PDF 各有什么用}
+手册解释做法。排版练习册展示公式、代码与图表的最终效果。九份完整样例可用于核对目录、章首页和盲审差异。
+\tryit{第一次验收}{先打开同一学位的电子稿与盲审稿。记录第一页、作者信息和致谢的差异，再决定自己还要遮蔽哪些内容。}
+\topic{找到正确的下载文件}
+从\href{https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.2}{本版下载页}打开 Assets。先认文件名，再点下载。只打算写论文时取第一个 ZIP 即可。
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 文件 & 如何使用\\\midrule
+\file{sysuthesis-online.zip} & 写作项目。浏览器直接导入，本地使用则完整解压。内含类文件、视觉样式、三种参考文献样式和 Docker 脚本。\\
+\file{sysuthesis-manual.pdf} & 本手册。目录中的标题和页码都可点击。\\
+\file{guide.pdf} & 排版练习册。需要示例源码时打开项目里的 \file{workbook.tex}。\\
+\file{master-blind.pdf} & 硕士盲审样例。换成其他学位与用途时按相同规则找文件。\\
+\file{sysuthesis-general.zip} & CTAN 格式的扩展源码与手册，供维护和独立安装。上游依赖由 TeX 环境提供。\\
+Source code & 开发仓库，适合修改模板和运行完整测试。入口布局见第~\pageref{projectfiles}~页。\\
+\bottomrule
+\end{tabularx}
+\sub{用文件名确认自己下载的版本}
+\begin{treeblock}
+bachelor-electronic.pdf   本科电子稿
+master-blind.pdf          硕士盲审稿
+doctor-print.pdf          博士双面稿
+\end{treeblock}
+\sub{保留一个干净副本}
+把下载的 ZIP 留作原件。为论文另建一个私有项目。若出现难以解释的错误，重新导入原件做对照。共享问题时只发送重现问题所需的模拟内容。
+\tryit{版本提示}{本手册对应 Beta.2。主页的最新正式版链接保留稳定版本，旧项目包可能缺少 Docker 脚本或 2015 样式。}

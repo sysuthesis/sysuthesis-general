@@ -1,0 +1,81 @@
+\topic{把小练习移进论文模板}
+\sub{哪些内容可以搬过去}
+回到论文项目。打开 \file{content.tex}，找到 \verb|\mainmatter| 后的正文。在一个已有章节内插入下面的片段，然后编译项目的主文件。
+\begin{latexblock}
+\section{观测方法}\label{sec:observation}
+每晚在同一时点清点座位\footnote{不计检修座位。}。
+抽样设计参考相关文献\cite{cochran}。
+
+第~\ref{sec:observation}~节说明了计数口径。
+\end{latexblock}
+示例文献库已经有 \file{cochran}。编译后检查标题、脚注、文献表和节号。稍后替换成自己的文献时，需要同步修改引用键。
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 练习中的内容 & 在论文项目里的位置\\\midrule
+文档类与文档环境 & 模板已有一套。只复制练习中的正文，避免重复声明文档类或提前结束文档。\\
+额外宏包 & 项目包放入 \file{content-preamble.tex}。先检查模板是否已经加载。\\
+标题、段落与公式 & 放在 \file{content.tex} 或章节文件里。论文中可用章命令组织多个节。\\
+文献条目 & 放入 \file{references.bib}，正文用引用键关联。\\
+\bottomrule
+\end{tabularx}
+\sub{练习：移动一个节}
+把这个节整体剪切到同一章另一个节之前。保留原有标签。重新编译后，检查目录顺序、正文节号和引用文字是否一起变化。如果移动后仍显示旧编号，确认编辑的是实际被主文件引入的章节。
+\tryit{检查重复标签}{在项目中搜索 \file{sec:observation}。一个标签应有一次定义，可以有多次引用。复制章节时给新章节使用不同的标签。}
+\topic{文献引用、原文引述与脚注}
+\sub{同一句话里标注出处和说明}
+\begin{latexblock}
+先界定抽样单位\cite{cochran}。
+本次统计开放座位\footnote{检修中的座位不计入总数。}。
+\end{latexblock}
+\textcolor{pine}{排印示意}\quad 先界定抽样单位\textsuperscript{[1]}。
+本次统计开放座位\footnote{检修中的座位不计入总数。}。
+\par
+请在本页底部查看脚注。手册使用普通数字脚注，论文类使用带圈数字。这里的 [1] 表示示例文献在该段中最先出现，论文中的实际编号由 Biber 处理后生成。
+\sub{根据目的选命令}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 代码 & 用法\\\midrule
+\verb|\cite{cochran,lohr}| & 同时引用两本书，用英文逗号隔开。\\
+\verb|\parencite{lohr}| & 括号式引用，具体标点随文献样式变化。\\
+\verb|\cite[23]{cochran}| & 指定页码的语法示例。请用原书实际页码替换 23。\\
+\verb|\footnote{补充说明}| & 在页脚解释计算口径或术语。\\
+\verb|\ref{sec:sample}| & 引用论文内部的节号。\\
+\verb|\pageref{sec:sample}| & 引用该节所在的页码。\\
+\bottomrule
+\end{tabularx}
+\sub{较长引文单独成段}
+\begin{latexblock}
+\begin{quote}
+仅在开放时段记录可用座位数。
+\end{quote}
+\end{latexblock}
+\begin{quote}
+仅在开放时段记录可用座位数。
+\end{quote}
+这句为自拟示例。引用原文时按学院要求注明出处与页码。脚注尽量放在正常正文里，避免把脚注写进标题、图题或目录。表格中的解释可放在表下作表注。
+
+\topic{安排文献表、附录和致谢}
+\sub{先完成结论，再进入补充材料}
+通用版沿用上游类在附录入口输出参考文献的行为。保留一个附录入口，避免又添加一次文献打印命令。下方是替换正文末尾的片段。
+\begin{latexblock}
+\chapter{结论}
+两室在不同日期类型下的利用率排序发生变化。
+\appendix
+\chapter{观测口径}\label{app:rules}
+检修座位不计入开放座位总数。
+\end{latexblock}
+在前文写 \verb|详见附录~\ref{app:rules}|。按需加入调查表、符号说明和代码。确认附录编号已切换，引用处能跳到附录。
+\sub{用已有分支隔离身份信息}
+\begin{latexblock}
+\ifBlind\else
+  \ifBachelor
+    \begin{acknowledgements}
+    感谢参与讨论的同学。
+    \end{acknowledgements}
+  \else
+    \chapter*{后记}
+    \markboth{后记}{后记}
+    \addcontentsline{toc}{chapter}{后记}
+    感谢参与讨论的同学。
+  \fi
+\fi
+\end{latexblock}
+不要把姓名写在条件结束命令之后。匿名模式不会自动识别你写在附录、图题或正文中的身份线索。成果目录是否保留以及如何匿名，须按当届送审说明处理。

@@ -38,7 +38,9 @@ def check(degree, mode):
     sizes = run("pdfinfo", "-f", "1", "-l", str(len(raw)), pdf)
     require(sizes.count("(A4)") == len(raw), "paper size")
     body = "".join(pages)
-    require("??" not in body and "[1]Cochran" in body, "citation")
+    require("??" not in body, "citation")
+    # GB/T 7714-2015 capitalises western surnames, the 2025 edition does not.
+    require(("[1]COCHRAN" if bachelor else "[1]Cochran") in body, "default bibliography style")
     extra = {"bachelor": 0, "master": 1, "doctor": 2}[degree]
     expected = (25 if duplex else 10 if blind else 14) + 2 * extra
     require(len(pages) == expected, "page count")

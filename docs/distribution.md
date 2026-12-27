@@ -2,7 +2,7 @@
 
 ## 新手入口
 
-将 [Beta.5 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-online.zip) 整包导入 Overleaf 或 TeXPage，选择 XeLaTeX 编译 `main.tex`。选择文献格式只需在 `setup.tex` 修改 `style`，没有额外的样式安装步骤。本地安装一节仅供希望在自己电脑上编译的用户参考。
+将 [写作 ZIP](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-online.zip) 整包导入 Overleaf 或 TeXPage，选择 XeLaTeX 编译 `main.tex`。选择文献格式只需在 `setup.tex` 修改 `style`，没有额外的样式安装步骤。本地安装一节仅供希望在自己电脑上编译的用户参考。
 
 ## 两种项目包
 
@@ -24,7 +24,7 @@ docker version
 sh build-docker.sh
 ```
 
-首次运行需要联网拉取镜像，编译容器禁用网络。输出为 `build/main.pdf`。v1.2.0 和 v1.3.0-beta.1 发布的项目包未含脚本，在这两个旧包的目录可直接执行等价命令。
+首次运行需要联网拉取镜像，编译容器禁用网络。输出为 `build/main.pdf`。也可以在同一目录直接执行等价命令。
 
 ```sh
 mkdir -p build
@@ -71,10 +71,12 @@ kpsewhich gb7714-2025.cbx
 
 ## 旧项目迁移
 
-1. 保留 v1.1.0 副本，先试编全新示例。已有 Docker 命令和九个入口继续可用。
+以下步骤适用于从 [sysuthesis/thesis](https://github.com/sysuthesis/thesis) 的 v1.x 版本迁移。现仓库的版本号从 v0.1.0 重新开始，内容接续 v1.3.0-beta.5。
+
+1. 保留旧项目副本，先试编全新示例。已有 Docker 命令和九个入口继续可用。
 2. 按字段迁移 `setup.tex` 中的题名、关键词、专业。版式和匿名逻辑已移入扩展，旧设置不要整份覆盖。迁移身份信息到私人目录。
 3. 复制摘要、章节、图表和文献库。在线项目只复制 `\begin{document}` 与 `\end{document}` 之间的内容，额外宏包放在 `content-preamble.tex`。
-4. 从 BibTeX 迁移到 BibLaTeX/Biber 时保留数据库扩展名，检查旧 `\citep` 等引用命令。默认 2025 数字顺序制。若学院指定 2015 版则切换为 `gb7714-2015`。清除旧辅助文件，重查引文和参考文献。
+4. 从 BibTeX 迁移到 BibLaTeX/Biber 时保留数据库扩展名，检查旧 `\citep` 等引用命令。本科默认 `gb7714-2015`，硕士和博士默认 `gb7714-2025`，学院另有要求时再切换。清除旧辅助文件，重查引文和参考文献。
 5. 本地执行 `latexmk -xelatex -no-shell-escape main.tex`。若无法自动调用 Biber，先执行 `xelatex main.tex`、`biber main`，再运行两次 XeLaTeX。
 
 ## 维护与验证

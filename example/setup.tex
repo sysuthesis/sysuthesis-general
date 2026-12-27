@@ -14,5 +14,9 @@
     {\typeout{SYSUThesis: using private/identity.tex}}
     {\typeout{SYSUThesis: using sample identity.tex}\input{identity}}
 \fi
-% 参考文献：gb7714-2025 / gb7714-2015 / gb7714-2025ay
-\sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2025}
+% 参考文献样式：gb7714-2015 / gb7714-2025 / gb7714-2025ay，学院另有要求时修改对应一行。
+\ifBachelor % 本科
+  \sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2015}
+\else       % 硕士、博士
+  \sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2025}
+\fi

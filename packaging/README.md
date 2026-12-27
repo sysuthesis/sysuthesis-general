@@ -1,10 +1,10 @@
-# SYSUThesis General — v1.3.0-beta.5
+# SYSUThesis General — v0.1.0
 
 Community-maintained thesis examples and formatting extensions for Sun Yat-sen University. This is an unofficial companion to Renier Tan's sysuthesis class. It provides three degree tracks, anonymous review, electronic and duplex output, and a separate typesetting workbook. Always check your department's current requirements.
 
 ## Start without installing software
 
-Import sysuthesis-online.zip in Overleaf or TeXPage. Select main.tex and XeLaTeX. Switch to GB/T 7714-2015 by changing only the style in setup.tex to gb7714-2015. The writing ZIP includes the 2015 numeric and both 2025 styles.
+Import sysuthesis-online.zip in Overleaf or TeXPage. Select main.tex and XeLaTeX. Bachelor theses default to GB/T 7714-2015, master and doctoral theses to GB/T 7714-2025. To switch, change only the style for your degree in setup.tex. The writing ZIP includes the 2015 numeric and both 2025 styles.
 
 ## Optional lists and keywords
 
@@ -32,12 +32,12 @@ Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind
 
 Dependencies include ctex, fontspec, unicode-math, etoolbox, booktabs, biblatex-gb7714-2015 (including 2025 styles or install the four 2025 files separately), listings, keytheorems, pdfpages, subcaption, longtable, algorithm2e, TikZ and PGFPlots. The class selects system fonts or substitutes depending on the environment. Only XeLaTeX is supported here.
 
-The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb7714-2015 or gb7714-2025ay if required. The online archive includes six unmodified style files by Hu Zhenzhen (LPPL 1.3c or later). See https://github.com/hushidong/biblatex-gb7714-2025 for the sources.
+The default style is gb7714-2015 for bachelor theses and gb7714-2025 for master and doctoral theses. Edit the line for your degree in setup.tex to use another style, including gb7714-2025ay. The online archive includes six unmodified style files by Hu Zhenzhen (LPPL 1.3c or later). See https://github.com/hushidong/biblatex-gb7714-2025 for the sources.
 
 ## License and maintenance
 
-Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/, charts/, chapters/, front-lists.tex and references.bib next to the manual source. The examples use Biber with gb7714-2025, keytheorems, algorithm2e, subcaption, longtable and the mwe test image. Noto Serif and Sans CJK SC are preferred with Fandol as fallback. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
+Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/sysuthesis-general under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/, charts/, chapters/, front-lists.tex and references.bib next to the manual source. The examples use Biber with gb7714-2025, keytheorems, algorithm2e, subcaption, longtable and the mwe test image. Noto Serif and Sans CJK SC are preferred with Fandol as fallback. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
 
 The upstream class and sysuvisual are maintained by Renier Tan, copyright 2024–2026, LPPL 1.3c or later. https://ctan.org/pkg/sysuthesis · https://github.com/irenier/sysuthesis
 
-Report companion issues at https://github.com/sysuthesis/thesis/issues.
+Report companion issues at https://github.com/sysuthesis/sysuthesis-general/issues.

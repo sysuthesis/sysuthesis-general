@@ -2,20 +2,24 @@
 文献条目保存在 \file{references.bib}，由 Biber 处理。文献表自动排在附录之前，不需要另写输出命令，见\secref{sec:bibposition}。
 
 \section{选择文献样式}\label{sec:bibstyle}
-样式在 \file{setup.tex} 中设置，默认采用 GB/T 7714—2025 顺序编码制。学院指定其他样式时，只修改 \key{style} 的值。
+样式在 \file{setup.tex} 中设置，本科默认采用 GB/T 7714—2015 顺序编码制，硕士和博士默认采用 GB/T 7714—2025 顺序编码制。学院指定其他样式时，只修改所用学位那一行的 \key{style} 值。
 \begin{latexblock}
-\sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2015}
+\ifBachelor % 本科
+  \sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2015}
+\else       % 硕士、博士
+  \sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2025}
+\fi
 \end{latexblock}
 \begin{reftable}
 \begin{tabularx}{\linewidth}{@{}L{9em}Y@{}}
 \toprule 样式 & 说明\\\midrule
-\dft{gb7714-2025} & 2025 版顺序编码制，默认值。\\
-\key{gb7714-2015} & 2015 版顺序编码制。\\
+\dft{gb7714-2015} & 2015 版顺序编码制，本科默认值。\\
+\dft{gb7714-2025} & 2025 版顺序编码制，硕士和博士默认值。\\
 \key{gb7714-2025ay} & 2025 版著者-出版年制。\\
 \bottomrule
 \end{tabularx}
 \end{reftable}
-三种样式都已包含在写作包中。更换样式后，正文中的引用命令和文献库不需要修改。整个项目只保留一处文献设置。
+三种样式都已包含在写作包中。更换样式后，正文中的引用命令和文献库不需要修改。不要在其他文件中重复设置文献样式。
 
 \section{三种样式对比}\label{sec:stylecompare}
 下面用同一段正文比较三种样式。其中的中文论文为虚构示例。

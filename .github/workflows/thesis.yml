@@ -97,13 +97,16 @@ jobs:
         run: python3 scripts/check_bundles.py ${{ matrix.channel }}
 
   release:
-    if: github.event_name == 'push' && github.repository == 'sysuthesis/thesis' && github.ref_type == 'tag' && github.event.created
+    if: github.event_name == 'push' && github.repository == 'sysuthesis/sysuthesis-general' && github.ref_type == 'tag' && github.event.created
     needs: [verify, test-bundles]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: thesis-pdfs
@@ -133,24 +136,19 @@ jobs:
           sha=$(gh api "repos/$GH_REPO/commits/$ref" --jq .sha)
           test "$sha" = "$GITHUB_SHA"
           flags=(--verify-tag --generate-notes)
-          intro=''
           if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$ ]]; then
             flags+=(--prerelease --latest=false)
-            intro="这是供试用的预发布版。[最新正式版](https://github.com/sysuthesis/thesis/releases/latest)仍可单独下载。"
           elif [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::Unsupported release tag"
             exit 1
           fi
-          if [[ "$TAG" == v1.3.0-beta.2 ]]; then
-            intro+=$'\n\n本版新增 64 页使用手册，分五篇十五章、七个附录。内含 LaTeX 入门、项目文件结构、十二种图表与源码对照、Zotero、版式速查、院系规范核对和开发工具指南。\n\n**无需在电脑上安装 TeX**，把 sysuthesis-online.zip 导入在线编辑器即可。项目包已含 2015 顺序编码及两种 2025 文献样式。院系指定 2015 时，将 setup.tex 中的 style 改成 gb7714-2015 并重新编译。已有 Docker 的用户可解压后执行 sh build-docker.sh。\n\n'
-          fi
-          if [[ "$TAG" == v1.3.0-beta.4 ]]; then
-            intro+=$'\n\n### 本版更新\n\n- 82 页使用手册加入三种文献样式的实际排印对比，逐条展示 20 条练习文献的源码和效果。\n- 补充图目录、表目录、符号说明表、缩略语表及中英文关键词示例。\n- 练习册更名为 `sysuthesis-workbook.pdf`。使用 `./build-docker workbook` 编译，旧命令 `./build-docker guide` 仍可用。\n\n'
-          fi
-          if [[ "$TAG" == v1.3.0-beta.5 ]]; then
-            intro+=$'\n\n### 本版更新\n\n- 使用手册重新编写，共 42 页，分为快速开始、使用指南和参考三部分，另有五个附录。配置参数、命令和格式数值集中列在参考部分。\n- 手册中的主要源码示例都附有排印效果，并列出本科、硕士和博士论文的封面、摘要、标题、附录与页眉对比。\n- LaTeX 入门和图表讲解移入排版练习册。\n\n论文的排版设置与 beta.4 相同，已有论文不需要修改。\n\n'
+          # The release page quotes this version's section of the changelog.
+          intro=$(awk -v tag="$TAG" '/^## / { found = ($2 == tag); next } found' CHANGELOG.md)
+          if [[ -z "${intro//[[:space:]]/}" ]]; then
+            echo "::error::CHANGELOG.md has no section for $TAG"
+            exit 1
           fi
           gh release create "${flags[@]}" \
             --title "SYSUThesis $TAG · 中山大学本硕博论文模板（通用版）" \
-            --notes "${intro}Overleaf 和 TeXPage 请导入 sysuthesis-online.zip，使用 XeLaTeX 编译 main.tex。sysuthesis-general.zip 为 CTAN 格式的独立发行包，尚未提交 CTAN。使用说明见 sysuthesis-manual.pdf。默认 GB/T 7714-2025 数字顺序制，可切换 2015 版。sysuthesis-workbook.pdf 是排版练习册，含十二种可编辑图表，配套中文手册见源码 docs/guide.md。九份论文示例按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
+            --notes "${intro}"$'\n\n### 下载说明\n\n'"Overleaf 和 TeXPage 请导入 sysuthesis-online.zip，使用 XeLaTeX 编译 main.tex。sysuthesis-general.zip 为 CTAN 格式的独立发行包，尚未提交 CTAN。使用说明见 sysuthesis-manual.pdf。文献样式本科默认 GB/T 7714-2015，硕士和博士默认 GB/T 7714-2025，均可切换。sysuthesis-workbook.pdf 是排版练习册，含十二种可编辑图表，配套中文手册见源码 docs/guide.md。九份论文示例按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
             -- "$TAG" "${files[@]}"

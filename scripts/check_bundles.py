@@ -267,7 +267,9 @@ def test(channel, source, jobs):
             main.write_text(text)
             if variant and variant.startswith("gb"):
                 setup = copy / "setup.tex"
-                setup.write_text(setup.read_text().replace("style=gb7714-2025}", f"style={variant}}}"))
+                text = setup.read_text()
+                require(text.count("style=gb7714-2025}") == 1, "graduate style setting")
+                setup.write_text(text.replace("style=gb7714-2025}", f"style={variant}}}"))
             if variant.startswith("long-"):
                 long_fields(copy)
             if variant == "lists":
@@ -326,7 +328,7 @@ def test(channel, source, jobs):
             result = compile_one(("master", "blind"), style)
             text = "".join(subprocess.check_output(["pdftotext", result, "-"]).decode().split())
             require("cochran" in text.lower() and "1977" in text and "??" not in text, style)
-            require(("[1]" in text) == (style == "gb7714-2015"), style + " citation mode")
+            require(("[1]COCHRAN" in text) == (style == "gb7714-2015"), style + " citation mode")
         print(channel, "OK: nine PDFs, workbook, mock scan, two alternative styles", flush=True)
 
 

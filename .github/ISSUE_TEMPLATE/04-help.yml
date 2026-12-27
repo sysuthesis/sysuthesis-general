@@ -11,7 +11,7 @@ body:
   id: env
   attributes:
     label: 模板版本和编译环境
-    description: 例如 v1.2.0，硕士盲审，Overleaf，XeLaTeX，TeX Live 2026。
+    description: 例如 v0.1.0，硕士盲审，Overleaf，XeLaTeX，TeX Live 2026。
   validations:
     required: true
 - type: textarea

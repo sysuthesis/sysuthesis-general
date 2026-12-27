@@ -2,7 +2,7 @@
 
 ## 先定位问题
 
-在[已有 Issue](https://github.com/sysuthesis/thesis/issues?q=is%3Aissue) 中搜索报错或关键词。能复现同一问题时，在原帖补充版本差异。新问题请[选择反馈类型](https://github.com/sysuthesis/thesis/issues/new/choose)。
+在[已有 Issue](https://github.com/sysuthesis/sysuthesis-general/issues?q=is%3Aissue) 中搜索报错或关键词。能复现同一问题时，在原帖补充版本差异。新问题请[选择反馈类型](https://github.com/sysuthesis/sysuthesis-general/issues/new/choose)。
 
 | 类型 | 有用的证据 |
 | --- | --- |

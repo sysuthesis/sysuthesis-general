@@ -1,6 +1,6 @@
 # SYSUThesis General · 中山大学本硕博论文模板（通用版）
 
-一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 模板](https://github.com/sysuthesis/mbathesis)单独维护，依据 2012 年的格式要求制作，未必符合现行规定，使用前请向学院确认。
+一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。当前为 0.x 开发版本，后续版本可能调整用法，见[更新日志](CHANGELOG.md)。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 模板](https://github.com/sysuthesis/mbathesis)单独维护，依据 2012 年的格式要求制作，未必符合现行规定，使用前请向学院确认。
 
 [快速开始](#快速开始) · [写作指南](docs/guide.md) · [排版练习册](#排版练习册) · [提交前检查](#提交前检查) · [反馈与协作](#反馈与协作)
 
@@ -8,10 +8,10 @@
 
 | 目标 | 先打开 | 能看到什么 |
 | --- | --- | --- |
-| 开始写论文 | [正式版写作 ZIP](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip) | 导入在线编辑器，或解压后在本机编译 |
-| 学习模板 | [使用手册](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-manual.pdf) | `sysuthesis-manual.pdf` 说明设置、排版功能、参数、故障排查与提交流程 |
+| 开始写论文 | [写作 ZIP](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-online.zip) | 导入在线编辑器，或解压后在本机编译 |
+| 学习模板 | [使用手册](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-manual.pdf) | `sysuthesis-manual.pdf` 说明设置、排版功能、参数、故障排查与提交流程 |
 | 练习排版 | [练习册源码](example/workbook.tex) · [下载与编译](#排版练习册) | `sysuthesis-workbook.pdf` 含 LaTeX 入门，以及图表、公式、代码与文献的源码和排印效果 |
-| 比较不同版本 | [九份论文样例](https://github.com/sysuthesis/thesis/releases/latest) | 对照本硕博三种学位的封面、匿名处理和双面页序 |
+| 比较不同版本 | [九份论文样例](https://github.com/sysuthesis/sysuthesis-general/releases/latest) | 对照本硕博三种学位的封面、匿名处理和双面页序 |
 
 ### 不装软件，直接开始写作
 
@@ -26,13 +26,11 @@
 3. 在 `setup.tex` 填题名、专业和关键词，在 `content.tex` 和 `chapters/` 写正文，在 `references.bib` 整理文献。先改一段，确认 PDF 更新后再迁入全文。
 4. 需要显示身份时，将 `identity.tex` 复制为 `private/identity.tex`，仅在私人项目中填写。送审前按[检查清单](#提交前检查)逐页复核。
 
-**试用新版**　[Beta.5 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-online.zip) · [配套手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-manual.pdf) · [版本说明](https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.5)。该包内置三种文献样式。已发布版本的文件名、章节和功能以随包说明为准。
-
 ## 排版练习册
 
-[下载 Beta.5 练习册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-workbook.pdf) · [下载正式版练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [查看源码](example/workbook.tex)
+[下载练习册 PDF](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-workbook.pdf) · [查看源码](example/workbook.tex)
 
-从 Beta.4 起，练习册由 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当前源码根目录运行以下命令。
+在源码根目录运行以下命令，生成 `sysuthesis-workbook.pdf`。
 
 ```sh
 ./build-docker workbook
@@ -40,7 +38,7 @@
 
 打开 `build/sysuthesis-workbook.pdf`，对照 [example/workbook.tex](example/workbook.tex) 修改一张图或一条引用，再次编译比较结果。练习册单独生成，不会插入学位论文。旧命令 `./build-docker guide` 仍可用，并额外生成 `build/guide.pdf`。
 
-在新版写作 ZIP 中，将 `main.tex` 的 `OutputMode` 改为 `workbook`，再编译 `main.tex`。此模式忽略学位，跳过个人信息。旧包使用 `guide`，新版也兼容该值。恢复写论文时改回 `blind`、`electronic` 或 `print`。
+在写作 ZIP 中，将 `main.tex` 的 `OutputMode` 改为 `workbook`，再编译 `main.tex`。此模式忽略学位，跳过个人信息。旧值 `guide` 仍可使用。恢复写论文时改回 `blind`、`electronic` 或 `print`。
 
 | 练习内容 | 源码位置 |
 | --- | --- |
@@ -58,27 +56,27 @@
 | 排算法、贴代码、插入引用和脚注 | [算法与代码](docs/guide.md#算法与代码) · [文献与脚注](docs/guide.md#文献与脚注) |
 | 准备附录、匿名稿、签名页与印刷稿 | [附录与致谢](docs/guide.md#附录与致谢) · [盲审与定稿](docs/guide.md#盲审与定稿) · [排错](docs/guide.md#排错) |
 
-## 最新正式版与其他使用方式
+## 其他使用方式
 
 | 使用环境 | 入口 | 操作 |
 | --- | --- | --- |
-| Overleaf | [从最新在线包导入](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2Fsysuthesis%2Fthesis%2Freleases%2Flatest%2Fdownload%2Fsysuthesis-online.zip) | 若远程导入失败，将下方 ZIP 手动上传为新项目 |
-| TeXPage 或 Overleaf | [在线项目 ZIP](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip) | 导入 ZIP，主文件选 `main.tex`，编译器选 XeLaTeX |
-| 本地 TeX Live / MacTeX | [内置模板文件的项目包](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip) | 完整解压后在主文件目录执行 `latexmk -xelatex -no-shell-escape main.tex`，打开 `main.pdf` |
-| 手动管理依赖 | [CTAN 格式发行包](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-general.zip) | 依赖另装的 `sysuthesis` 文档类和文献样式。此包尚未提交 CTAN |
+| Overleaf | [从最新在线包导入](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2Fsysuthesis%2Fsysuthesis-general%2Freleases%2Flatest%2Fdownload%2Fsysuthesis-online.zip) | 若远程导入失败，将下方 ZIP 手动上传为新项目 |
+| TeXPage 或 Overleaf | [在线项目 ZIP](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-online.zip) | 导入 ZIP，主文件选 `main.tex`，编译器选 XeLaTeX |
+| 本地 TeX Live / MacTeX | [内置模板文件的项目包](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-online.zip) | 完整解压后在主文件目录执行 `latexmk -xelatex -no-shell-escape main.tex`，打开 `main.pdf` |
+| 手动管理依赖 | [CTAN 格式发行包](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-general.zip) | 依赖另装的 `sysuthesis` 文档类和文献样式。此包尚未提交 CTAN |
 | 本地 Docker | [快速开始](#快速开始) | 使用 GitHub 仓库和原有命令，无需本机 TeX |
-| 离线阅读 | [PDF 用户手册](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-manual.pdf) | 安装、写作、文献、签字页及 v1.1.0 迁移 |
+| 离线阅读 | [PDF 用户手册](https://github.com/sysuthesis/sysuthesis-general/releases/latest/download/sysuthesis-manual.pdf) | 安装、写作、文献、签字页及旧项目迁移 |
 
 下载写作 ZIP 后也可完整解压，在包含 `main.tex` 的目录执行 `sh build-docker.sh`，查看 `build/main.pdf`。[安装与排错](docs/distribution.md#本地安装)涵盖 Docker、MacTeX 和 TeX Live。
 
 ## 参考文献
 
-使用 BibLaTeX 和 Biber。只改 `setup.tex` 中的 `style` 值，保留 `resource=references.bib`，然后重新编译。旧包缺少样式时可换用内置三种样式的 Beta.5 写作包。
+使用 BibLaTeX 和 Biber。`setup.tex` 按学位分别设置样式。需要更换时，只改所用学位那一行的 `style` 值，保留 `resource=references.bib`，然后重新编译。
 
 | 样式值 | 用途 | 本例中的区别 |
 | --- | --- | --- |
-| `gb7714-2025` | 2025 数字顺序制，默认 | 上标编号，按首次引用顺序排列 |
-| `gb7714-2015` | 学院要求 2015 版时使用 | 同样使用编号，示例中的英文姓氏为大写 |
+| `gb7714-2025` | 2025 数字顺序制，硕士和博士默认 | 上标编号，按首次引用顺序排列 |
+| `gb7714-2015` | 2015 数字顺序制，本科默认 | 同样使用编号，示例中的英文姓氏为大写 |
 | `gb7714-2025ay` | 2025 著者与出版年制 | 正文显示作者、年份，文末条目不编号 |
 
 [手册第 6 章](packaging/manual/06-references.tex)对照同一段正文的三种排印效果。`demo` 开头的条目是虚构练习材料，正式写作时请替换为实际查阅的来源。参阅[文献与脚注](docs/guide.md#文献与脚注)。
@@ -94,12 +92,12 @@
 安装并启动 Docker。首次运行需要联网拉取 [SYSUThesis TeX Live](https://github.com/sysuthesis/texlive)。在终端执行
 
 ```sh
-git clone https://github.com/sysuthesis/thesis.git
-cd thesis
+git clone https://github.com/sysuthesis/sysuthesis-general.git
+cd sysuthesis-general
 ./build-docker master blind
 ```
 
-打开 `build/master-blind.pdf`。以下命令用于 Git 仓库根目录，在线包请按[写作 ZIP 说明](#最新正式版与其他使用方式)操作。
+打开 `build/master-blind.pdf`。以下命令用于 Git 仓库根目录，在线包请按[写作 ZIP 说明](#其他使用方式)操作。
 
 脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、Biber 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
 
@@ -172,21 +170,21 @@ python3 tests/check.py
 
 ## 反馈与协作
 
-[报告错误、核对规范或提建议](https://github.com/sysuthesis/thesis/issues/new/choose) · [查找已有问题](https://github.com/sysuthesis/thesis/issues) · [贡献指南](CONTRIBUTING.md)
+[报告错误、核对规范或提建议](https://github.com/sysuthesis/sysuthesis-general/issues/new/choose) · [查找已有问题](https://github.com/sysuthesis/sysuthesis-general/issues) · [贡献指南](CONTRIBUTING.md)
 
 请使用模拟数据复现问题，移除姓名、学号、签名和本机路径。涉及院系规范时请注明适用年份、学位和公开文件页码。
 
 ## 自动验证与发布
 
-[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在向 main 发起或更新 PR、推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-workbook`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
+[GitHub Actions](https://github.com/sysuthesis/sysuthesis-general/actions/workflows/thesis.yml) 在向 main 发起或更新 PR、推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-workbook`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
 
-只有向 `sysuthesis/thesis` 推送新标签才会发布。形如 `v1.3.0-beta.1` 的标签（支持 alpha、beta、rc 加序号）会标记为预发布，下载请从[版本列表](https://github.com/sysuthesis/thesis/releases)进入。主页和本文的 `releases/latest` 链接始终用于正式版。其他不符合规则的标签会被拒绝发布。
+只有向 `sysuthesis/sysuthesis-general` 推送新标签才会发布。推送前须在 [CHANGELOG.md](CHANGELOG.md) 中写好该版本的说明，发布页会引用这一节。形如 `v0.2.0-beta.1` 的标签（支持 alpha、beta、rc 加序号）会标记为预发布，下载请从[版本列表](https://github.com/sysuthesis/sysuthesis-general/releases)进入。主页和本文的 `releases/latest` 链接始终指向最近一个非预发布版本。其他不符合规则的标签会被拒绝发布。
 
-正式版使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
+其余版本使用 `v主版本.次版本.修订号`，1.0.0 之前也是如此。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 
 ```sh
-git tag -a v1.2.1 -m 'SYSUThesis v1.2.1' HEAD
-git push origin refs/tags/v1.2.1
+git tag -a v0.1.1 -m 'SYSUThesis v0.1.1' HEAD
+git push origin refs/tags/v0.1.1
 ```
 
 发布任务直接使用本次验证通过的九份论文 PDF、练习册、手册及两份 ZIP，共 13 个附件。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。

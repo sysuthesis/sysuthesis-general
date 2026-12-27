@@ -4,7 +4,7 @@
 
 ## 直接在浏览器写作
 
-将 sysuthesis-online.zip 整包导入 Overleaf 或 TeXPage，选 main.tex 和 XeLaTeX 后编译。默认使用 2025 顺序编码制。若院系要求 2015，打开 setup.tex，将 `style=gb7714-2025` 改为 `style=gb7714-2015`，重新编译即可。三种样式已经随项目提供。
+将 sysuthesis-online.zip 整包导入 Overleaf 或 TeXPage，选 main.tex 和 XeLaTeX 后编译。本科默认使用 GB/T 7714-2015 顺序编码制，硕士和博士默认使用 2025 顺序编码制。院系另有要求时，打开 setup.tex，修改所用学位那一行的 `style` 值，重新编译即可。三种样式已经随项目提供。
 
 ## 选择编译环境
 
@@ -18,7 +18,7 @@
 2. 在 main.tex 顶部将 DegreeName 改为 bachelor（本科）、master（硕士）或 doctor（博士）。OutputMode 选 electronic（电子版）、blind（盲审）、print（印刷）或 workbook（练习册）。使用小写英文。练习册不读取身份文件，旧值 guide 仍可使用。
 3. 在 setup.tex 修改题名、专业和关键词。将 identity.tex 复制为 private/identity.tex 再填写姓名、学号和导师。请勿把身份证明或签字扫描件传入公开项目。
 4. 编辑 content.tex、chapters/ 和 references.bib。盲审前检查正文、图片、引文、附件、文件名和 PDF 属性。硕博电子版如需替换前五页，将五页 PDF 放在 private/master-front.pdf 或 private/doctor-front.pdf。上传云端前请核对隐私要求。
-5. 更换文献样式或学位后建议清理缓存，再从头编译。详细说明见 https://github.com/sysuthesis/thesis/blob/main/docs/guide.md 。
+5. 更换文献样式或学位后建议清理缓存，再从头编译。详细说明见 https://github.com/sysuthesis/sysuthesis-general/blob/main/docs/guide.md 。
 
 ## 图表目录、符号与缩略语
 
@@ -34,6 +34,8 @@
 
 看到 `Select XeLaTeX` 时修改编译器并清除缓存。看到 `Invalid DegreeName` 或 `Invalid OutputMode` 时，按提示修改主文件顶部相应字段。编译失败后，预览窗口或本地目录可能仍保留上一次的 PDF，请确认本次编译成功后再提交。
 
-## 从 v1.1.0 迁移
+## 从旧仓库迁移
+
+本模板原在 sysuthesis/thesis 仓库发布，最后一版为 v1.3.0-beta.5。现仓库的版本号从 v0.1.0 重新开始。
 
 保留原工程备份，在新工程中迁移正文、图表、文献和个人配置。不要直接覆盖新的 setup.tex、sysuthesis-general.sty 或 main.tex。旧 content.tex 的文档环境、导言区不要复制到在线包的正文中。原仓库的 Docker 命令仍可使用。

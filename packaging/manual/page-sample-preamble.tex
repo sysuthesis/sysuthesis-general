@@ -1,0 +1,20 @@
+% Preamble of the page samples shown in the manual. Built by scripts/bundles.py.
+\usepackage{listings,subcaption,longtable}
+\input{charts/style}
+\ifBlind\else
+  \sysusetup[info]{
+    supervisors = {张示例~教授, 李示例~副教授},
+    supervisors* = {Prof.~Zhang, Assoc.~Prof.~Li}
+  }
+\fi
+% The title variant keeps the three keywords of setup.tex.
+\providecommand{\PageVariant}{}
+\ifdefstring{\PageVariant}{title}{%
+  \sysusetup[info]{title = {高校自习空间利用效率\\及资源配置优化研究}}%
+}{\sysusetup[info]{
+  keywords = {校园自习空间, 座位利用率, 多时点抽样调查,
+              教学资源配置, 供需差异分析, 空间规划},
+  keywords* = {campus study spaces, seat occupancy,
+               time sampling, resource allocation,
+               supply and demand, space planning}
+}}

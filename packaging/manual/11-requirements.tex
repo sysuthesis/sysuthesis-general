@@ -16,6 +16,7 @@
 图表和公式编号 & 按章，格式为 2.1 & 按章，格式为 2-1\\
 图题与表题 & 图题在下，表题在上，五号 & 同本科\\
 目录深度 & 四级 & 两级（章和一级节）\\
+页眉 & 章标题；印刷稿偶数页为“中山大学本科生毕业论文（设计）” & 奇数页为章标题，偶数页为“中山大学硕士学位论文”或“中山大学博士学位论文”；盲审稿均为章标题\\
 页码 & 页脚居中。前置部分为大写罗马数字，正文为阿拉伯数字 & 同本科\\
 脚注 & 带圈数字 & 同本科\\
 文献表字号 & 五号 & 与正文相同\\
@@ -24,6 +25,14 @@
 \bottomrule
 \end{tabularx}
 \end{reftable}
+\begin{pageresult}[16]
+\samplepage{.31}{bachelor}{10}{本科正文页}\hfill
+\samplepage{.31}{master}{19}{硕士正文页}\hfill
+\samplepage{.31}{doctor}{19}{博士正文页}\par\medskip\noindent
+\samplepage[75 765 75 36]{.31}{bachelor}{12}{本科电子稿偶数页页眉}\hfill
+\samplepage[75 765 75 36]{.31}{master}{20}{硕士偶数页页眉}\hfill
+\samplepage[75 765 75 36]{.31}{doctor}{20}{博士偶数页页眉}
+\end{pageresult}
 \warning{本科规范指定 GB/T 7714—2015，与模板的默认样式不同。执行该规范时，请按\secref{sec:bibstyle}切换样式。}
 
 \section{规范依据}\label{sec:sources}

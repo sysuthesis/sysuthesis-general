@@ -27,25 +27,37 @@
 \subsection{纳入条件}
 \subsubsection{开放时段}
 \end{latexblock}
-不编号的标题使用带星号的命令。需要列入目录时，另加一行。
+\begin{pageresult}[13]
+\samplepage[75 562 75 75]{.31}{bachelor}{10}{本科}\hfill
+\samplepage[75 491 75 75]{.31}{master}{19}{硕士}\hfill
+\samplepage[75 491 75 75]{.31}{doctor}{19}{博士，与硕士相同}
+\end{pageresult}
+本科论文的四级标题全部编号。研究生论文只为前三级编号，\cs{subsubsection} 不显示编号。
+
+不编号的标题使用带星号的命令。\cs{markboth} 设置页眉，\cs{addcontentsline} 将标题列入目录。
 \begin{latexblock}
 \chapter*{符号说明}
+\markboth{符号说明}{符号说明}
 \addcontentsline{toc}{chapter}{符号说明}
 \end{latexblock}
+\begin{pageresult}[9]
+\samplepage[75 690 75 36]{.48}{bachelor}{9}{标题不编号，页眉同步更新}\hfill
+\samplepage[75 655 75 68]{.48}{bachelor}{6}{目录中的“符号说明”}
+\end{pageresult}
 示例正文用 \cs{ifBachelor}、\cs{ifDoctor} 等条件区分学位。替换示例时，条件命令与对应的 \cs{fi} 要成对保留或删除，用法见\secref{sec:conditionals}。
 
 \section{交叉引用}\label{sec:crossref}
 用 \cs{label} 为对象命名，再用下表中的命令引用。编号变化后，引用会随之更新。
 \begin{reftable}
-\begin{tabularx}{\linewidth}{@{}L{5em}L{8em}L{15em}Y@{}}
-\toprule 对象 & 标签示例 & 引用写法 & 标签位置\\\midrule
-章 & \key{ch:design} & \cmd{第~\ref{ch:design}~章} & 标题之后\\
-节 & \key{sec:sample} & \cmd{第~\ref{sec:sample}~节} & 标题之后\\
-图 & \key{fig:site} & \cmd{图~\ref{fig:site}} & \cs{caption} 之后\\
-表 & \key{tab:pilot} & \cmd{表~\ref{tab:pilot}} & \cs{caption} 之后\\
-公式 & \key{eq:rate} & \cmd{式~\eqref{eq:rate}} & 公式环境内\\
-附录 & \key{app:rules} & \cmd{附录~\ref{app:rules}} & 标题之后\\
-页码 & 任意标签 & \cmd{第~\pageref{ch:design}~页} & 同上\\
+\begin{tabularx}{\linewidth}{@{}L{3em}L{13.5em}L{6em}Y@{}}
+\toprule 对象 & 引用写法 & 排印效果 & 标签位置\\\midrule
+章 & \cmd{第~\ref{ch:body}~章} & 第~\ref{ch:body}~章 & 标题之后\\
+节 & \cmd{第~\ref{sec:sections}~节} & 第~\ref{sec:sections}~节 & 标题之后\\
+图 & \cmd{图~\ref{fig:site}} & 图~\ref{fig:site} & \cs{caption} 之后\\
+表 & \cmd{表~\ref{tab:pilot}} & 表~\ref{tab:pilot} & \cs{caption} 之后\\
+公式 & \cmd{式~\eqref{eq:weighted}} & 式~\eqref{eq:weighted} & 公式环境内\\
+附录 & \cmd{附录~\ref{app:install}} & 附录~\ref{app:install} & 标题之后\\
+页码 & \cmd{第~\pageref{fig:site}~页} & 第~\pageref{fig:site}~页 & 同被引用的对象\\
 \bottomrule
 \end{tabularx}
 \end{reftable}
@@ -55,14 +67,21 @@
 \begin{latexblock}
 本次统计开放座位\footnote{检修中的座位不计入总数。}。
 \end{latexblock}
+\begin{pageresult}[7]
+\centering
+\samplepage[75 542 75 281]{.8}{bachelor}{10}{正文中的标记}\par\smallskip
+\samplepage[75 50 75 762]{.8}{bachelor}{10}{页底的脚注}
+\end{pageresult}
 论文中的脚注使用带圈数字，每页重新编号。不要在标题和图表题名中使用脚注。表格的说明文字放在表格下方。
 
 较长的引文使用 \key{quote} 环境单独成段，并注明出处和页码。
 \begin{latexblock}
 \begin{quote}
-引文内容。\cite[23]{cochran}
+抽样方案应在收集数据之前确定，并在论文中写明总体、抽样单位
+和样本量。\cite[23]{cochran}
 \end{quote}
 \end{latexblock}
+\showresult
 
 \section{图}\label{sec:figures}
 图片放在 \file{figures/} 中。线条图优先使用 PDF 格式，照片和截图可用 JPG 或 PNG。图题位于图的下方。
@@ -80,38 +99,35 @@
 \key{htbp} 允许图片出现在当前位置、页顶、页底或单独一页。图片可能移到后面的页面，正文应使用图号引用，不写“下图”。
 
 \subsection{子图}
-子图需要加载 \key{subcaption}。两幅子图之间不能有空行，否则会上下排列。
+子图需要加载 \key{subcaption}。下例还需在导言区加入 \cmd{\input{charts/style}}。
 \begin{latexblock}
 \begin{figure}[htbp]
   \centering
-  \begin{subfigure}[t]{.45\linewidth}
-    \centering\rule{.4\linewidth}{4mm}
-    \caption{上午}\label{fig:am}
+  \begin{subfigure}[b]{.47\linewidth}
+    \centering\input{charts/line}
+    \caption{一天内的变化}\label{fig:daily}
   \end{subfigure}\hfill
-  \begin{subfigure}[t]{.45\linewidth}
-    \centering\rule{.9\linewidth}{4mm}
-    \caption{晚间}\label{fig:pm}
+  \begin{subfigure}[b]{.47\linewidth}
+    \centering\input{charts/box}
+    \caption{两室的分布}\label{fig:spread}
   \end{subfigure}
-  \caption{同一地点的时点比较}\label{fig:day}
+  \caption{自习室座位利用率（模拟）}\label{fig:occupancy}
 \end{figure}
+乙室的中位数低于甲室，见图~\ref{fig:spread}。
 \end{latexblock}
 \showresult
-示例用色块代替图片。换成 \cs{includegraphics} 时，宽度写 \cmd{width=\linewidth}，即当前子图的宽度。
+\key{[b]} 使两幅子图底部对齐。两幅子图之间不能有空行，否则会上下排列。换成图片时，把 \cs{input} 改为 \cmd{\includegraphics[width=\linewidth]{文件名}}。
 
 \subsection{项目自带的图表}\label{sec:charts}
 \file{charts/} 提供 12 种可编辑的图表，绘图源码和说明见练习册第 6 章。
-\begin{reftable}
-\begin{tabularx}{\linewidth}{@{}L{12em}Y@{}}
-\toprule 用途 & 文件\\\midrule
-变化与构成 & \file{line.tex} 折线图，\file{pie.tex} 饼图\\
-比较与相关 & \file{bars.tex} 分组柱状图，\file{scatter.tex} 散点图\\
-步骤与判断 & \file{flow.tex} 流程图，\file{tree.tex} 决策树\\
-强度与范围 & \file{heatmap.tex} 热力图，\file{interval.tex} 区间图\\
-分布 & \file{histogram.tex} 直方图，\file{box.tex} 箱线图\\
-误差与进度 & \file{errorbars.tex} 误差棒图，\file{gantt.tex} 甘特图\\
-\bottomrule
-\end{tabularx}
-\end{reftable}
+\begin{printresult}
+\noindent\chartsample{line}{折线图}\hfill\chartsample{pie}{饼图}\par\bigskip
+\noindent\chartsample{bars}{分组柱状图}\hfill\chartsample{scatter}{散点图}\par\bigskip
+\noindent\chartsample{flow}{流程图}\hfill\chartsample{tree}{决策树}\par\bigskip
+\noindent\chartsample{heatmap}{热力图}\hfill\chartsample{interval}{区间图}\par\bigskip
+\noindent\chartsample{histogram}{直方图}\hfill\chartsample{box}{箱线图}\par\bigskip
+\noindent\chartsample{errorbars}{误差棒图}\hfill\chartsample{gantt}{甘特图}\par\bigskip
+\end{printresult}
 先在 \file{content-preamble.tex} 中加入 \cmd{\input{charts/style}}，再将图表放入 \key{figure} 环境。修改前请复制一份，因为练习册也使用这些文件。
 \begin{latexblock}
 \begin{figure}[htbp]
@@ -119,6 +135,7 @@
   \caption{分时利用率}\label{fig:usage}
 \end{figure}
 \end{latexblock}
+\showresult
 
 \section{表}\label{sec:tables}
 论文使用三线表，表题位于表的上方。
@@ -177,7 +194,12 @@
 14:00 & 80 \\
 \end{longtable}
 \end{latexblock}
-练习册第 3 章有实际跨页的例子。
+\begin{pageresult}[11]
+\samplepage[165 642 165 75]{.31}{bachelor}{11}{首页的表头}\hfill
+\samplepage[165 50 165 650]{.31}{bachelor}{11}{首页末尾}\hfill
+\samplepage[165 654 165 65]{.31}{bachelor}{12}{续页的表头}
+\end{pageresult}
+行数较多时，表格会自动断到下一页，不需要手动分页。
 
 \section{公式与定理}\label{sec:math}
 带编号的公式使用 \key{equation} 环境。多行推导在其中嵌套 \key{aligned}，以 \cmd{&} 标记对齐位置。
@@ -242,4 +264,5 @@ def occupancy(n, total):
     return n / total
 \end{lstlisting}
 \end{latexblock}
+\showresult
 较长的代码可以保存为单独的文件，用 \cs{lstinputlisting} 引入，并放在附录中。

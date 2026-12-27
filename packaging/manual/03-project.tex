@@ -29,14 +29,9 @@ workbook-preamble.tex   练习册导言区
 \end{reftable}
 
 \section{编译流程}\label{sec:build}
-\file{latexmk} 会自动完成以下步骤，并在编号和目录稳定后停止。
-\begin{enumerate}
-  \item \XeLaTeX{} 读取 \file{main.tex} 及其引入的文件，写出文献请求 \file{main.bcf}。
-  \item Biber 读取 \file{references.bib}，生成文献表 \file{main.bbl}。
-  \item \XeLaTeX{} 再运行一至两次，更新目录、交叉引用和文献编号。
-\end{enumerate}
+\cmd{latexmk} 依次运行 \XeLaTeX{}、Biber 和 \XeLaTeX{}，在编号和目录稳定后停止。Biber 读取 \file{references.bib}，生成文献表 \file{main.bbl}。
 
-只编译 \file{main.tex}。单独编译 \file{content.tex} 或某一章会报错，因为这些文件没有文档类。
+只编译 \file{main.tex}。\file{content.tex} 和各章没有文档类，不能单独编译。
 
 \section{输出位置}\label{sec:output}
 \begin{reftable}
@@ -51,6 +46,4 @@ workbook-preamble.tex   练习册导言区
 \warning{编译失败时，上一次生成的 PDF 可能仍在原位置。使用前请确认本次编译成功。}
 
 \section{备份}\label{sec:backup}
-需要备份的是源文件、图片、文献库和定稿 PDF。\file{.aux}、\file{.bbl}、\file{.toc} 等辅助文件可以重新生成。
-
-每篇论文使用独立的私有项目，并保留一份未修改的写作包。出现难以解释的错误时，可以用它对照。
+备份源文件、图片、文献库和定稿 PDF。\file{.aux} 等辅助文件可以重新生成。每篇论文使用独立的私有项目，并保留一份未修改的写作包，供排查错误时对照。

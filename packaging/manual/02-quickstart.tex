@@ -27,7 +27,12 @@
   \item 打开 \file{content.tex}，替换摘要和正文。在 \file{references.bib} 中加入自己的文献。
 \end{enumerate}
 
-各字段的格式见\secref{sec:infokeys}。
+各字段的格式见\secref{sec:infokeys}。上述设置的排印效果如下。
+\begin{pageresult}[16]
+\samplepage{.31}{bachelor}{1}{封面：题名、专业}\hfill
+\samplepage{.31}{bachelor}{2}{扉页：中英文题名}\hfill
+\samplepage{.31}{title}{4}{摘要：关键词}
+\end{pageresult}
 
 \section{切换学位与输出用途}\label{sec:switch}
 在 \file{main.tex} 开头修改两个值。下面是硕士盲审稿的设置。
@@ -35,6 +40,12 @@
 \def\DegreeName{master}
 \def\OutputMode{blind}
 \end{latexblock}
+\begin{pageresult}[13]
+\samplepage{.23}{bachelor}{1}{本科电子稿}\hfill
+\samplepage{.23}{master}{1}{硕士电子稿}\hfill
+\samplepage{.23}{doctor}{1}{博士电子稿}\hfill
+\samplepage{.23}{blind}{1}{硕士盲审稿}
+\end{pageresult}
 可用的值见\secref{sec:entrykeys}。每次编译都会更新同一个 PDF。需要保留多个版本时，请在切换前将 PDF 另存。
 
 \section{检查结果}\label{sec:firstcheck}

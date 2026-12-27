@@ -36,6 +36,10 @@
 \begin{latexblock}
 数据来自\ifBlind 某高校\else 中山大学\fi 图书馆。
 \end{latexblock}
+\begin{printresult}
+\noindent 盲审稿：\Blindtrue\input{\jobname.listing}\par
+\noindent 其他版本：\Blindfalse\input{\jobname.listing}
+\end{printresult}
 
 \section{摘要与致谢环境}\label{sec:environments}
 \begin{entry}{\key{abstract}\qquad\key{abstract*}}
@@ -45,7 +49,7 @@
 \field{盲审稿}{保留题名，隐藏专业、申请人和导师。}
 \end{entry}
 \begin{entry}{\key{acknowledgements}}
-\field{作用}{排印致谢，并加入目录。}
+\field{作用}{排印致谢页，不进入目录。}
 \field{位置}{附录之后。}
 \field{盲审稿}{自动省略。}
 \end{entry}

@@ -13,11 +13,16 @@ BUILD = ROOT / "build"
 IMAGE = os.getenv("SYSU_TEX_IMAGE", "ghcr.io/sysuthesis/texlive:debian13")
 UPSTREAM_SHA256 = "676ab54766531a6573374443d4614700af32df23ab40f928f7e445a379c2b9d1"
 VERSIONS = ("2015", "2025", "2025ay")
+# Sample pages typeset by the thesis class itself: name, degree, mode, variant.
+PAGES = [("bachelor", "bachelor", "electronic", ""), ("master", "master", "electronic", ""),
+         ("doctor", "doctor", "electronic", ""),
+         ("blind", "master", "blind", ""), ("title", "bachelor", "electronic", "title")]
 PREVIEWS = [f"manual/citation-{style}.pdf" for style in VERSIONS]
+PREVIEWS += [f"manual/page-{page[0]}.pdf" for page in PAGES]
 STYLES = [f"gb7714-{style}.{ext}" for style in VERSIONS
           for ext in ("bbx", "cbx")]
 MANUAL_FILES = [f"manual/{name}.tex" for name in """
-    citation-sample cover 01-overview 02-quickstart 03-project 04-front 05-body
+    citation-sample page-sample-preamble page-sample cover 01-overview 02-quickstart 03-project 04-front 05-body
     06-references 07-back 08-submission 09-parameters 10-commands 11-requirements
     A-installation B-editors C-troubleshooting D-migration E-community
 """.split()]
@@ -57,6 +62,18 @@ def split_document(data, workbook=False):
     return pre.strip() + b"\n", body.strip() + b"\n"
 
 
+def page_entry(main, degree, mode, variant):
+    """Use the distributed main.tex with another body, as a reader's thesis would."""
+    for old, new in ((r"\def\DegreeName{bachelor}", rf"\def\DegreeName{{{degree}}}"),
+                     (r"\def\OutputMode{electronic}",
+                      rf"\def\OutputMode{{{mode}}}\def\PageVariant{{{variant}}}"),
+                     (r"\def\BodyFile{content}", r"\def\BodyFile{manual/page-sample}")):
+        if main.count(old) != 1:
+            raise ValueError(f"main.tex: expected one {old}")
+        main = main.replace(old, new)
+    return main
+
+
 def build(ref):
     tree = subprocess.check_output(["git", "rev-parse", "--verify", ref + "^{tree}"],
                                    cwd=ROOT, text=True).strip()
@@ -82,7 +99,8 @@ def build(ref):
         work = Path(tmp)
         (work / "sysuthesis.dtx").write_bytes(dtx)
         (work / "chapters").mkdir()
-        for name in ("front-lists.tex", "chapters/symbols.tex", "chapters/abbreviations.tex"):
+        for name in ("front-lists.tex", "chapters/symbols.tex", "chapters/abbreviations.tex",
+                     "sysuthesis-general.sty", "setup.tex", "identity.tex"):
             (work / name).write_bytes(common[name])
         (work / "charts").mkdir()
         for chart in CHARTS.split():
@@ -100,12 +118,14 @@ def build(ref):
             (work / f"citation-{version}.tex").write_text(
                 rf"\PassOptionsToPackage{{style=gb7714-{version}}}{{biblatex}}"
                 r"\input{manual/citation-sample}" + "\n")
+        for name, *choice in PAGES:
+            (work / f"page-{name}.tex").write_text(page_entry(common["main.tex"].decode(), *choice))
         manual = "sysuthesis-manual"
         (work / (manual + ".tex")).write_bytes(read("packaging/" + manual + ".tex"))
         docker("sh", "-ec", """
           cd /work
           xetex -no-shell-escape -halt-on-error -interaction=batchmode sysuthesis.dtx
-          for src in citation-*.tex; do
+          for src in citation-*.tex page-*.tex; do
             job=${src%.tex}
             latexmk -norc -silent -xelatex -no-shell-escape -halt-on-error "$src"
             test -s "$job.bbl"

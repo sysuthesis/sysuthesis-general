@@ -54,7 +54,7 @@
 \end{reftable}
 括号中的 \key{cochran} 是引用键，即条目第一行的名称，区分大小写。同一文献多次引用时使用同一编号。上表引用的两条文献排印如下。
 \begin{printresult}
-{\small\setlength{\bibitemsep}{2pt}\printbibliography[heading=none]}
+{\small\setlength{\bibitemsep}{2pt}\printbibliography[heading=none,notcategory=demo]}
 \end{printresult}
 
 \section{条目类型与字段}\label{sec:bibfields}
@@ -63,10 +63,13 @@
   author = {陈示例 and 李示例},
   title = {自习室座位利用率的时段差异},
   journaltitle = {示例研究},
-  year = {2025}, volume = {8}, number = {2},
-  pages = {15--23}
+  year = {2025}, volume = {8}, number = {2}, pages = {15--23}
 }
 \end{bibblock}
+\begin{printresult}
+\bibtype{中文期刊}{demopaper}\addtocategory{demofirst}{demopaper}%
+{\small\printbibliography[heading=none,category=demofirst]}
+\end{printresult}
 \begin{reftable}
 \begin{tabularx}{\linewidth}{@{}L{6.5em}L{8.2em}Y@{}}
 \toprule 文献类型 & 条目类型 & 主要字段（均另需 \key{author} 和 \key{title}）\\\midrule
@@ -96,7 +99,30 @@
   \item 使用 2015 版样式时，标准号可能不显示。出现这种情况时，将标准号写入题名末尾。
 \end{itemize}
 
-练习册第 7 章给出 20 条完整示例及其排印效果。
+下面用示例文献库中的虚构条目展示各类型的排印效果。
+\begin{printresult}
+\bibtype{专著}{demobook}
+\bibtype{译著}{demotrans}
+\bibtype{英文期刊}{demoenglish}
+\bibtype{硕士论文}{demomaster}
+\bibtype{博士论文}{demophd}
+\bibtype{会议论文}{democonf}
+\bibtype{会议录}{demoproc}
+\bibtype{文集}{democoll}
+\bibtype{文集析出篇章}{demochapter}
+\bibtype{报告}{demoreport}
+\bibtype{标准}{demostd}
+\bibtype{专利}{demopat}
+\bibtype{报纸文章}{demonews}
+\bibtype{网页}{demoweb}
+\bibtype{数据库}{demodb}
+\bibtype{数据集}{demodata}
+\bibtype{软件}{demosoft}
+\bibtype{档案}{demoarch}
+\bibtype{地图}{demomap}
+{\small\setlength{\bibitemsep}{2pt}\printbibliography[heading=none,category=demo,notcategory=demofirst]}
+\end{printresult}
+各条目的源码见练习册第 7 章。
 
 \section{从 Zotero 导入}\label{sec:zotero}
 \begin{enumerate}

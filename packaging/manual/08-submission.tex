@@ -30,24 +30,21 @@ pdfinfo main.pdf
 研究生电子稿可以用已签字的扫描件替换前五页。本科电子稿不支持替换，签名栏留空。
 \begin{enumerate}
   \item 编译印刷稿，打印并签署扉页和声明。
-  \item 将扫描件制作成五页 A4 PDF，页序见下表。
+  \item 将扫描件制作成五页 A4 PDF，页序见下图。
   \item 硕士论文保存为 \file{private/master-front.pdf}，博士论文保存为 \file{private/doctor-front.pdf}。
   \item 将 \key{OutputMode} 设为 \key{electronic}，重新编译。
 \end{enumerate}
-\begin{reftable}
-\begin{tabularx}{\linewidth}{@{}L{6em}L{9em}Y@{}}
-\toprule 页 & 内容 & 来源\\\midrule
-1 & 封面 & 扫描件\\
-2 & 空白页 & 扫描件\\
-3 & 已签字的扉页 & 扫描件\\
-4 & 空白页 & 扫描件\\
-5 & 已签字的声明 & 扫描件\\
-6 & 空白页 & 模板生成\\
-7 & 中文摘要 & 模板生成\\
-\bottomrule
-\end{tabularx}
-\end{reftable}
-扫描件不是五页时，编译会报错。模板不检查签字是否齐全。涉及个人信息的扫描件，建议只在本机合并。
+\begin{pageresult}[10]
+\samplepage{.13}{master}{1}{1\enspace 封面}\hfill
+\samplepage{.13}{master}{2}{2\enspace 空白页}\hfill
+\samplepage{.13}{master}{3}{3\enspace 扉页（已签字）}\hfill
+\samplepage{.13}{master}{4}{4\enspace 空白页}\hfill
+\samplepage{.13}{master}{5}{5\enspace 声明（已签字）}\hfill
+\samplepage{.13}{master}{6}{6\enspace 空白页}\hfill
+\samplepage{.13}{master}{7}{7\enspace 中文摘要}
+\end{pageresult}
+
+第 1 至 5 页来自扫描件，第 6 页及以后由模板生成。图中为未签字的硕士样张，博士论文的页序相同。扫描件不是五页时，编译会报错。模板不检查签字是否齐全。涉及个人信息的扫描件，建议只在本机合并。
 
 \section{提交前检查}\label{sec:finalcheck}
 \begin{reftable}

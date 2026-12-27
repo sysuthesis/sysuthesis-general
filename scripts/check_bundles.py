@@ -66,6 +66,27 @@ def check_manual(pdf):
             and "Cochran W G. Sampling" in text and "(Cochran, 1977)" in text,
             "three rendered citation styles")
 
+    # Each source sample is followed by its typeset result.
+    raw = subprocess.check_output(["pdftotext", "-layout", pdf, "-"]).decode().split("\f")
+    pages = ["".join(page.split()) for page in raw]
+    require("SYSUThesis" in pages[0], "manual wordmark text")
+    ends = starts[1:] + [len(doc["pages"]) + 1]
+    for title, terms in {
+        "快速开始": ("本科生毕业论文（设计）", "硕士学位论文", "博士学位论文"),
+        "前置部分": ("及资源配置优化研究", "OccupancyofCampusStudySpaces", "博士封面", "博士英文摘要",
+                 "插图目录", "符号说明表"),
+        "正文": ("第1章研究设计", "检修中的座位不计入总数", "续表2.1", "(b)两室的分布", "甘特图gantt.tex", "命题5.1", "算法1:"),
+        "参考文献": ("[EB/OL]", "[DB/OL]", "[DS/OL]", "[CP/OL]", "[CM]"),
+        "文后部分": ("(A1)", "(A-1)", "感谢导师的指导", "在学期间取得的科研成果"),
+        "盲审、签字与提交": ("论文原创性声明",),
+        "命令与环境": ("数据来自某高校图书馆", "数据来自中山大学图书馆"),
+        "格式规范与模板实现": ("第1章研究设计", "中山大学硕士学位论文", "中山大学博士学位论文"),
+    }.items():
+        index = next(i for i, c in enumerate(chapters) if c["title"].endswith(title))
+        text = "".join(pages[starts[index] - 1:ends[index] - 1])
+        missing = [term for term in terms if term not in text]
+        require("排印效果" in text and not missing, f"typeset results in {title}: {missing}")
+
     def resolve(ref):
         return doc["qpdf"][1]["obj:" + ref]["value"] if isinstance(ref, str) else ref
 

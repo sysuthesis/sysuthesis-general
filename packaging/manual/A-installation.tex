@@ -15,7 +15,7 @@ Docker & 希望得到与官方样例一致的结果 & Docker\\
 \begin{shellblock}
 sh build-docker.sh
 \end{shellblock}
-第一次运行需要联网下载镜像，之后使用本机缓存。编译时容器不访问网络。PDF 输出到 \file{build/main.pdf}。
+第一次运行需要联网下载镜像。PDF 输出到 \file{build/main.pdf}。
 
 使用仓库源码时，在仓库根目录指定学位和用途。省略全部参数时，生成九份论文。
 \begin{shellblock}
@@ -37,10 +37,9 @@ tlmgr install sysuthesis biblatex biber latexmk biblatex-gb7714-2015
 \key{biblatex-gb7714-2015} 的新版本同时提供 2025 样式。由 Linux 发行版安装的 \TeX{} 请使用系统的包管理器。没有安装权限时，请改用写作包。
 
 \section{检查依赖}\label{sec:deps}
+前两条命令应显示版本号，最后一条应显示文件路径。在写作包中，路径以 \file{./} 开头。
 \begin{shellblock}
-xelatex --version
 latexmk -v
 biber --version
 kpsewhich sysuthesis.cls gb7714-2025.bbx
 \end{shellblock}
-前三条命令显示版本号，最后一条显示文件路径。路径以 \file{./} 开头时，表示使用当前目录中的文件，这是写作包的正常结果。

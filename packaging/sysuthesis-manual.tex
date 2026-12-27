@@ -30,13 +30,34 @@
 \setmathfont{texgyretermes-math.otf}
 \usepackage{subcaption,longtable,keytheorems,float,enumitem,needspace,accsupp}
 \setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\usepackage{etoolbox}
 \usepackage[ruled]{algorithm2e}
 \SetAlgorithmName{算法}{算法}{算法目录}
 \usepackage[backend=biber,style=gb7714-2025]{biblatex}
 \addbibresource{references.bib}
+% Each example entry is printed once, after its type. Numbers follow citation order.
+\BiblatexSplitbibDefernumbersWarningOff
+\DeclareBibliographyCategory{demo}
+\DeclareBibliographyCategory{demofirst}
+\newcommand{\bibtype}[2]{\csdef{bibtype@#2}{#1}\addtocategory{demo}{#2}\nocite{#2}}
+\makeatletter
+\AtEveryBibitem{\ifcsdef{bibtype@\thefield{entrykey}}
+  {\makebox[7em][l]{\sffamily\csuse{bibtype@\thefield{entrykey}}}}{}}
+\makeatother
+\input{charts/style}
+\newif\ifBlind
 \usepackage{hyperref}
 \newkeytheorem{proposition}[name=命题,parent=chapter]
-\definecolor{pine}{HTML}{005A45}
+\definecolor{SYSUGreen}{HTML}{005438}
+\colorlet{pine}{SYSUGreen}
+% Brand wordmark: bold S and small caps YSU, then regular Thesis, on one baseline.
+% ActualText keeps SYSUThesis intact when readers search or copy.
+\newfontfamily\brandfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\DeclareRobustCommand{\SYSUThesis}{{%
+  \brandfont\mdseries\upshape
+  \BeginAccSupp{method=plain,ActualText=SYSUThesis}%
+  \mbox{{\bfseries\textsc{Sysu}}\kern.035em Thesis}\EndAccSupp{}}}
+\pdfstringdefDisableCommands{\def\SYSUThesis{SYSUThesis}}
 \definecolor{ink}{HTML}{20384B}
 \hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,linktoc=all,
   bookmarksnumbered,bookmarksopen=true,bookmarksopenlevel=0,
@@ -53,7 +74,7 @@
 \setcounter{secnumdepth}{2}\setcounter{tocdepth}{1}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
-\fancyhead[L]{\small\sffamily \sysuthesis{} General 使用手册}
+\fancyhead[L]{\small\sffamily {\color{SYSUGreen}\SYSUThesis{} General} 使用手册}
 \fancyhead[R]{\small\sffamily\nouppercase{\leftmark}}
 \fancyfoot[L]{\small\sffamily\hyperlink{contents.0}{返回目录}\quad\manualversion}
 \fancyfoot[R]{\small\sffamily\thepage}
@@ -89,8 +110,6 @@
 \ExplSyntaxOff
 % Literal text must not gain spaces between Chinese and Latin characters.
 \DeclareRobustCommand{\file}[1]{{\xeCJKsetup{CJKecglue={}}\texttt{#1}}}
-% Wordmark: S followed by true small caps. Copied and searched text stays SYSUThesis.
-\DeclareRobustCommand{\sysuthesis}{\texorpdfstring{\BeginAccSupp{method=plain,ActualText=SYSUThesis}\mbox{S\textsc{ysu}Thesis}\EndAccSupp{}}{SYSUThesis}}
 \newcommand{\key}[1]{\texttt{#1}}
 \newcommand{\dft}[1]{\textbf{\texttt{#1}}}
 \newcommand{\cs}[1]{\texttt{\textbackslash #1}}
@@ -172,6 +191,22 @@
   \nobreak\vspace{5pt}\ignorespaces
 }{%
   \par\nobreak\vspace{4pt}{\color{pine!30}\hrule height .4pt}\vspace{6pt}}
+% Pages typeset by the thesis class. Arguments: [trim] width, sample, page, caption.
+\newcommand{\samplepage}[5][0 0 0 0]{%
+  \begin{minipage}[t]{#2\linewidth}\centering\vspace{0pt}%
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.3pt}%
+    \fcolorbox{black!30}{white}{\includegraphics[page=#4,trim=#1,clip,
+      width=\dimexpr\linewidth-.6pt]{manual/page-#3.pdf}}\par
+    \vspace{3pt}{\footnotesize #5\par}%
+  \end{minipage}}
+\newenvironment{pageresult}[1][14]
+  {\Needspace{#1\baselineskip}\begin{printresult}\noindent}
+  {\end{printresult}}
+\newcommand{\chartsample}[2]{%
+  \begin{minipage}[t]{.47\linewidth}\centering\vspace{0pt}%
+    \resizebox{\linewidth}{!}{\begin{minipage}{12.6cm}\centering\input{charts/#1}\end{minipage}}\par
+    \vspace{2pt}{\footnotesize #2\enspace\file{#1.tex}\par}%
+  \end{minipage}}
 \newcommand{\showresult}{\Needspace{6\baselineskip}\begin{printresult}\input{\jobname.listing}\end{printresult}}
 
 % Reuse the template's own formatting for the optional front matter lists.

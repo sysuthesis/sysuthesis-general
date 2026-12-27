@@ -1,0 +1,126 @@
+% Body of the page samples shown in the manual. All data are fictitious.
+\ThesisFront
+\frontmatter
+\begin{abstract}
+本文以两间自习室为例，说明座位利用率的观测与计算方法。研究在上午、下午和晚间三个时点清点开放座位与占用座位，并比较工作日和周末的差异。结果显示，晚间利用率最高，两间自习室的排序在周末发生变化。所有记录均为模拟数据。
+\end{abstract}
+\begin{abstract*}
+This paper describes how to observe and calculate seat occupancy in two study rooms. Open and occupied seats are counted at three times of day, and weekdays are compared with weekends. Occupancy peaks in the evening, and the ranking of the two rooms changes at weekends. All records are simulated.
+\end{abstract*}
+\ifdefstring{\PageVariant}{title}{\setcounter{tocdepth}{2}}{}
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+\chapter*{符号说明}
+\markboth{符号说明}{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+$N$ 为开放座位总数，$n$ 为占用座位数。
+\chapter{研究设计}\label{ch:design}
+本章说明样本的选择方法和数据的记录规则。
+\section{样本选择}\label{sec:sample}
+研究选取同一校区内的两间自习室，在相同时点进行清点。
+\subsection{纳入条件}
+房间在观测当日正常开放，并且全部座位可以进入清点。
+\subsubsection{开放时段}
+观测安排在上午、下午和晚间各一次。
+
+本次统计开放座位\footnote{检修中的座位不计入总数。}。利用率按下式计算。
+\begin{equation}\label{eq:rate}
+  r = \frac{n}{N}\times 100\%.
+\end{equation}
+\section{观测结果}
+表~\ref{tab:pilot} 列出两个时点的结果，观测区域见图~\ref{fig:site}。
+\begin{table}[htbp]
+  \centering
+  \caption{分时观测结果（模拟）}\label{tab:pilot}
+  \begin{tabular}{lrrr}
+    \toprule
+    时点 & 开放座位 & 占用座位 & 利用率 \\
+    \midrule
+    09:00 & 80 & 32 & 40\% \\
+    19:00 & 80 & 72 & 90\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.3\linewidth]{example-image-a}
+  \caption[观测区域]{观测区域平面图（2026 年 3 月测绘）}\label{fig:site}
+\end{figure}
+\chapter{观测记录}
+\begin{longtable}{lr}
+\caption{观测记录}\label{tab:log}\\
+\toprule 时点 & 开放座位 \\ \midrule
+\endfirsthead
+\multicolumn{2}{c}{续表~\thetable}\\
+\toprule 时点 & 开放座位 \\ \midrule
+\endhead
+\midrule \multicolumn{2}{r}{接下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+第 1 日 09:00 & 80 \\
+第 1 日 14:00 & 80 \\
+第 1 日 19:00 & 80 \\
+第 2 日 09:00 & 80 \\
+第 2 日 14:00 & 80 \\
+第 2 日 19:00 & 80 \\
+第 3 日 09:00 & 80 \\
+第 3 日 14:00 & 80 \\
+第 3 日 19:00 & 80 \\
+第 4 日 09:00 & 80 \\
+第 4 日 14:00 & 80 \\
+第 4 日 19:00 & 80 \\
+第 5 日 09:00 & 80 \\
+第 5 日 14:00 & 80 \\
+第 5 日 19:00 & 80 \\
+第 6 日 09:00 & 80 \\
+第 6 日 14:00 & 80 \\
+第 6 日 19:00 & 80 \\
+第 7 日 09:00 & 80 \\
+第 7 日 14:00 & 80 \\
+第 7 日 19:00 & 80 \\
+第 8 日 09:00 & 80 \\
+第 8 日 14:00 & 80 \\
+第 8 日 19:00 & 80 \\
+第 9 日 09:00 & 80 \\
+第 9 日 14:00 & 80 \\
+第 9 日 19:00 & 80 \\
+第 10 日 09:00 & 80 \\
+第 10 日 14:00 & 80 \\
+第 10 日 19:00 & 80 \\
+第 11 日 09:00 & 80 \\
+第 11 日 14:00 & 80 \\
+第 11 日 19:00 & 80 \\
+第 12 日 09:00 & 80 \\
+第 12 日 14:00 & 80 \\
+第 12 日 19:00 & 80 \\
+\end{longtable}
+\chapter{结论}
+晚间利用率高于上午，两种计算口径的结果不同\cite{cochran,demopaper}。
+\appendix
+\chapter{观测口径}\label{app:rules}
+检修座位不计入开放座位总数。
+\begin{equation}
+  N = N_0 - m.
+\end{equation}
+式中，$N_0$ 为座位总数，$m$ 为检修座位数。
+\ifBlind\else
+  \ifBachelor
+    \begin{acknowledgements}
+    感谢导师的指导，感谢参与观测的同学。
+    \end{acknowledgements}
+  \else
+    \chapter*{后记}
+    \markboth{后记}{后记}
+    \addcontentsline{toc}{chapter}{后记}
+    感谢导师的指导，感谢参与观测的同学。
+  \fi
+  \chapter*{在学期间取得的科研成果}
+  \markboth{在学期间取得的科研成果}{在学期间取得的科研成果}
+  \addcontentsline{toc}{chapter}{在学期间取得的科研成果}
+  \begin{enumerate}
+    \item 示例同学, 张示例. 自习室座位利用率的时段差异[J]. 示例研究, 2025, 8(2): 15-23.
+  \end{enumerate}
+\fi

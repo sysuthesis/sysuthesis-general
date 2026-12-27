@@ -6,6 +6,9 @@
 
 ## 第一次编译
 
+在线用户请下载[共用项目包](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip)，在 Overleaf 或 TeXPage 导入 ZIP 并选择 XeLaTeX。项目包以 `main.tex` 为入口，本手册下文的 `example/` 路径在 ZIP 中对应根目录，导言区和正文分别放在 `content-preamble.tex` 和 `content.tex`。练习册对应 `workbook-preamble.tex` 与 `workbook.tex`。不要在这些文件中再添加文档起止命令。参阅[发行包与迁移](distribution.md)。
+
+
 安装并启动 Docker，确认 `docker version` 同时显示客户端和服务端版本。macOS、Linux 用终端，Windows 可在已接通 Docker 的 WSL 中运行。下载 ZIP 并解压，或按下列命令克隆。已解压的用户从包含 `build-docker` 的目录运行最后两行即可。
 
 ```sh
@@ -160,7 +163,8 @@ State the question, method, main finding and limitations.
   \input{charts/line}
   \caption{试测日自习室利用率}\label{fig:pilot}
 \end{figure}
-见图~ef{fig:pilot}。
+见图~
+ef{fig:pilot}。
 ```
 
 图中的数值以教学案例为例。各图独立，修改一张图不会联动其他图或正文。改用自己的数据后，核对计量单位、图例、黑白打印效果及相邻图表的一致性。
@@ -213,6 +217,9 @@ valid = total > 0
 
 ## 文献与脚注
 
+从 v1.2.0 起，`setup.tex` 默认使用 `backend=biblatex,resource=references.bib,style=gb7714-2025`。若学院指定 GB/T 7714-2015，只改为 `style=gb7714-2015`；著者—出版年制使用 `style=gb7714-2025ay`。修改后清理旧辅助文件，重新编译。
+
+
 在 `references.bib` 追加文献条目。现有 `cochran` 是书籍示例。下面是期刊条目的填写框架，使用前替换为核实过的真实信息。
 
 ```bibtex
@@ -227,10 +234,10 @@ valid = total > 0
 }
 ```
 
-- 上标引用用 `\cite{cochran}`，行内方括号引用用 `\citep{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
+- 一般引用用 `\cite{cochran}`，括号引用用 `\parencite{cochran}`，需要作者融入句子时用 `	extcite{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
 - BibTeX 作者之间用 `and`，英文姓名可按 `Family, Given` 填写。题名中要保留大小写的缩写用大括号保护，如 `{GIS}`。
 - 补充解释用 `\footnote{这里说明调查口径。}`。脚注和文献引用用途不同。正文中的百分号、下划线、与号、井号分别写作 `\%`、`\_`、`\&`、`\#`。
-- 本项目自动运行 BibTeX，未引用的条目默认不列出。保留 `\appendix`，该命令触发参考文献输出。不要额外写一遍 `\bibliography`。
+- 本项目由 latexmk 自动调用 Biber，未引用的条目默认不列出。保留 `\appendix`，该命令触发参考文献输出。不要额外写一遍 `\bibliography`。
 
 ## 附录与致谢
 

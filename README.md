@@ -1,4 +1,4 @@
-# SYSUThesis · 中山大学本硕博论文 LaTeX 模板
+# SYSUThesis General · 中山大学本硕博论文模板（通用版）
 
 一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 专用模板](https://github.com/sysuthesis/mbathesis)单独维护。
 
@@ -10,6 +10,20 @@
 | 插图、三线表、跨页续表、自动编号 | [插图和表格](docs/guide.md#插图和表格) · [公式与定理](docs/guide.md#公式与定理) |
 | 排算法、贴代码、插入引用和脚注 | [算法与代码](docs/guide.md#算法与代码) · [文献与脚注](docs/guide.md#文献与脚注) |
 | 准备附录、匿名稿、签名页与印刷稿 | [附录与致谢](docs/guide.md#附录与致谢) · [盲审与定稿](docs/guide.md#盲审与定稿) · [排错](docs/guide.md#排错) |
+
+## 选择安装方式
+
+| 使用环境 | 入口 | 操作 |
+| --- | --- | --- |
+| Overleaf | [从最新在线包导入](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2Fsysuthesis%2Fthesis%2Freleases%2Flatest%2Fdownload%2Fsysuthesis-online.zip) | 若远程导入失败，将下方 ZIP 手动上传为新项目 |
+| TeXPage 或 Overleaf | [在线项目 ZIP](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip) | 导入 ZIP，主文件选 `main.tex`，编译器选 XeLaTeX |
+| 本地 TeX Live | [CTAN 格式发行包](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-general.zip) | 依赖另装的 `sysuthesis` 文档类和文献样式。此包尚未提交 CTAN |
+| 本地 Docker | [快速开始](#快速开始) | 使用 GitHub 仓库和原有命令，无需本机 TeX |
+| 离线阅读 | [PDF 用户手册](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-manual.pdf) | 安装、写作、文献、签字页及 v1.1.0 迁移 |
+
+两个平台共用同一在线包。导入后修改 `main.tex` 顶部的 `DegreeName`（`bachelor`、`master`、`doctor`）和 `OutputMode`（`electronic`、`blind`、`print`、`guide`）。默认本科电子版。项目包按本地 XeLaTeX 环境验收，在线服务的字体与编译时间限制可能不同。详见[打包与验证说明](docs/distribution.md)。
+
+**参考文献**　本硕博默认 GB/T 7714-2025 数字顺序制，统一采用 BibLaTeX 和 Biber。若学院指定 2015 版，请将 `setup.tex` 末行改为 `style=gb7714-2015`。另支持 `gb7714-2025ay` 著者—出版年制。
 
 ## 示例内容
 
@@ -29,7 +43,7 @@ cd thesis
 
 打开 `build/master-blind.pdf`。想先学习排版，可另运行 `./build-docker guide`，对照 `build/guide.pdf` 和练习册源码查看效果。
 
-脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、BibTeX 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
+脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、Biber 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
 
 | 学位 | 盲审版 | 电子提交版 | 双面印刷版 |
 | --- | --- | --- | --- |
@@ -67,17 +81,17 @@ python3 tests/check.py
 
 ## 来源与许可
 
-基于 Renier Tan 的 [irenier/sysuthesis](https://github.com/irenier/sysuthesis)，原样保留[本次采用的文档类源码](https://github.com/sysuthesis/sysuthesis-irenier/tree/33355eef48695353bb53d01e5909b542dabbcd54)及 [CTAN 说明](README-CTAN.md)。本仓库新增入口、样式配置、示例和测试，采用 [LPPL 1.3c 或后续版本](LICENSE)。文档类上游维护者仍为原作者。样式配置使用该版本的模板实例，升级时需重跑测试。
+基于 Renier Tan 的 [irenier/sysuthesis](https://github.com/irenier/sysuthesis)，原样保留[本次采用的文档类源码](https://github.com/sysuthesis/sysuthesis-irenier/tree/33355eef48695353bb53d01e5909b542dabbcd54)及 [CTAN 说明](README-CTAN.md)。[2025 版文献样式](example/BIBLIOGRAPHY.md)由 Hu Zhenzhen 维护。本仓库新增入口、扩展宏包、示例和测试，采用 [LPPL 1.3c 或后续版本](LICENSE)。文档类上游维护者仍为原作者。样式配置使用该版本的模板实例，升级时需重跑测试。
 
 ## 自动验证与发布
 
-[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），保存 7 天。
+[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
 
 只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 
 ```sh
-git tag -a v1.0.1 -m 'SYSUThesis v1.0.1' HEAD
-git push origin refs/tags/v1.0.1
+git tag -a v1.2.1 -m 'SYSUThesis v1.2.1' HEAD
+git push origin refs/tags/v1.2.1
 ```
 
-发布任务直接使用本次验证通过的九份论文 PDF 和排版练习册 `guide.pdf`，共十份 PDF。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。
+发布任务直接使用本次验证通过的九份论文 PDF、练习册、手册及两份 ZIP，共 13 个附件。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。

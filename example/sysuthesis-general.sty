@@ -1,0 +1,68 @@
+% Copyright 2026 SYSUThesis Community. LPPL 1.3c or later.
+% Maintained by the sysuthesis/thesis contributors.
+\NeedsTeXFormat{LaTeX2e}[2024-06-01]
+\ProvidesPackage{sysuthesis-general}[2026/12/26 v1.2.0 SYSUThesis General]
+\RequirePackage{iftex}
+\RequireXeTeX
+\@ifclassloaded{sysuthesis}{}{\PackageError{sysuthesis-general}
+  {The sysuthesis class is required}{Use the distributed main.tex entry.}}
+\@ifclasslater{sysuthesis}{2026/12/15}{}{\PackageError{sysuthesis-general}
+  {Please update sysuthesis to 1.1.0 or later}{Check your TeX search path.}}
+\RequirePackage{etoolbox,booktabs}
+\newif\ifDoctor
+\ifdefstring{\DegreeName}{doctor}{\Doctortrue}{}
+\newif\ifBlind
+\newif\ifBachelor
+\ifdefstring{\DegreeName}{bachelor}{\Bachelortrue}{}
+\ifdefstring{\OutputMode}{blind}{\Blindtrue}{}
+% 印刷版、研究生电子版保持相同页序。签字扫描件仅在对应学位电子版读取。
+\newcommand{\ThesisFront}{\maketitle}
+\ifBachelor
+  \AtBeginDocument{%
+    \ctexset{chapter={beforeskip=.5\baselineskip,afterskip=.5\baselineskip},
+      section={beforeskip=.5\baselineskip,afterskip=.5\baselineskip},
+      subsection={beforeskip=.5\baselineskip,afterskip=.5\baselineskip},
+      subsubsection={beforeskip=.5\baselineskip,afterskip=.5\baselineskip}}%
+    \setcounter{secnumdepth}{3}\setcounter{tocdepth}{3}%
+    \renewcommand{\bibfont}{\zihao{5}}%
+  }
+  \AddToHook{cmd/appendix/after}{%
+    \renewcommand{\thefigure}{\thechapter\arabic{figure}}%
+    \renewcommand{\thetable}{\thechapter\arabic{table}}%
+    \renewcommand{\theequation}{\thechapter\arabic{equation}}}
+\else
+  \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+  \renewcommand{\thetable}{\thechapter-\arabic{table}}
+  \renewcommand{\theequation}{\thechapter-\arabic{equation}}
+  \ifdefstring{\OutputMode}{electronic}{%
+    \IfFileExists{private/\DegreeName-front.pdf}{%
+      \RequirePackage{pdfpages}
+      \renewcommand{\ThesisFront}{%
+        \ifnum\XeTeXpdfpagecount "private/\DegreeName-front.pdf" =5\relax
+        \else\PackageError{thesis}{Expected exactly five front pages}{Use the print PDF pages 1 to 5 as a guide.}\fi
+        \pagenumbering{Alph}%
+        \includepdf[pages=1-5,pagecommand={\thispagestyle{empty}}]{private/\DegreeName-front.pdf}}%
+    }{}%
+  }{}
+\fi
+\AtBeginDocument{\hypersetup{hidelinks}}
+
+% 通过上游 xtemplate 实例调整样式，保留原始 dtx。
+\ExplSyntaxOn
+\ifBachelor
+  \EditInstance{sysu}{a/title-page/title}{format=\heiti\zihao{2}}
+  \EditInstance{sysu}{a/cover/title}{
+    format=\heiti\zihao{2},
+    code-before={},
+    content={题目：\parbox[t]{.78\textwidth}{\centering\g__sysu_info_title_tl\par
+      \vspace{-.6\baselineskip}\rule{\linewidth}{.6pt}}}
+  }
+\else
+  \EditInstance{sysu}{b/abstract-en/abstract}{content=ABSTRACT}
+  \ifBlind
+    \EditInstance{sysu}{b/abstract/info}{content={},bottom-skip=0pt}
+    \EditInstance{sysu}{b/abstract-en/info}{content={},code-before={},bottom-skip=0pt}
+  \fi
+\fi
+\ExplSyntaxOff
+\endinput

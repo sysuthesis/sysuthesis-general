@@ -1,0 +1,133 @@
+% !TeX program = xelatex
+% Copyright 2026 SYSUThesis Community. LPPL 1.3c or later.
+\documentclass[UTF8,zihao=-4,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=26mm,headheight=18pt]{geometry}
+\usepackage{xcolor,booktabs,tabularx,fancyhdr,hyperref}
+\definecolor{pine}{HTML}{005A45}
+\definecolor{ink}{HTML}{20384B}
+\hypersetup{colorlinks,urlcolor=pine,pdftitle={SYSUThesis General 使用手册}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}\sffamily SYSUThesis General}
+\fancyhead[R]{\small 通用版使用手册\quad 1.2.0}
+\fancyfoot[L]{\small\color{ink}中山大学本硕博论文模板\quad / \quad 校友社区维护}
+\fancyfoot[R]{\sffamily\thepage\quad / \quad 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.32}
+\newcommand{\topic}[2]{{\large\color{pine}\sffamily #1}\par
+  {\LARGE\heiti\color{ink}#2}\par\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\heiti\color{pine}#1}\par}
+\newcommand{\file}[1]{\texttt{#1}}
+\begin{document}
+\raggedright
+\topic{01\quad START}{从一份可编译的示例开始}
+本手册适用于 SYSUThesis General 通用版。模板以模拟数据展示论文结构。请先核对所在学院当届通知，特别是题名、声明、匿名范围和文献样式。
+
+\sub{选择工作方式}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+使用方式 & 操作步骤\\\midrule
+Overleaf / TeXPage & 上传 \file{sysuthesis-online.zip}，将根目录的 \file{main.tex} 设为主文件，选择 XeLaTeX。保留目录结构，使用自动文献编译。\\
+本地 TeX Live & 解压 \file{sysuthesis-general.zip}。安装上游类与样式后，在 \file{main.tex} 所在目录运行下方命令。\\
+GitHub 源码 & 启动 Docker，在仓库根目录运行 \file{./build-docker bachelor electronic}，在 \file{build/} 中查看 PDF。\\
+\bottomrule
+\end{tabularx}
+\begin{verbatim}
+latexmk -xelatex -no-shell-escape main.tex
+\end{verbatim}
+
+\sub{第一次编译前}
+本地建议使用完整 TeX Live，安装 Renier Tan 的 \file{sysuthesis} 1.1.0 及配套的 \file{sysuvisual}、BibLaTeX、Biber 和 GB/T 7714 样式。在终端执行以下命令，每行都应输出文件路径。
+\begin{verbatim}
+kpsewhich sysuthesis.cls
+kpsewhich sysuvisual.sty
+kpsewhich gb7714-2025.bbx
+kpsewhich gb7714-2025.cbx
+\end{verbatim}
+若缺少 2025 样式，可从在线包复制配套的四个样式文件到主文件旁。在线包已提供上述文档类和 2025 样式。不同平台的字体和分页可能有差异。
+\newpage
+\topic{02\quad WRITE}{切换学位，填写自己的论文}
+打开项目包的 \file{main.tex}，只需先改开头两行。下面是硕士盲审稿的设置。
+\begin{verbatim}
+\def\DegreeName{master}
+\def\OutputMode{blind}
+\end{verbatim}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+参数 & 可选值与用途\\\midrule
+\file{DegreeName} & \file{bachelor} 本科、\file{master} 硕士、\file{doctor} 博士。\\
+\file{OutputMode} & \file{electronic} 电子提交、\file{blind} 盲审、\file{print} 双面印刷、\file{guide} 排版练习册。练习册不读取个人信息，忽略学位选择。\\
+\bottomrule
+\end{tabularx}
+
+\sub{按顺序替换示例}
+1.\quad 在 \file{setup.tex} 修改中英文题名、专业和关键词。把 \file{identity.tex} 复制为 \file{private/identity.tex}，在副本中修改院系、姓名、学号、导师、日期与论文编号。缺少副本时会用示例身份。
+
+2.\quad 在 \file{content.tex} 填写双语摘要、章节、附录和致谢。项目包已在主文件中提供文档环境。新增章节可放入 \file{chapters/}，在正文中用下列方式插入。
+\begin{verbatim}
+\input{chapters/method}
+\end{verbatim}
+3.\quad 在 \file{references.bib} 加入真实文献，正文使用相同的引用键。图题放在图下方，表题放在表上方，标签紧跟标题。
+
+\sub{从练习册复制图表}
+将输出设为 \file{guide}，参考第 5 章选图。要把图放进论文，先在项目包的 \file{content-preamble.tex} 加入 \verb|\input{charts/style}|，再将下面的环境放入正文。修改 \file{charts/line.tex} 中的数据，并同步核对正文、坐标轴和单位。
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering\input{charts/line}
+  \caption{分时利用率}\label{fig:usage}
+\end{figure}
+\end{verbatim}
+\newpage
+\topic{03\quad CITE}{文献样式与旧项目迁移}
+\sub{在 setup.tex 中切换文献样式}
+本硕博统一采用 BibLaTeX 与 Biber。默认采用 GB/T 7714-2025 数字顺序制。若学院仍指定 2015 版，请按要求切换。保留一处文献设置，修改其中的 \file{style}。
+\begin{verbatim}
+\sysusetup[bib]{
+  backend=biblatex,
+  resource=references.bib,
+  style=gb7714-2025
+}
+\end{verbatim}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+样式名 & 使用场景\\\midrule
+\file{gb7714-2025} & 2025 版数字顺序制，正文按编号引用。\\
+\file{gb7714-2015} & 院系要求 2015 版时使用。需安装对应样式。\\
+\file{gb7714-2025ay} & 2025 版著者与出版年制。请确认专业允许。\\
+\bottomrule
+\end{tabularx}
+
+用 \verb|\cite{cochran}| 引用示例图书。多个条目的键以英文逗号隔开。作者之间用 \file{and}。请保留 \verb|\appendix|，文档类在这里输出文献表。不要再手写第二份文献表。
+
+\sub{从 v1.1.0 迁移}
+先备份旧工程。在新项目中先编译原样示例，然后迁移自己的正文、文献、图片和个人配置。旧版的导言区和文档起止命令勿重复复制到项目包正文中。原有自定义宏包放入 \file{content-preamble.tex}。
+
+检查旧的 \verb|\citep| 等命令并按语义改写。需要括号引用可用 \verb|\parencite|。切换样式后清理缓存再编译。若编辑器没有自动调用 Biber，在主文件目录依次执行下列命令。
+\begin{verbatim}
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
+\end{verbatim}
+\newpage
+\topic{04\quad SUBMIT}{送审、签字与归档}
+\sub{盲审稿}
+选择 \file{blind}。模板跳过身份文件和前置签名页。请自行搜索中英文姓名、学号、邮箱、院系、项目编号，逐项检查图片、自引、致谢性文字、附件、书签、PDF 作者与文件名。若学院要求专用盲审封面，请按通知另备。
+
+\sub{印刷稿与电子稿}
+选择 \file{print}，按 A4 实际大小、长边翻转试打。先检查奇数页起章、装订边和空白背页。本科电子稿连续排页，保留声明栏。
+
+硕博电子稿默认沿用印刷页序。需要真实签字时，将前五页按封面、空白、已签扉页、空白、已签声明的顺序制作成一个 A4 PDF。硕士使用 \file{private/master-front.pdf}，博士使用 \file{private/doctor-front.pdf}。仅在对应电子模式下自动导入。第六页留白，第七页开始摘要。请自行核实签字内容。涉及隐私的扫描件建议在本地合并。
+
+\sub{故障定位}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+症状 & 检查方法\\\midrule
+类或样式找不到 & 确认上传的是在线项目包，主文件与类文件同级。本地用第一页的命令检查依赖。\\
+引文仍为问号 & 检查键名与大小写、Biber 日志和文献表位置。切换引擎后从头编译。\\
+编译超时 & 先用盲审模式检查正文。将复杂绘图分开测试，缩小过大的图片。\\
+前五页未替换 & 检查学位、输出模式、扫描件路径、文件名大小写与页数。\\
+\bottomrule
+\end{tabularx}
+\sub{项目与许可}
+\href{https://github.com/sysuthesis/thesis}{SYSUThesis General} 由校友社区维护。上游文档类 \href{https://ctan.org/pkg/sysuthesis}{sysuthesis} 由 Renier Tan 维护，2025 文献样式来自 \href{https://github.com/hushidong/biblatex-gb7714-2025}{Hu Zhenzhen 的项目}。本手册和配套扩展采用 LPPL 1.3c 或后续版本。请以所在院系的当届通知为准。
+\end{document}

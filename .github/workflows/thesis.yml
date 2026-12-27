@@ -51,9 +51,52 @@ jobs:
           retention-days: 7
           overwrite: true
 
+  bundles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package the exact checked-out commit
+        run: python3 scripts/bundles.py --ref "$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distribution
+          path: |
+            build/sysuthesis-general.zip
+            build/sysuthesis-online.zip
+            build/sysuthesis-manual.pdf
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  test-bundles:
+    needs: bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [ctan, online]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distribution
+          path: build
+      - name: Install PDF inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+      - name: Validate unpacked projects in clean containers
+        run: python3 scripts/check_bundles.py ${{ matrix.channel }}
+
   release:
     if: github.repository == 'sysuthesis/thesis' && github.ref_type == 'tag' && github.event.created
-    needs: verify
+    needs: [verify, test-bundles]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -67,7 +110,11 @@ jobs:
         with:
           name: typesetting-guide
           path: build
-      - name: Publish the nine verified examples and the typesetting guide
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distribution
+          path: build
+      - name: Publish the verified examples, workbook, manual and ZIP files
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -75,7 +122,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          files=(build/{bachelor,master,doctor}-{blind,electronic,print}.pdf build/guide.pdf)
+          files=(build/{bachelor,master,doctor}-{blind,electronic,print}.pdf build/guide.pdf
+                 build/sysuthesis-{general.zip,online.zip,manual.pdf})
           for file in "${files[@]}"; do
             test -s "$file"
           done
@@ -83,6 +131,6 @@ jobs:
           sha=$(gh api "repos/$GH_REPO/commits/$ref" --jq .sha)
           test "$sha" = "$GITHUB_SHA"
           gh release create --verify-tag --generate-notes \
-            --title "SYSUThesis $TAG · 中山大学本硕博通用论文模板" \
-            --notes "guide.pdf 是排版练习册，含十二种可编辑图表，配套中文手册见源码 docs/guide.md。九份论文示例按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
+            --title "SYSUThesis $TAG · 中山大学本硕博论文模板（通用版）" \
+            --notes "Overleaf 和 TeXPage 请导入 sysuthesis-online.zip，使用 XeLaTeX 编译 main.tex。sysuthesis-general.zip 为 CTAN 格式的独立发行包，尚未提交 CTAN。使用说明见 sysuthesis-manual.pdf。默认 GB/T 7714-2025 数字顺序制，可切换 2015 版。guide.pdf 是排版练习册，含十二种可编辑图表，配套中文手册见源码 docs/guide.md。九份论文示例按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
             -- "$TAG" "${files[@]}"

@@ -1,0 +1,27 @@
+# SYSUThesis General — v1.2.0
+
+Community-maintained thesis examples and formatting extensions for Sun Yat-sen University. This is an unofficial companion to Renier Tan's sysuthesis class. It provides three degree tracks, anonymous review, electronic and duplex output, and a separate typesetting workbook. Always check your department's current requirements.
+
+## Compile
+
+Use XeLaTeX, UTF-8 and a recent full TeX Live installation with sysuthesis 1.1.0 (2026-12-15) or newer, its sysuvisual package, Chinese fonts, latexmk and BibLaTeX/Biber with gb7714-2025.bbx and .cbx. The online archive bundles the tested upstream sources and generated class files. The CTAN archive requires the separate upstream installation.
+
+In the folder containing main.tex, run the following command or select main.tex and XeLaTeX in your editor.
+
+```sh
+latexmk -xelatex -no-shell-escape main.tex
+```
+
+Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind, print or guide. The guide mode ignores the selected degree. Keep the relative folders intact. Edit setup.tex, content.tex, chapters/ and references.bib. Copy identity.tex to private/identity.tex before entering personal details. Review the text, figures and metadata manually before anonymous submission. Upload printed signature pages only to a trusted private project.
+
+Dependencies include ctex, fontspec, unicode-math, etoolbox, booktabs, biblatex-gb7714-2015 (including 2025 styles or install the four 2025 files separately), listings, keytheorems, pdfpages, subcaption, longtable, algorithm2e, TikZ and PGFPlots. The class selects system fonts or substitutes depending on the environment. Only XeLaTeX is supported here.
+
+The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb7714-2015 or gb7714-2025ay if required. The online archive includes four unmodified styles by Hu Zhenzhen (LPPL 1.3c or later). See https://github.com/hushidong/biblatex-gb7714-2025 for the sources.
+
+## License and maintenance
+
+Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Its documentation is built from sysuthesis-manual.tex.
+
+The upstream class and sysuvisual are maintained by Renier Tan, copyright 2024–2026, LPPL 1.3c or later. https://ctan.org/pkg/sysuthesis · https://github.com/irenier/sysuthesis
+
+Report companion issues at https://github.com/sysuthesis/thesis/issues.

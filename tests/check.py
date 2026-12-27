@@ -6,6 +6,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+PDF_DIR = Path(os.environ.get("SYSU_PDF_DIR", ROOT / "build"))
 os.environ["LC_ALL"] = "C"
 
 
@@ -18,7 +19,7 @@ def compact(text):
 
 
 def check(degree, mode):
-    pdf = ROOT / "build" / f"{degree}-{mode}.pdf"
+    pdf = PDF_DIR / f"{degree}-{mode}.pdf"
     bachelor = degree == "bachelor"
     blind = mode == "blind"
     duplex = mode == "print" or (mode == "electronic" and not bachelor)
@@ -37,7 +38,7 @@ def check(degree, mode):
     sizes = run("pdfinfo", "-f", "1", "-l", str(len(raw)), pdf)
     require(sizes.count("(A4)") == len(raw), "paper size")
     body = "".join(pages)
-    require("??" not in body and "[1]COCHRAN" in body, "citation")
+    require("??" not in body and "[1]Cochran" in body, "citation")
     extra = {"bachelor": 0, "master": 1, "doctor": 2}[degree]
     expected = (25 if duplex else 10 if blind else 14) + 2 * extra
     require(len(pages) == expected, "page count")
@@ -74,7 +75,7 @@ def check(degree, mode):
              "下一轮观测怎样改进"]
     if not bachelor:
         order.extend(["加权估计与运营决策", "对周五假设的敏感性"])
-        require("73.81%" in body and "LOHR" in body, "weighted estimate")
+        require("73.81%" in body and "[2]Lohr" in body, "weighted estimate")
     if degree == "doctor":
         order.extend(["缺失观测下的识别边界", "反例与外推限制"])
         require("62.86%" in body and "77.14%" in body, "bounds")

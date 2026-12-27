@@ -1,0 +1,29 @@
+% !TeX program = xelatex
+% SYSUThesis General — change only the two values below, then recompile.
+% 学位：bachelor 本科 / master 硕士 / doctor 博士
+% 输出：electronic 电子版 / blind 盲审 / print 双面 / guide 排版练习册
+\def\DegreeName{bachelor}
+\def\OutputMode{electronic}
+
+\RequirePackage{etoolbox}
+\newcommand{\InvalidChoice}{\GenericError{}{Invalid degree or mode in main.tex}
+  {Check the first two settings in main.tex}{Use the exact lowercase names.}\stop}
+\ifdefstring{\DegreeName}{bachelor}{}{%
+  \ifdefstring{\DegreeName}{master}{}{\ifdefstring{\DegreeName}{doctor}{}{\InvalidChoice}}}
+\ifdefstring{\OutputMode}{guide}{%
+  \def\DegreeName{master}\def\OutputMode{blind}\def\BodyFile{workbook}%
+}{\def\BodyFile{content}}
+\ifdefstring{\OutputMode}{blind}{\PassOptionsToClass{oneside,anonymous}{sysuthesis}}{%
+  \ifdefstring{\OutputMode}{print}{\PassOptionsToClass{twoside}{sysuthesis}}{%
+    \ifdefstring{\OutputMode}{electronic}{%
+      \ifdefstring{\DegreeName}{bachelor}{\PassOptionsToClass{oneside}{sysuthesis}}
+        {\PassOptionsToClass{twoside}{sysuthesis}}%
+    }{\InvalidChoice}}}
+\documentclass{sysuthesis}
+\edef\SetDegree{\noexpand\sysusetup[option]{type=\DegreeName}}
+\SetDegree
+\input{setup}
+\input{\BodyFile-preamble}
+\begin{document}
+\input{\BodyFile}
+\end{document}

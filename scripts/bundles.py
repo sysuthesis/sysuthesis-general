@@ -88,13 +88,17 @@ def build(ref):
         (work / "manual").mkdir()
         for path, data in chapters.items():
             (work / path).write_bytes(data)
+        (work / "references.bib").write_bytes(common["references.bib"])
+        for name in ("gb7714-2025.bbx", "gb7714-2025.cbx"):
+            (work / name).write_bytes(read("example/" + name))
         manual = "sysuthesis-manual"
         (work / (manual + ".tex")).write_bytes(read("packaging/" + manual + ".tex"))
         docker("sh", "-ec", """
           cd /work
           xetex -no-shell-escape -halt-on-error -interaction=batchmode sysuthesis.dtx
           latexmk -norc -silent -xelatex -no-shell-escape -halt-on-error sysuthesis-manual.tex
-          ! grep -E 'Missing character:|Overfull|undefined references' sysuthesis-manual.log
+          test -s sysuthesis-manual.bbl
+          if grep -E 'Missing character:|Overfull|Warning:' sysuthesis-manual.log; then exit 1; fi
         """, mounts=[(work, "/work")])
         ctan = {**common, **chapters}
         for ext in ("tex", "pdf"):

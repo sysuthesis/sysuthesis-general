@@ -5,7 +5,7 @@ LaTeX 把文字和排版命令保存在纯文本文件中。编辑器用来写 \
 在空白项目里创建 \file{main.tex}，以 UTF-8 保存。下面是完整文件。已在写论文的同学请另开项目，保留原有的论文主文件。
 \begin{latexblock}
 \documentclass[UTF8]{ctexart}
-\usepackage{amsmath}
+\usepackage{amsmath,lmodern}
 \begin{document}
 \section{自习室观察}
 今天开放了 80 个座位，其中 32 个有人使用。
@@ -20,7 +20,7 @@ latexmk -xelatex -no-shell-escape main.tex
 \end{shellblock}
 打开生成的 PDF，应该看到一个带编号的标题和两段文字。下框展示正文内容。
 \begin{tcolorbox}[colback=white,colframe=codeedge,boxrule=.5pt,arc=2pt]
-{\heiti\large 1\quad 自习室观察}\par
+\demosection{自习室观察}\par
 \hspace*{2em}今天开放了 80 个座位，其中 32 个有人使用。\par
 \hspace*{2em}上午的座位利用率为 40\%。
 \end{tcolorbox}
@@ -36,25 +36,21 @@ latexmk -xelatex -no-shell-escape main.tex
 反斜杠引出命令。\verb|\documentclass| 选择文档类，花括号里填类名，方括号里放可选设置。这里用中文短文类 \file{ctexart}。论文项目已经指定了 \file{sysuthesis}，请保留它。
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 片段 & 如何理解\\\midrule
-\verb|\usepackage{amsmath}| & 加载数学排版功能。文档类之后、正文开始前的部分称为导言区。\\
-\verb|\begin{document}| & 从这里开始排正文，文件末尾用同名的结束命令收尾。\\
-\verb|\section{观测方法}| & 建立一个节标题，花括号里是要显示的题名。\\
-\verb|\textbf{Total}| & 只加粗括号内的英文，效果为 \textbf{Total}。\\
+\cmd{\usepackage{amsmath,lmodern}} & 在导言区加载数学宏包和可缩放字体。\\
+\cmd{\begin{document}} & 从这里开始排正文，文件末尾用同名的结束命令收尾。\\
+\cmd{\section{观测方法}} & 建立一个节标题，花括号里是要显示的题名。\\
+\cmd{\textbf{Total}} & 只加粗括号内的英文，效果为 \textbf{Total}。\\
 \bottomrule
 \end{tabularx}
 \sub{用环境组织内容}
 把下面几行放在练习文件的 \verb|\end{document}| 之前。环境的起止名称要一致。百分号后面是写给自己的注释，直到该行结束。
-\begin{latexblock}
+\begin{demo}
 % 下方是观测步骤
 \begin{enumerate}
   \item 核对开放座位。
   \item 清点已占座位。
 \end{enumerate}
-\end{latexblock}
-\begin{enumerate}
-  \item 核对开放座位。
-  \item 清点已占座位。
-\end{enumerate}
+\end{demo}
 \sub{换行和分段}
 源码换行通常不会另起一段。留一个空行即可分段。要在正文中显示百分号，写成 \verb|40\%|。试着把环境首尾的 \file{enumerate} 都换成 \file{itemize}，观察编号如何变成项目符号。
 
@@ -62,23 +58,18 @@ latexmk -xelatex -no-shell-escape main.tex
 \topic{让公式和编号自动更新}
 \sub{把数学符号放进句子}
 行内公式用一对美元符号包住。下划线表示下标，尖号表示上标。上下标超过一个字符时，用花括号把它们分成一组。
-\begin{latexblock}
+\begin{demo}
 第 $t$ 次观测的占用数为 $n_t$。
 下一次为 $n_{t+1}$，其平方为 $n_{t+1}^2$。
-\end{latexblock}
-第 $t$ 次观测的占用数为 $n_t$。下一次为 $n_{t+1}$，其平方为 $n_{t+1}^2$。
+\end{demo}
 \sub{给独立公式取一个名字}
 把下面的代码加入练习文件正文。保留第~\pageref{first}~页练习里的 \file{amsmath} 宏包。分数命令后面的两个参数依次是分子和分母。
-\begin{latexblock}
+\begin{demo}
 \begin{equation}\label{eq:occupancy}
   r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
 \end{equation}
 按式~\eqref{eq:occupancy}，48 个座位占 80 个座位的 60\%。
-\end{latexblock}
-\begin{equation}\tag{1}\label{eq:occupancy}
-  r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
-\end{equation}
-按式~\eqref{eq:occupancy}，48 个座位占 80 个座位的 60\%。
+\end{demo}
 \sub{为什么不直接输入“式 (1)”}
 \verb|\label| 给对象取名，\verb|\eqref| 按名字取回带括号的公式编号。试着在原公式上方再插入一条编号公式。
 \begin{latexblock}

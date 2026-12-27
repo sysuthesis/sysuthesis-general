@@ -1,20 +1,20 @@
 \topic{按写作任务查命令}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 想完成的操作 & 可直接改写的片段\\\midrule
-分章与标题 & \verb|\chapter{研究设计}|、\verb|\section{方法}|\\
-引入章节 & \verb|\input{chapters/method}|\\
-不编号标题 & \verb|\section*{符号约定}|，按需另加目录项。\\
-局部字体与字号 & \verb|{\heiti\zihao{-4}指标定义}|\\
-术语与文件名 & \verb|\emph{sample}|、\verb|\texttt{main.tex}|\\
-分段与缩进 & 空行分段，\verb|\noindent| 取消当前段首缩进。\\
-数学表达 & \verb|$x_{t+1}$|、\verb|$\frac{a}{b}$|\\
-表题或图题 & \verb|\caption{试测结果}\label{tab:pilot}|\\
-编号与页码 & \verb|\ref{tab:pilot}|、\verb|\pageref{tab:pilot}|\\
-公式引用 & \verb|\eqref{eq:mean}|，标签放入编号公式内。\\
-插图 & \verb|\includegraphics[width=.8\linewidth]{a.pdf}|\\
-引用与脚注 & \verb|\cite{lohr}|、\verb|\footnote{术语解释。}|\\
-分页 & \verb|\clearpage| 排完待处理图表再另起一页。\\
-特殊字符 & \verb|\%|、\verb|\_|、\verb|\&|、\verb|\#|\\
+分章与标题 & \cmd{\chapter{研究设计}}、\cmd{\section{方法}}\\
+引入章节 & \cmd{\input{chapters/method}}\\
+不编号标题 & \cmd{\section*{符号约定}}，按需另加目录项。\\
+局部字体与字号 & \cmd{{\heiti\zihao{-4}指标定义}}\\
+术语与文件名 & \cmd{\emph{sample}}、\cmd{\texttt{main.tex}}\\
+分段与缩进 & 空行分段，\cmd{\noindent} 取消当前段首缩进。\\
+数学表达 & \cmd{$x_{t+1}$}、\cmd{$\frac{a}{b}$}\\
+表题或图题 & \cmd{\caption{试测结果}\label{tab:pilot}}\\
+编号与页码 & \cmd{\ref{tab:pilot}}、\cmd{\pageref{tab:pilot}}\\
+公式引用 & \cmd{\eqref{eq:mean}}，标签放入编号公式内。\\
+插图 & \cmd{\includegraphics[width=.8\linewidth]{a.pdf}}\\
+引用与脚注 & \cmd{\cite{lohr}}、\cmd{\footnote{术语解释。}}\\
+分页 & \cmd{\clearpage} 排完待处理图表再另起一页。\\
+特殊字符 & \cmd{\%}、\cmd{\_}、\cmd{\&}、\cmd{\#}\\
 \bottomrule
 \end{tabularx}
 \sub{标签命名约定}

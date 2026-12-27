@@ -8,6 +8,12 @@
 
 第~\ref{sec:observation}~节说明了计数口径。
 \end{latexblock}
+\demosection{观测方法}\label{sec:observation}
+每晚在同一时点清点座位\footnote{不计检修座位。}。
+抽样设计参考相关文献\cite{cochran}。
+
+第~\ref{sec:observation}~节说明了计数口径。手册按节连续编号，论文中还会带上章号。
+
 示例文献库已经有 \file{cochran}。编译后检查标题、脚注、文献表和节号。稍后替换成自己的文献时，需要同步修改引用键。
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 练习中的内容 & 在论文项目里的位置\\\midrule
@@ -26,19 +32,16 @@
 先界定抽样单位\cite{cochran}。
 本次统计开放座位\footnote{检修中的座位不计入总数。}。
 \end{latexblock}
-\textcolor{pine}{排印示意}\quad 先界定抽样单位\textsuperscript{[1]}。
-本次统计开放座位\footnote{检修中的座位不计入总数。}。
-\par
-请在本页底部查看脚注。手册使用普通数字脚注，论文类使用带圈数字。这里的 [1] 表示示例文献在该段中最先出现，论文中的实际编号由 Biber 处理后生成。
+\showresult
+请在本页底部查看脚注。手册使用普通数字脚注，论文类使用带圈数字。点击引文编号，跳转到第~\pageref{samplebib}~页的文献表。
 \sub{根据目的选命令}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 代码 & 用法\\\midrule
-\verb|\cite{cochran,lohr}| & 同时引用两本书，用英文逗号隔开。\\
-\verb|\parencite{lohr}| & 括号式引用，具体标点随文献样式变化。\\
-\verb|\cite[23]{cochran}| & 指定页码的语法示例。请用原书实际页码替换 23。\\
-\verb|\footnote{补充说明}| & 在页脚解释计算口径或术语。\\
-\verb|\ref{sec:sample}| & 引用论文内部的节号。\\
-\verb|\pageref{sec:sample}| & 引用该节所在的页码。\\
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule 代码 & 实际输出 & 用法\\\midrule
+\cmd{\cite{cochran,lohr}} & 文献\cite{cochran,lohr} & 多条用英文逗号隔开。\\
+\cmd{\parencite{lohr}} & 文献\parencite{lohr} & 标点由样式决定。\\
+\cmd{\cite[23]{cochran}} & 文献\cite[23]{cochran} & 23 为示范页码。\\
+\cmd{\ref{sec:observation}} & 第~\ref{sec:observation}~节 & 上一页的节号。\\
+\cmd{\pageref{sec:observation}} & 第~\pageref{sec:observation}~页 & 该节所在页。\\
 \bottomrule
 \end{tabularx}
 \sub{较长引文单独成段}
@@ -47,9 +50,7 @@
 仅在开放时段记录可用座位数。
 \end{quote}
 \end{latexblock}
-\begin{quote}
-仅在开放时段记录可用座位数。
-\end{quote}
+\showresult
 这句为自拟示例。引用原文时按学院要求注明出处与页码。脚注尽量放在正常正文里，避免把脚注写进标题、图题或目录。表格中的解释可放在表下作表注。
 
 \topic{安排文献表、附录和致谢}
@@ -62,7 +63,7 @@
 \chapter{观测口径}\label{app:rules}
 检修座位不计入开放座位总数。
 \end{latexblock}
-在前文写 \verb|详见附录~\ref{app:rules}|。按需加入调查表、符号说明和代码。确认附录编号已切换，引用处能跳到附录。
+在前文写 \verb|详见附录~\ref{app:rules}|。在本科示例中，文献表后出现“附录 A 观测口径”。检查前文引用的字母和跳转位置。
 \sub{用已有分支隔离身份信息}
 \begin{latexblock}
 \ifBlind\else

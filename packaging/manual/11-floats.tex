@@ -1,6 +1,6 @@
-\begingroup\small
+\begingroup\small\renewcommand{\arraystretch}{1.05}\setlength{\parskip}{3pt}
 \topic{用同一组数据写公式和三线表}
-一间有 80 个可用座位的自习室，三个时点分别有 32、56、72 人就座。以下是模拟数据。先规定分母，再给出计算和结果。
+模拟一间有 80 个座位的自习室，三个时点分别有 32、56、72 人就座。
 \sub{写出指标}
 \begin{latexblock}
 \begin{equation}\label{eq:pilot}
@@ -8,10 +8,8 @@
 \end{equation}
 按式~\eqref{eq:pilot}，晚间利用率为 90\%。
 \end{latexblock}
-\[
- r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
-\]
-没有开放座位时，利用率无定义。应标明缺测原因，不能把它当成零利用率。正文中的百分号写作 \verb|\%|，单独的百分号会把后面的内容变成注释。
+\showresult
+没有开放座位时，利用率无定义，不能记为零。百分号写作 \verb|\%|。
 \sub{把可复算的数值留在表中}
 \begin{latexblock}
 \begin{table}[htbp]
@@ -28,16 +26,9 @@
   \end{tabular}
 \end{table}
 \end{latexblock}
-\begin{center}\renewcommand{\arraystretch}{1.12}
-试测结果（模拟）\par
-\begin{tabular}{lrrr}
-\toprule 时点 & 开放座位 & 占用座位 & 利用率\\\midrule
-09:00 &80&32&40\%\\14:00&80&56&70\%\\19:00&80&72&90\%\\\bottomrule
-\end{tabular}
-\end{center}
-
+\showresult
 \endgroup
-\topic{处理长表、图片与跨页问题}
+\topic{长表和跨页表头}
 \sub{长表需要重复表头}
 在项目包的 \file{content-preamble.tex} 加入 \verb|\usepackage{longtable}|。下面的代码直接放在正文。不要在外层套 \file{table} 浮动体，否则长表无法自行分页。
 \begin{latexblock}
@@ -56,18 +47,27 @@
 14:00 & 80 \\
 \end{longtable}
 \end{latexblock}
+\showresult
 复制数据行直到跨页。第一页应有表题，中间页应有续表和表头，最后一页只保留底线。若单行文字过长，可以把第一列改为 \verb|p{8cm}| 让文字在单元格内换行。
-\sub{插入自己绘制的外部图片}
-将图片放到新建的 \file{figures/} 目录，文件名与大小写保持一致。使用 PDF 保存矢量图，使用 PNG 保存界面截图。导言区确保已加载 \file{graphicx}。
+\tryit{看跨页效果}{在练习册 PDF 中搜索“续表”，对照首行、续页表头和末页底线。}
+\topic{插入外部图片并引用图号}
+\sub{先用发行版自带的测试图}
+完整 TeX Live 中的 \file{mwe} 提供测试图。导言区加载 \verb|\usepackage{graphicx}| 后，试着在正文中插入下面的图。
 \begin{latexblock}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=.85\linewidth]{figures/site.pdf}
-  \caption{观测区域分布}\label{fig:site}
+  \includegraphics[width=.38\linewidth]{example-image-a}
+  \caption{观测区域示意（占位图）}\label{fig:site}
 \end{figure}
+观测区域见图~\ref{fig:site}。
 \end{latexblock}
-用 \verb|图~\ref{fig:site}| 引用编号。浮动体可能移到下一页，避免写“下图”。若图题和图片一起超出页高，先裁掉图片的空白边缘，再缩小宽度。打印一页确认灰度下仍能区分各条曲线。
-
+\showresult
+\sub{换成自己的图片}
+新建 \file{figures/} 目录，放入自己的 \file{site.pdf}，将上面的插图命令换成下一行，并修改图题。矢量图优先保存为 PDF，截图可用 PNG。
+\begin{latexblock}
+\includegraphics[width=.85\linewidth]{figures/site.pdf}
+\end{latexblock}
+\tryit{找不到文件时}{检查文件名大小写和主文件所在目录。浮动体可能移到下一页，行文中请用图号定位。}
 \topic{并排放两幅子图}
 在论文导言区加载 \verb|\usepackage{subcaption}|。下面用两条色块模拟占用率，无需下载图片。两幅子图各占父级宽度的 45\%，余下空间由弹性间隔分配。
 \begin{latexblock}
@@ -86,11 +86,7 @@
   \caption{同一地点的时点比较}\label{fig:day}
 \end{figure}
 \end{latexblock}
-\begin{center}
-\begin{minipage}[t]{.45\linewidth}\centering\rule{.4\linewidth}{4mm}\par (a) 上午\end{minipage}\hfill
-\begin{minipage}[t]{.45\linewidth}\centering\rule{.9\linewidth}{4mm}\par (b) 晚间\end{minipage}
-\par 同一地点的时点比较
-\end{center}
+\showresult
 \sub{换成真实图片}
 将两行矩形命令分别改为插图命令，图片宽度取当前子图宽度。不要在子图中使用整页正文宽度。
 \begin{latexblock}
@@ -117,16 +113,7 @@
   \end{tabular}
 \end{table}
 \end{latexblock}
-\begin{center}
-分时占用数（座）\par
-\begin{tabular}{lrrr}
-\toprule
-\multirow{2}{*}{地点} & \multicolumn{3}{c}{观测时刻}\\
-\cmidrule(lr){2-4}
-& 09:00 & 14:00 & 19:00\\
-\midrule 甲室 & 32 & 56 & 72\\乙室 & 12 & 18 & 20\\\bottomrule
-\end{tabular}
-\end{center}
+\showresult
 \sub{从列数排查报错}
 列声明中共有四列。第二行虽然第一格被上一行占用，仍要保留行首的分隔符。跨列表头占三列，局部横线相应覆盖第 2 至第 4 列。
 \tryit{动手改一次}{增加 21 点一列。同步修改列声明、合并列数、横线范围、时间表头和两行数据。完成后应有五列。}

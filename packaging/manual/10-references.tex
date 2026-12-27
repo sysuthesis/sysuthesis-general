@@ -17,7 +17,7 @@
 \bottomrule
 \end{tabularx}
 
-用 \verb|\cite{cochran}| 引用示例图书。多个条目的键以英文逗号隔开。作者之间用 \file{and}。请保留 \verb|\appendix|，文档类在这里输出文献表。不要再手写第二份文献表。
+用 \verb|\cite{cochran}| 引用示例图书。在示例中两种数字制都得到上标编号，著者与出版年制得到 (Cochran, 1977)。作者之间用 \file{and}。请保留 \verb|\appendix|，文档类在这里输出文献表。不要再手写第二份文献表。
 
 \sub{直接切换到 2015 版}
 在现有的 \file{setup.tex} 中仅替换样式名。改完后的完整设置如下。
@@ -45,7 +45,9 @@
 观测前应明确抽样单位\cite{cochran}。
 抽样设计可参考两本教材\cite{cochran,lohr}。
 \end{latexblock}
-使用顺序编码制时，同一本书两次出现应沿用同一编号。第二次引用还包含另一位作者的书。不要直接输入方括号和数字，增删条目后它们不会自动调整。
+\showresult
+\sub{两次引用，同一本书沿用同一编号}\label{samplebib}
+{\small\setlength{\bibitemsep}{2pt}\printbibliography[heading=none]}
 \sub{加入自己的来源}
 从文献管理工具导出 BibLaTeX，先合并一条并检查编译结果。对期刊论文核对期刊名、年份、卷期、页码与 DOI，对网页记录访问日期。多位作者之间用 \file{and}，机构整体作作者时可用双层花括号保护名称。
 \begin{bibblock}
@@ -74,6 +76,8 @@ author = {{Example Research Group}},
 \begin{latexblock}
 抽样设计可参考相关教材\cite{lohr}。
 \end{latexblock}
+\showresult
+对照第~\pageref{samplebib}~页第二条记录。
 \sub{三、批量维护}
 为论文建立独立文献集合。每次重新导出前保留备份，先比较条目键和字段变化，再替换文献库。项目中手动修改的条目应同步回管理器，防止下一次导出覆盖。
 \tryit{共享前}{检查导出文件中的本机路径、附件链接、个人备注和内部网址。公开项目只保留已获授权的公开元数据。}

@@ -1,12 +1,12 @@
 \topic{中文字体、西文与局部强调}
-论文正文、封面和标题的默认字体由模板选择。以下样张在手册的 Fandol 字体环境中排印。不同操作系统的字形可能不同。先用花括号限制范围，再检查下一段是否恢复原样。
+论文正文、封面和标题的默认字体由模板选择。手册优先用 Noto CJK 简体中文宋体和黑体，楷体与仿宋由 Fandol 提供。缺少 Noto 时使用 Fandol。不同操作系统的字形可能不同。先用花括号限制范围，再检查下一段是否恢复原样。
 \sub{同一句话换四种字体}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 写入正文的代码 & 实际效果\\\midrule
-\verb|{\songti 观测记录与分析}| & {\songti 观测记录与分析}\\
-\verb|{\heiti 观测记录与分析}| & {\heiti 观测记录与分析}\\
-\verb|{\kaishu 观测记录与分析}| & {\kaishu 观测记录与分析}\\
-\verb|{\fangsong 观测记录与分析}| & {\fangsong 观测记录与分析}\\
+\cmd{{\songti 观测记录与分析}} & {\songti 观测记录与分析}\\
+\cmd{{\heiti 观测记录与分析}} & {\heiti 观测记录与分析}\\
+\cmd{{\kaishu 观测记录与分析}} & {\kaishu 观测记录与分析}\\
+\cmd{{\fangsong 观测记录与分析}} & {\fangsong 观测记录与分析}\\
 \bottomrule
 \end{tabularx}
 \sub{同一行混排中英文}
@@ -19,10 +19,10 @@
 \sub{粗体、斜体和等宽体}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 代码及效果 & 适合表达的内容\\\midrule
-\verb|\textbf{Total}| \quad \textbf{Total} & 西文粗体，用于表格汇总项等。\\
-\verb|\textit{in situ}| \quad \textit{in situ} & 明确要求斜体的西文。\\
-\verb|\texttt{main.tex}| \quad \texttt{main.tex} & 文件名、短命令和变量名。\\
-\verb|$\mathbf{x}$| \quad $\mathbf{x}$ & 数学模式中的粗体拉丁字母。\\
+\cmd{\textbf{Total}} \quad \textbf{Total} & 西文粗体，用于表格汇总项等。\\
+\cmd{\textit{in situ}} \quad \textit{in situ} & 明确要求斜体的西文。\\
+\cmd{\texttt{main.tex}} \quad \texttt{main.tex} & 文件名、短命令和变量名。\\
+\cmd{$\mathbf{x}$} \quad $\mathbf{x}$ & 数学模式中的粗体拉丁字母。\\
 \bottomrule
 \end{tabularx}
 \sub{检查字体问题}
@@ -35,14 +35,14 @@
 {\renewcommand{\arraystretch}{1.20}
 \begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule 字号 & 命令 & 同一段文字的实际大小\\\midrule
-二号 & \verb|\zihao{2}| & {\zihao{2}研究设计 2026}\\
-小二 & \verb|\zihao{-2}| & {\zihao{-2}研究设计 2026}\\
-三号 & \verb|\zihao{3}| & {\zihao{3}研究设计 2026}\\
-小三 & \verb|\zihao{-3}| & {\zihao{-3}研究设计 2026}\\
-四号 & \verb|\zihao{4}| & {\zihao{4}研究设计 2026}\\
-小四 & \verb|\zihao{-4}| & {\zihao{-4}研究设计 2026}\\
-五号 & \verb|\zihao{5}| & {\zihao{5}研究设计 2026}\\
-小五 & \verb|\zihao{-5}| & {\zihao{-5}研究设计 2026}\\
+二号 & \cmd{\zihao{2}} & {\zihao{2}研究设计 2026}\\
+小二 & \cmd{\zihao{-2}} & {\zihao{-2}研究设计 2026}\\
+三号 & \cmd{\zihao{3}} & {\zihao{3}研究设计 2026}\\
+小三 & \cmd{\zihao{-3}} & {\zihao{-3}研究设计 2026}\\
+四号 & \cmd{\zihao{4}} & {\zihao{4}研究设计 2026}\\
+小四 & \cmd{\zihao{-4}} & {\zihao{-4}研究设计 2026}\\
+五号 & \cmd{\zihao{5}} & {\zihao{5}研究设计 2026}\\
+小五 & \cmd{\zihao{-5}} & {\zihao{-5}研究设计 2026}\\
 \bottomrule
 \end{tabularx}\par}
 \sub{指定字号和基线距离}
@@ -51,9 +51,7 @@
 第一行说明观测范围。\\
 第二行说明计数方法。\par}
 \end{latexblock}
-{\fontsize{11pt}{18pt}\selectfont
-第一行说明观测范围。\\
-第二行说明计数方法。\par}
+\showresult
 第一个长度是字号，第二个是基线距离参数。已有行距倍率也会影响实际间距。把 \verb|\par| 放在右花括号前，让段落以当前设置结束。
 \sub{只改变一小段的间距}
 \begin{latexblock}
@@ -61,6 +59,8 @@
  \linespread{1.1}\selectfont
  第一段说明。\par 第二段说明。\par}
 \end{latexblock}
+{\setlength{\parskip}{4pt}\linespread{1.1}\selectfont
+第一段说明。\par 第二段说明。\par}
 空行表示分段。普通正文让引擎自动换行，避免连续使用强制换行命令制造段间距。调整后检查跨页表格、图题与页脚是否受影响。
 
 \endgroup
@@ -79,7 +79,7 @@
 \hspace*{1em}{\heiti\zihao{4}样本选择}\par
 \hspace*{2em}{\heiti\zihao{-4}纳入条件}\par
 \hspace*{3em}{\songti\bfseries 开放时段}\par
-这里用缩进表示父子关系，实际编号、对齐和字号请查看对应学位的样例 PDF。不要用粗体段落代替标题，否则目录和书签无法识别。
+上面用缩进表示层级。用下方设置在本科示例中将研究设计排为第 3 章，正文依次编号为 3、3.1、3.1.1 和 3.1.1.1，目录列到“纳入条件”，不列“开放时段”。
 \sub{控制目录和编号}
 章为第 0 级，节为第 1 级，小节为第 2 级，再下一层为第 3 级。下面示例让正文编号到第 3 级，目录只列到第 2 级。把设置放在已有目录命令前，保留一个目录命令。
 \begin{latexblock}
@@ -104,11 +104,7 @@
 {\centering 居中的图示说明\par}
 {\raggedleft 资料整理日期：2026 年 6 月\par}
 \end{latexblock}
-{\setlength{\parindent}{2em}
- \indent 第一段说明抽样地点。\par
- \noindent 第二段直接列出数据来源。\par}
-{\centering 居中的图示说明\par}
-{\raggedleft 资料整理日期：2026 年 6 月\par}
+\showresult
 \sub{按顺序列出操作}
 \begin{latexblock}
 \begin{enumerate}
@@ -116,46 +112,48 @@
   \item 记录同一时点的占用数。
 \end{enumerate}
 \end{latexblock}
-\begin{enumerate}
-  \item 核对当日开放座位。
-  \item 记录同一时点的占用数。
-\end{enumerate}
+\showresult
 并列项目可以将首尾两处 \file{enumerate} 改成 \file{itemize}。若每项开头都有术语，用 \file{description} 和 \verb|\item[术语]| 组织说明。
 \sub{容易触发编译错误的字符}
 \begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule 源码 & 输出 & 原因\\\midrule
-\verb|85\%| & 85\% & 百分号用于开始注释。\\
-\verb|A\&B| & A\&B & 表格用与号分列。\\
-\verb|room\_id| & room\_id & 下划线在数学环境中表示下标。\\
-\verb|\#1| & \#1 & 井号用于宏参数。\\
-\verb|\{x\}| & \{x\} & 花括号用于分组。\\
+\cmd{85\%} & 85\% & 百分号用于开始注释。\\
+\cmd{A\&B} & A\&B & 表格用与号分列。\\
+\cmd{room\_id} & room\_id & 下划线在数学环境中表示下标。\\
+\cmd{\#1} & \#1 & 井号用于宏参数。\\
+\cmd{\{x\}} & \{x\} & 花括号用于分组。\\
 \bottomrule
 \end{tabularx}
 网址优先用 \verb|\url{https://example.org/a_b}| 排印。行内代码可用 \verb|\verb+room_id+|，不要放进标题或图题参数。
 
 \endgroup
+\begingroup\small
 \topic{分页、浮动体和交叉引用}
 \sub{从具体问题选择命令}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 目标 & 建议做法\\\midrule
-另起一页 & \verb|\newpage| 结束当前页，待排图表可能留到后面。\\
-先排完图表再换页 & \verb|\clearpage| 先输出尚未放置的浮动体，适合检查章末积压。\\
-双面稿从右页开始 & \verb|\cleardoublepage| 在双面模式可能补空白页。先让模板处理章首页。\\
-图表尽量靠近正文 & 用 \verb|[htbp]| 允许当前位置、页顶、页底或独立浮动页。位置并非固定。\\
-图太宽 & 用 \verb|width=.9\linewidth| 按当前栏宽调整，保留纵横比。\\
-图表目录 & 在目录后、正文前按需加入 \verb|\listoffigures| 和 \verb|\listoftables|。\\
+另起一页 & \cmd{\newpage} 结束当前页，待排图表可能留到后面。\\
+先排完图表再换页 & \cmd{\clearpage} 先输出尚未放置的浮动体，适合检查章末积压。\\
+双面稿从右页开始 & \cmd{\cleardoublepage} 在双面模式可能补空白页。先让模板处理章首页。\\
+图表尽量靠近正文 & 用 \cmd{[htbp]} 允许当前位置、页顶、页底或独立浮动页。位置并非固定。\\
+图太宽 & 用 \cmd{width=.9\linewidth} 按当前栏宽调整，保留纵横比。\\
+图表目录 & 在目录后、正文前按需加入 \cmd{\listoffigures} 和 \cmd{\listoftables}。\\
 \bottomrule
 \end{tabularx}
 \sub{给不同对象使用不同的标签}
 \begin{latexblock}
 \section{观测结果}\label{sec:results}
-% 在对应的 figure 或 table 环境内
+\begin{figure}[htbp]
+\centering\rule{.9\linewidth}{3mm}
 \caption{晚间利用率}\label{fig:evening}
-% 在后文中
+\end{figure}
 见第~\ref{sec:results}~节的图~\ref{fig:evening}。
 \end{latexblock}
-图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
-\sub{最后检查一遍版面}
-1.\quad 在 PDF 中点击目录和图表编号，确认落点。若引用显示问号，先检查拼写与重复标签，再重新编译。\par
-2.\quad 用双页视图核对章首页、空白页和装订方向。电子稿与印刷稿的页序可能不同，避免手工删除空白页。\par
-3.\quad 调整页边距、页眉、行距或全局字号前保存原版，逐个比较封面、摘要、目录、正文、文献和附录。若学院有专用规范，按当届文件执行。
+\demosection{观测结果}\label{sec:results}
+\begin{figure}[htbp]
+\centering\rule{.9\linewidth}{3mm}
+\caption{晚间利用率}\label{fig:evening}
+\end{figure}
+见第~\ref{sec:results}~节的图~\ref{fig:evening}。图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
+\tryit{检查落点}{点击上句中的节号与图号，分别跳到标题和图。双面打印前再用双页视图检查章首页和空白页。}
+\endgroup

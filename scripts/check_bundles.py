@@ -61,6 +61,9 @@ def check_manual(pdf):
         annotations = resolve(resolve(page["object"])["/Annots"])
         return [resolve(a).get("/A", {}).get("/D") for a in annotations]
 
+    targets = {target for page in doc["pages"][3:] for target in links(page)}
+    require({"u:cite.0@cochran", "u:cite.0@lohr"} <= targets, "manual citation links")
+    require({"u:equation.1", "u:equation.2"} <= targets, "distinct equation references")
     toc = {target for page in doc["pages"][1:3] for target in links(page) if target}
     entries = sum(1 + len(p["kids"]) for p in parts)
     entries += sum(len(c["kids"]) for p in parts[:-1] for c in p["kids"])

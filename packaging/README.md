@@ -28,7 +28,7 @@ The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb77
 
 ## License and maintenance
 
-Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/ and charts/ next to the manual source. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
+Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/, charts/ and references.bib next to the manual source. The examples use Biber with gb7714-2025, keytheorems, algorithm2e, subcaption, longtable and the mwe test image. Noto Serif and Sans CJK SC are preferred with Fandol as fallback. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
 
 The upstream class and sysuvisual are maintained by Renier Tan, copyright 2024–2026, LPPL 1.3c or later. https://ctan.org/pkg/sysuthesis · https://github.com/irenier/sysuthesis
 

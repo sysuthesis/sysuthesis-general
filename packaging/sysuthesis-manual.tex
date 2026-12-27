@@ -1,13 +1,40 @@
 % !TeX program = xelatex
 % Copyright 2026 SYSUThesis Community. LPPL 1.3c or later.
-\documentclass[UTF8,zihao=-4,a4paper,fontset=fandol]{ctexart}
+\documentclass[UTF8,zihao=-4,a4paper,fontset=none]{ctexart}
+% Prefer explicit Unicode maps for readers without Adobe GB1 resources.
+\newcommand{\manualfonts}[3]{%
+  \setCJKmainfont{#1}[ItalicFont=FandolKai-Regular.otf,#3]
+  \setCJKsansfont{#2}
+  \setCJKmonofont{#2}
+  \setCJKfamilyfont{zhsong}{#1}[#3]
+  \setCJKfamilyfont{zhhei}{#2}}
+\newcommand{\fallbackfonts}{\manualfonts{FandolSong-Regular.otf}{FandolHei-Regular.otf}{BoldFont=FandolSong-Bold.otf}}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \IfFontExistsTF{Noto Sans CJK SC}
+    {\manualfonts{Noto Serif CJK SC}{Noto Sans CJK SC}{BoldFont=Noto Serif CJK SC Bold}}
+    {\fallbackfonts}}{\fallbackfonts}
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+\newcommand{\songti}{\CJKfamily{zhsong}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kaishu}{\CJKfamily{zhkai}}
+\newcommand{\fangsong}{\CJKfamily{zhfs}}
 \usepackage[margin=26mm,headheight=18pt]{geometry}
 \usepackage{amsmath,amssymb,multirow,tikz,xcolor,booktabs,tabularx,fancyhdr,hyperref}
+\usepackage{subcaption,longtable,keytheorems}
+\usepackage[ruled]{algorithm2e}
+\newkeytheorem{occupancy}[name=命题]
+\usepackage[backend=biber,style=gb7714-2025]{biblatex}
+\addbibresource{references.bib}
 \definecolor{pine}{HTML}{005A45}
 \definecolor{ink}{HTML}{20384B}
-\hypersetup{colorlinks,urlcolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={SYSUThesis General 使用手册}}
+% Use native small caps in both regular and bold, including in the contents.
+\newfontfamily\brandfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\DeclareRobustCommand{\SYSUThesis}{{\brandfont\textsc{Sysu}Thesis}}
+\pdfstringdefDisableCommands{\def\SYSUThesis{SYSUThesis}}
+\hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={\SYSUThesis{} General 使用手册}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{pine}\sffamily SYSUThesis General}
+\fancyhead[L]{\small\color{pine}\sffamily \SYSUThesis{} General}
 \fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.2}
 \fancyfoot[L]{\small\hyperlink{contents.0}{返回目录}\quad{\color{ink} / \quad 中山大学本硕博论文模板}}
 \fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
@@ -27,7 +54,7 @@
 \newcommand{\toclevel@manualchapter}{1}
 \newcommand{\toclevel@manualtopic}{2}
 \newcommand{\contentshead}{\thispagestyle{empty}%
-  {\sffamily\bfseries\color{pine}SYSUThesis General\hfill v1.3.0-beta.2\par}
+  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.2\par}
   {\color{pine}\hrule height 1pt}\vspace{7pt}
   {\LARGE\heiti\color{ink}目录\hfill{\small 点击标题跳转，点击页脚返回目录}\par}}
 \newcommand{\manualcontents}{%
@@ -37,6 +64,9 @@
     \hypersetup{linkcolor=ink,linktoc=all}\contentshead\@starttoc{toc}%
   \endgroup
   \clearpage\pagenumbering{arabic}}
+% Number examples normally without adding their sections to the manual outline.
+\newcommand{\demosection}[1]{\let\savedcontentsline\addcontentsline\let\addcontentsline\@gobblethree
+  \section{#1}\let\addcontentsline\savedcontentsline}
 \makeatother
 \newcommand{\manualpart}[1]{\clearpage\phantomsection\addcontentsline{toc}{manualpart}{#1}}
 \newcommand{\manualchapter}[3]{%
@@ -46,6 +76,8 @@
   {\large\color{pine}\sffamily\currentchapter}\par
   {\LARGE\heiti\color{ink}#1}\par\medskip}
 \newcommand{\sub}[1]{\par\smallskip{\large\heiti\color{pine}#1}\par}
+% Show literal command names safely inside tabularx's repeated passes.
+\newcommand{\cmd}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\file}[1]{\texttt{#1}}
 \usepackage{tcolorbox}
 \tcbuselibrary{listings,skins}
@@ -81,6 +113,10 @@
 \newtcblisting{treeblock}{manualcode=Files,listing options={style=source}}
 \newtcblisting{jsonblock}{manualcode=JSON,listing options={style=source}}
 \newtcblisting{latexblock}{manualcode=LaTeX,listing options={style=latexcode}}
+% Floats and footnotes must run outside a box. Replay the preceding listing.
+\newcommand{\showresult}{\par\input{\jobname.listing}\par}
+\newtcblisting{demo}{manualcode=LaTeX,listing options={style=latexcode},
+  listing above text,after skip=4pt}
 \newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
 \newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
 
@@ -112,7 +148,7 @@
 \manualchapter{第 4 章}{LaTeX 入门}{04-basics}
 \manualchapter{第 5 章}{项目文件结构}{05-project}
 \manualchapter{第 6 章}{基础排版}{06-typography}
-\manualpart{第三篇\texorpdfstring{\quad}{ }使用 SYSUThesis 撰写论文}
+\manualpart{第三篇\texorpdfstring{\quad}{ }使用 \SYSUThesis{} 撰写论文}
 \manualchapter{第 7 章}{模板配置}{07-settings}
 \manualchapter{第 8 章}{论文基本结构}{08-structure}
 \manualchapter{第 9 章}{正文写作}{09-writing}

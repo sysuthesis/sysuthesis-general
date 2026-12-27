@@ -60,7 +60,7 @@ python3 scripts/check_bundles.py ctan
 \end{shellblock}
 在 \file{build/} 核对手册、两个 ZIP 和各自的清单。抽查嵌入的手册是否与独立 PDF 一致。修改图片时应同时检查手册和练习册。
 \sub{只编译手册}
-解压同版本 CTAN 格式包，进入带有手册源文件的目录，保留 \file{manual/} 和 \file{charts/} 两个子目录。
+解压同版本 CTAN 格式包，进入带有手册源文件的目录，保留 \file{manual/}、\file{charts/} 和 \file{references.bib}。手册也用 Biber 排印文献，所需样式见附录 D。
 \begin{shellblock}
 latexmk -xelatex -no-shell-escape sysuthesis-manual.tex
 \end{shellblock}

@@ -30,7 +30,7 @@
 
 ## 排版练习册
 
-[下载Beta.4 练习册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-workbook.pdf) · [下载 正式版练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [查看源码](example/workbook.tex)
+[下载 Beta.4 练习册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-workbook.pdf) · [下载正式版练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [查看源码](example/workbook.tex)
 
 Beta.4 将练习册从 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当前源码根目录运行以下命令。
 

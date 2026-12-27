@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 中文手册与排错
+    url: https://github.com/sysuthesis/thesis/blob/main/docs/guide.md
+    about: 查看安装步骤、常见错误与排版示例。
+  - name: 最新发行包
+    url: https://github.com/sysuthesis/thesis/releases/latest
+    about: 下载可复现的公开示例、手册和在线项目。

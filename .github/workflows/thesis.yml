@@ -2,6 +2,8 @@ name: Thesis PDF checks and release
 
 on:
   push:
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -95,7 +97,7 @@ jobs:
         run: python3 scripts/check_bundles.py ${{ matrix.channel }}
 
   release:
-    if: github.repository == 'sysuthesis/thesis' && github.ref_type == 'tag' && github.event.created
+    if: github.event_name == 'push' && github.repository == 'sysuthesis/thesis' && github.ref_type == 'tag' && github.event.created
     needs: [verify, test-bundles]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

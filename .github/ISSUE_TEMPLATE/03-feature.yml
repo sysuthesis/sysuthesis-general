@@ -1,0 +1,30 @@
+name: 改进建议
+description: 新功能、教程、示例或图表建议
+title: '[改进建议] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: 请先搜索已有问题。Issue 完全公开，只使用模拟数据和精简片段。
+- type: textarea
+  id: goal
+  attributes:
+    label: 写作场景与困难
+    description: 举例说明你正在完成的任务和现有方法的局限。
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: 期望结果
+    description: 给出一个可验证的例子和适用学位或模式。
+  validations:
+    required: true
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: 公开前检查
+    options:
+    - label: 已移除个人信息、签字页、私有链接、完整论文与日志中的本机路径。
+      required: true

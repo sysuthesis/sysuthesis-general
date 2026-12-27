@@ -83,9 +83,15 @@ python3 tests/check.py
 
 基于 Renier Tan 的 [irenier/sysuthesis](https://github.com/irenier/sysuthesis)，原样保留[本次采用的文档类源码](https://github.com/sysuthesis/sysuthesis-irenier/tree/33355eef48695353bb53d01e5909b542dabbcd54)及 [CTAN 说明](README-CTAN.md)。[2025 版文献样式](example/BIBLIOGRAPHY.md)由 Hu Zhenzhen 维护。本仓库新增入口、扩展宏包、示例和测试，采用 [LPPL 1.3c 或后续版本](LICENSE)。文档类上游维护者仍为原作者。样式配置使用该版本的模板实例，升级时需重跑测试。
 
+## 反馈与协作
+
+[报告错误、核对规范或提建议](https://github.com/sysuthesis/thesis/issues/new/choose) · [查找已有问题](https://github.com/sysuthesis/thesis/issues) · [贡献指南](CONTRIBUTING.md)
+
+请使用模拟数据复现问题，移除姓名、学号、签名和本机路径。涉及院系规范时请注明适用年份、学位和公开文件页码。
+
 ## 自动验证与发布
 
-[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
+[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在向 main 发起或更新 PR、推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
 
 只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 

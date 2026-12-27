@@ -1,45 +1,44 @@
-\topic{先选成品，再选工具}
-同一份正文可以生成三种用途的 PDF。写作时先固定学位和用途，等内容稳定后再切换版本，比较封面、页序和身份信息。
-\sub{先确定手里的任务}
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
-\toprule 想完成的事 & 第一次操作 & 跳到\\\midrule
-直接写论文 & 先用浏览器导入项目并编译示例 & 第~\pageref{cloud}~页\\
-从零学语法 & 在副本里练习一页中文短文 & 第~\pageref{first}~页\\
-已有论文 & 保留新模板入口，分批迁移正文 & 第~\pageref{migrate}~页\\
-按要求改引用 & 选顺序编码或著者出版年制 & 第~\pageref{styles}~页\\
-准备盲审 & 导出后逐项检查身份线索 & 第~\pageref{anonymous}~页\\
+\chapter{概述}\label{ch:overview}
+\sysuthesis{} General 是中山大学本科、硕士和博士学位论文的 \LaTeX{} 模板。同一份正文可以生成盲审稿、电子稿和印刷稿。
+
+\section{适用范围}\label{sec:scope}
+模板由校友社区维护，不是学校发布的官方模板。版式依据公开的学校和学院文件设置，具体数值与依据见\chapref{ch:requirements}。学院的当届通知与本手册不一致时，以学院通知为准。
+
+工商管理硕士（MBA）论文不在本模板的适用范围内。社区另有 \href{https://github.com/sysuthesis/mbathesis}{mbathesis} 模板，但它依据 2012 年的格式要求制作，未必符合现行规定。使用前请向所在学院确认。
+
+模板只支持 \XeLaTeX{} 引擎，参考文献由 Biber 处理。
+
+\section{学位与输出用途}\label{sec:modes}
+学位决定封面、页边距、标题样式和图表编号格式。输出用途决定是否匿名，以及单面还是双面排版。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{4em}YYY@{}}
+\toprule 学位 & 盲审稿 & 电子稿 & 印刷稿\\\midrule
+本科 & 匿名，单面 & 署名，单面 & 署名，双面\\
+硕士 & 匿名，单面 & 署名，保留双面页序 & 署名，双面\\
+博士 & 匿名，单面 & 署名，保留双面页序 & 署名，双面\\
 \bottomrule
 \end{tabularx}
-\sub{学位决定样式，用途决定交付方式}
-\begin{tabularx}{\linewidth}{@{}lXXX@{}}
-\toprule 学位 & 盲审 & 电子提交 & 双面印刷\\\midrule
-本科 & 匿名单面 & 连续排页 & 双面排页\\
-硕士 & 匿名单面 & 保留双面页序 & 双面排页\\
-博士 & 匿名单面 & 保留双面页序 & 双面排页\\
+\end{reftable}
+双面排版时，新的一章从奇数页开始，必要时插入空白页。
+
+\section{发行文件}\label{sec:release}
+\href{https://github.com/sysuthesis/thesis/releases}{发行页}提供以下文件。写论文只需下载写作包。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{13.5em}Y@{}}
+\toprule 文件 & 内容\\\midrule
+\file{sysuthesis-online.zip} & 写作包。含文档类、三种文献样式和 Docker 编译脚本，可在线或在本机使用。\\
+\file{sysuthesis-manual.pdf} & 本手册。\\
+\file{sysuthesis-workbook.pdf} & 排版练习册。含 \LaTeX{} 入门、12 种图表和 20 条文献示例。\\
+\file{master-blind.pdf} 等九份 & 论文样例，按“学位-用途”命名。\\
+\file{sysuthesis-general.zip} & CTAN 格式的扩展包，需要另行安装文档类和文献样式。\\
+Source code & 仓库源码，供修改模板和运行测试。\\
 \bottomrule
 \end{tabularx}
-示例研究的是校园自习空间。本科演示描述统计，硕士增加分层加权，博士进一步分析缺失观测。不同层次的模拟材料用于展示写法，不规定实际论文应采用哪种方法。
-\sub{三个 PDF 各有什么用}
-手册解释做法。排版练习册展示公式、代码与图表的最终效果。九份完整样例可用于核对目录、章首页和盲审差异。
-\tryit{第一次验收}{先打开同一学位的电子稿与盲审稿。记录第一页、作者信息和致谢的差异，再决定自己还要遮蔽哪些内容。}
-\topic{找到正确的下载文件}
-从\href{https://github.com/sysuthesis/thesis/releases}{版本列表}选择版本，展开 Assets。只写论文时取第一个 ZIP 即可。旧版练习册名为 \file{guide.pdf}，对应的输出模式为 \file{guide}。
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule 文件 & 如何使用\\\midrule
-\file{sysuthesis-online.zip} & 写作项目。浏览器直接导入，本地使用则完整解压。内含类文件、视觉样式、三种参考文献样式和 Docker 脚本。\\
-\file{sysuthesis-manual.pdf} & 本手册。目录中的标题和页码都可点击。\\
-\file{sysuthesis-workbook.pdf} & 排版练习册。需要示例源码时打开项目里的 \file{workbook.tex}。\\
-\file{master-blind.pdf} & 硕士盲审样例。换成其他学位与用途时按相同规则找文件。\\
-\file{sysuthesis-general.zip} & CTAN 格式的扩展源码与手册，供维护和独立安装。上游依赖由 \TeX{} 环境提供。\\
-Source code & 开发仓库，适合修改模板和运行完整测试。入口布局见第~\pageref{projectfiles}~页。\\
-\bottomrule
-\end{tabularx}
-\sub{用文件名确认自己下载的版本}
-\begin{treeblock}
-bachelor-electronic.pdf   本科电子稿
-master-blind.pdf          硕士盲审稿
-doctor-print.pdf          博士双面稿
-\end{treeblock}
-\sub{保留一个干净副本}
-把下载的 ZIP 留作原件。为论文另建一个私有项目。若出现难以解释的错误，重新导入原件做对照。共享问题时只发送重现问题所需的模拟内容。
-\tryit{版本提示}{本手册对应 Beta.4。主页的最新正式版链接保留稳定版本，旧项目包可能缺少 Docker 脚本或 2015 样式。}
+\end{reftable}
+
+\section{本手册的约定}\label{sec:conventions}
+第一部分介绍首次使用的步骤。第二部分按写作顺序说明各项功能。第三部分供查询参数、命令和格式数值。没有用过 \LaTeX{} 的读者可以先完成练习册第 1 章。
+
+文件路径以写作包为准。使用仓库源码时，对应位置见\secref{sec:files}。示例中的人名、数据和部分文献均为虚构。
+
+手册中的图、表和公式编号采用本科格式，例如“图 5.1”。硕士和博士论文中显示为“图 5-1”。

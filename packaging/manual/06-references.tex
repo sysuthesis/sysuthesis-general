@@ -1,0 +1,108 @@
+\chapter{参考文献}\label{ch:references}
+文献条目保存在 \file{references.bib}，由 Biber 处理。文献表自动排在附录之前，不需要另写输出命令，见\secref{sec:bibposition}。
+
+\section{选择文献样式}\label{sec:bibstyle}
+样式在 \file{setup.tex} 中设置，默认采用 GB/T 7714—2025 顺序编码制。学院指定其他样式时，只修改 \key{style} 的值。
+\begin{latexblock}
+\sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2015}
+\end{latexblock}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{9em}Y@{}}
+\toprule 样式 & 说明\\\midrule
+\dft{gb7714-2025} & 2025 版顺序编码制，默认值。\\
+\key{gb7714-2015} & 2015 版顺序编码制。\\
+\key{gb7714-2025ay} & 2025 版著者-出版年制。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+三种样式都已包含在写作包中。更换样式后，正文中的引用命令和文献库不需要修改。整个项目只保留一处文献设置。
+
+\section{三种样式对比}\label{sec:stylecompare}
+下面用同一段正文比较三种样式。其中的中文论文为虚构示例。
+\begin{latexblock}
+抽样方法见教材\cite{cochran}，时段差异见期刊论文\cite{demopaper}。
+\end{latexblock}
+\newcommand{\stylepreview}[2]{%
+  \par\addvspace{8pt}\noindent{\sffamily\bfseries #2}\hfill\file{gb7714-#1}\par\nobreak
+  \begin{printresult}
+    \noindent\includegraphics[width=\linewidth]{manual/citation-#1.pdf}\par
+  \end{printresult}}
+\stylepreview{2025}{2025 版顺序编码制}
+\stylepreview{2015}{2015 版顺序编码制}
+\stylepreview{2025ay}{2025 版著者-出版年制}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{8em}YYY@{}}
+\toprule 项目 & 2025 顺序编码 & 2015 顺序编码 & 2025 著者-出版年\\\midrule
+正文标记 & 上标编号 & 上标编号 & 作者和年份\\
+西文姓氏 & 首字母大写 & 全部大写 & 首字母大写\\
+文献表次序 & 首次引用次序 & 首次引用次序 & 中文在前，再按作者排列\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+两种顺序编码制的正文标记相同。要确认样式已经切换，请查看文末条目，或在编译日志中搜索 \file{gb7714-2015.bbx}。
+
+\section{引用命令}\label{sec:cite}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{12.5em}L{8em}Y@{}}
+\toprule 命令 & 本手册中的效果 & 用途\\\midrule
+\cmd{\cite{cochran}} & 教材\cite{cochran} & 引用一条文献。\\
+\cmd{\cite{cochran,lohr}} & 教材\cite{cochran,lohr} & 引用多条文献，用英文逗号分隔。\\
+\cmd{\cite[23]{cochran}} & 教材\cite[23]{cochran} & 注明页码。\\
+\cmd{\parencite{lohr}} & 教材\parencite{lohr} & 编号不使用上标。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+括号中的 \key{cochran} 是引用键，即条目第一行的名称，区分大小写。同一文献多次引用时使用同一编号。上表引用的两条文献排印如下。
+\begin{printresult}
+{\small\setlength{\bibitemsep}{2pt}\printbibliography[heading=none]}
+\end{printresult}
+
+\section{条目类型与字段}\label{sec:bibfields}
+\begin{bibblock}
+@article{demopaper,
+  author = {陈示例 and 李示例},
+  title = {自习室座位利用率的时段差异},
+  journaltitle = {示例研究},
+  year = {2025}, volume = {8}, number = {2},
+  pages = {15--23}
+}
+\end{bibblock}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{6.5em}L{8.2em}Y@{}}
+\toprule 文献类型 & 条目类型 & 主要字段（均另需 \key{author} 和 \key{title}）\\\midrule
+专著 & \key{@book} & \key{location}、\key{publisher}、\key{year}，译著加 \key{translator}\\
+期刊论文 & \key{@article} & \key{journaltitle}、\key{year}、\key{volume}、\key{number}、\key{pages}\\
+学位论文 & \key{@thesis} & \key{type}（\key{mathesis} 或 \key{phdthesis}）、\key{institution}、\key{location}、\key{year}\\
+会议论文 & \key{@inproceedings} & \key{booktitle}、\key{location}、\key{publisher}、\key{year}、\key{pages}\\
+会议录、文集 & \key{@proceedings}、\key{@collection} & 以 \key{editor} 代替 \key{author}，其余同专著\\
+文集析出篇章 & \key{@incollection} & \key{booktitle}、\key{editor}、\key{publisher}、\key{year}、\key{pages}\\
+报告 & \key{@report} & \key{number}、\key{institution}、\key{location}、\key{year}\\
+标准 & \key{@standard} & \key{number}、\key{publisher}、\key{location}、\key{year}\\
+专利 & \key{@patent} & \key{number}、\key{date}，\key{author} 填专利权人\\
+报纸文章 & \key{@article} & \key{entrysubtype=newspaper}、\key{journaltitle}、\key{date}、\key{number}（版次）\\
+网页 & \key{@online} & \key{date}、\key{url}、\key{urldate}（访问日期）\\
+数据库 & \key{@database} & \key{year}、\key{url}、\key{urldate}\\
+数据集、软件 & \key{@dataset}、\key{@software} & \key{version}、\key{year}、\key{url}、\key{urldate}\\
+档案 & \key{@archive} & \key{institution}、\key{location}、\key{year}\\
+地图 & \key{@map} & \key{publisher}、\key{location}、\key{year}\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+填写时注意以下几点。
+\begin{itemize}
+  \item 多位作者之间用 \key{and} 分隔，不用逗号或顿号。
+  \item 机构作者多加一层花括号，例如 \cmd{author = {{示例调查组}}}。
+  \item 题名中需要保留大写的词用花括号括起，例如 \cmd{{IoT}}。
+  \item 使用 2015 版样式时，标准号可能不显示。出现这种情况时，将标准号写入题名末尾。
+\end{itemize}
+
+练习册第 7 章给出 20 条完整示例及其排印效果。
+
+\section{从 Zotero 导入}\label{sec:zotero}
+\begin{enumerate}
+  \item 在 Zotero 中选中条目，选择“导出条目”，格式选 BibLaTeX，编码选 UTF-8。
+  \item 打开导出的文件，将条目复制到 \file{references.bib}，删除重复条目。
+  \item 用导出文件中的引用键替换正文中的引用，重新编译。
+  \item 对照原文核对作者、卷期、页码和版次。
+\end{enumerate}
+\warning{导出的条目可能含有本机路径、附件链接和个人备注。公开源码前请删除这些字段。}

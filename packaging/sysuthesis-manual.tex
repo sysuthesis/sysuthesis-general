@@ -1,106 +1,138 @@
 % !TeX program = xelatex
 % Copyright 2026 SYSUThesis Community. LPPL 1.3c or later.
-\documentclass[UTF8,zihao=-4,a4paper,fontset=none]{ctexart}
+\documentclass[UTF8,zihao=5,a4paper,fontset=none,oneside,openany]{ctexbook}
+\newcommand{\manualversion}{v1.3.0-beta.4}
 % Prefer explicit Unicode maps for readers without Adobe GB1 resources.
-\newcommand{\manualfonts}[3]{%
+\newcommand{\manualfonts}[4]{%
   \setCJKmainfont{#1}[ItalicFont=FandolKai-Regular.otf,#3]
-  \setCJKsansfont{#2}
+  \setCJKsansfont{#2}[BoldFont=#4]
   \setCJKmonofont{#2}
   \setCJKfamilyfont{zhsong}{#1}[#3]
   \setCJKfamilyfont{zhhei}{#2}}
-\newcommand{\fallbackfonts}{\manualfonts{FandolSong-Regular.otf}{FandolHei-Regular.otf}{BoldFont=FandolSong-Bold.otf}}
+\newcommand{\fallbackfonts}{%
+  \manualfonts{FandolSong-Regular.otf}{FandolHei-Regular.otf}{BoldFont=FandolSong-Bold.otf}
+    {FandolHei-Bold.otf}}
 \IfFontExistsTF{Noto Serif CJK SC}{%
   \IfFontExistsTF{Noto Sans CJK SC}
-    {\manualfonts{Noto Serif CJK SC}{Noto Sans CJK SC}{BoldFont=Noto Serif CJK SC Bold}}
+    {\manualfonts{Noto Serif CJK SC}{Noto Sans CJK SC}{BoldFont=Noto Serif CJK SC Bold}
+     {Noto Sans CJK SC Bold}}
     {\fallbackfonts}}{\fallbackfonts}
-\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
-\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
 \newcommand{\songti}{\CJKfamily{zhsong}}
 \newcommand{\heiti}{\CJKfamily{zhhei}}
-\newcommand{\kaishu}{\CJKfamily{zhkai}}
-\newcommand{\fangsong}{\CJKfamily{zhfs}}
-\usepackage[margin=26mm,headheight=18pt]{geometry}
-\usepackage{amsmath,amssymb,multirow,tikz,xcolor,booktabs,tabularx,fancyhdr,hyperref}
-\usepackage{metalogo}
-\DeclareRobustCommand{\ManualBib}{B\kern-.05em{\brandfont\scshape ib}\kern-.08em}
-\pdfstringdefDisableCommands{%
-  \def\TeX{TeX}\def\LaTeX{LaTeX}\def\XeLaTeX{XeLaTeX}\def\ManualBib{Bib}}
-\usepackage{subcaption,longtable,keytheorems}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,array,multirow,tikz,xcolor,booktabs,tabularx,fancyhdr}
+\usepackage{unicode-math,metalogo}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf]
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=1.03,Ligatures=NoCommon,HyphenChar=None]
+\setmathfont{texgyretermes-math.otf}
+\usepackage{subcaption,longtable,keytheorems,float,enumitem,needspace,accsupp}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
 \usepackage[ruled]{algorithm2e}
-\newkeytheorem{occupancy}[name=命题]
+\SetAlgorithmName{算法}{算法}{算法目录}
 \usepackage[backend=biber,style=gb7714-2025]{biblatex}
 \addbibresource{references.bib}
+\usepackage{hyperref}
+\newkeytheorem{proposition}[name=命题,parent=chapter]
 \definecolor{pine}{HTML}{005A45}
 \definecolor{ink}{HTML}{20384B}
-% Use native small caps in both regular and bold, including in the contents.
-\newfontfamily\brandfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
-\DeclareRobustCommand{\SYSUThesis}{{\brandfont\textsc{Sysu}Thesis}}
-\pdfstringdefDisableCommands{\def\SYSUThesis{SYSUThesis}}
-\hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={\SYSUThesis{} General 使用手册}}
+\hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,linktoc=all,
+  bookmarksnumbered,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={SYSUThesis General 使用手册},pdfsubject={\manualversion}}
+
+% Headings, contents and running heads.
+\ctexset{
+  chapter={format=\sffamily\bfseries\LARGE\color{ink}\raggedright,name={第,章},number=\arabic{chapter},
+    beforeskip=0pt,afterskip=16pt,fixskip=true},
+  section={format=\sffamily\bfseries\Large\color{pine}\raggedright,beforeskip=16pt plus 4pt,afterskip=7pt,fixskip=true},
+  subsection={format=\sffamily\bfseries\large\color{ink}\raggedright,beforeskip=11pt plus 3pt,afterskip=5pt,fixskip=true},
+  appendix={name={附录,},number=\Alph{chapter}},
+  contentsname=目录}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{1}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{pine}\sffamily \SYSUThesis{} General}
-\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.4}
-\fancyfoot[L]{\small\hyperlink{contents.0}{返回目录}\quad{\color{ink} / \quad 中山大学本硕博论文模板}}
-\fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\renewcommand{\arraystretch}{1.32}
-% Each topic writes its own destination, title and page to the .toc file.
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\fancyhead[L]{\small\sffamily \sysuthesis{} General 使用手册}
+\fancyhead[R]{\small\sffamily\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\hyperlink{contents.0}{返回目录}\quad\manualversion}
+\fancyfoot[R]{\small\sffamily\thepage}
+\fancypagestyle{plain}{}
+\setlength{\parskip}{3pt plus 1pt}
+\linespread{1.25}\selectfont
+\setlength{\emergencystretch}{3em}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.05}
 \makeatletter
-\newcommand{\appendixtoc}{\let\l@manualtopic\@gobbletwo}
-\newcommand{\l@manualpart}[2]{\par\addvspace{9pt}%
-  {\color{pine}\heiti\fontsize{13}{16}\selectfont #1\par}\smallskip}
-\newcommand{\l@manualchapter}[2]{\par\addvspace{2pt}%
-  {\heiti\fontsize{11}{14}\selectfont#1\hfill #2\par}}
-\newcommand{\l@manualtopic}[2]{\noindent\hspace*{1.3em}#1\enspace
-  {\color{pine!35}\leaders\hbox to .65em{\hss.\hss}\hfill}%
-  \makebox[2em][r]{\sffamily #2}\par}
-\newcommand{\toclevel@manualpart}{0}
-\newcommand{\toclevel@manualchapter}{1}
-\newcommand{\toclevel@manualtopic}{2}
-\newcommand{\contentshead}{\thispagestyle{empty}%
-  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.4\par}
-  {\color{pine}\hrule height 1pt}\vspace{7pt}
-  {\LARGE\heiti\color{ink}目录\hfill{\small 点击标题跳转，点击页脚返回目录}\par}}
-\newcommand{\manualcontents}{%
-  \clearpage\pdfbookmark[0]{目录}{contents}%
-  \begingroup
-    \setlength{\parskip}{0pt}\linespread{1}\fontsize{10}{12.2}\selectfont
-    \hypersetup{linkcolor=ink,linktoc=all}\contentshead\@starttoc{toc}%
-  \endgroup
-  \clearpage\pagenumbering{arabic}}
-% Number examples normally without adding their sections to the manual outline.
-\newcommand{\demosection}[1]{\let\savedcontentsline\addcontentsline\let\addcontentsline\@gobblethree
-  \section{#1}\let\addcontentsline\savedcontentsline}
+\renewcommand{\tableofcontents}{%
+  \clearpage\pdfbookmark[-1]{目录}{contents}%
+  \begingroup\linespread{1}\small\setlength{\parskip}{0pt}\hypersetup{linkcolor=ink}%
+  {\noindent\sffamily\bfseries\LARGE\color{ink}目录\par}\bigskip\@starttoc{toc}\endgroup}
+\renewcommand*\l@part[2]{\addpenalty{-300}\addvspace{9pt}%
+  {\noindent\sffamily\bfseries\normalsize\color{pine}#1\par}\nobreak\addvspace{2pt}}
+\renewcommand*\l@chapter[2]{\addvspace{4pt}%
+  {\noindent\sffamily\bfseries#1\hfill\makebox[2em][r]{#2}\par}\nobreak}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.6em}}
 \makeatother
-\newcommand{\manualpart}[1]{\clearpage\phantomsection\addcontentsline{toc}{manualpart}{#1}}
-\newcommand{\manualchapter}[3]{%
-  \par\ifdim\pagetotal>1pt\clearpage\fi\def\currentchapter{#1\quad #2}\phantomsection
-  \addcontentsline{toc}{manualchapter}{#1\texorpdfstring{\quad}{ }#2}\input{manual/#3}}
-\newcommand{\topic}[1]{\par\ifdim\pagetotal>1pt\clearpage\fi\phantomsection\addcontentsline{toc}{manualtopic}{#1}%
-  {\large\color{pine}\sffamily\currentchapter}\par
-  {\LARGE\heiti\color{ink}#1}\par\medskip}
-\newcommand{\sub}[1]{\par\smallskip{\large\heiti\color{pine}#1}\par}
-% Show literal command names safely inside tabularx's repeated passes.
-\newcommand{\cmd}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\manualpart}[1]{\clearpage\phantomsection\addcontentsline{toc}{part}{#1}}
+
+% Inline code. Remove the space that \detokenize adds after a control word.
+\ExplSyntaxOn
+\str_new:N \l_manual_code_str
+\NewDocumentCommand \cmd {m}
+  {
+    \str_set:Nn \l_manual_code_str {#1}
+    \regex_replace_all:nnN { (\\[A-Za-z@]+)\ ([\[\]\{\}\(\)\\,\*]) } { \1\2 } \l_manual_code_str
+    \regex_replace_once:nnN { (\\[A-Za-z@]+)\ \Z } { \1 } \l_manual_code_str
+    \file { \str_use:N \l_manual_code_str }
+  }
+\ExplSyntaxOff
+% Literal text must not gain spaces between Chinese and Latin characters.
+\DeclareRobustCommand{\file}[1]{{\xeCJKsetup{CJKecglue={}}\texttt{#1}}}
+% Wordmark: S followed by true small caps. Copied and searched text stays SYSUThesis.
+\DeclareRobustCommand{\sysuthesis}{\texorpdfstring{\BeginAccSupp{method=plain,ActualText=SYSUThesis}\mbox{S\textsc{ysu}Thesis}\EndAccSupp{}}{SYSUThesis}}
+\newcommand{\key}[1]{\texttt{#1}}
+\newcommand{\dft}[1]{\textbf{\texttt{#1}}}
+\newcommand{\cs}[1]{\texttt{\textbackslash #1}}
+\newcommand{\secref}[1]{第~\ref{#1}~节}
+\newcommand{\chapref}[1]{第~\ref{#1}~章}
+\newcommand{\appref}[1]{附录~\ref{#1}}
+
+% Tables with the same spacing before and after them.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newenvironment{reftable}
+  {\par\addvspace{7pt}\noindent\begingroup\small\linespread{1.1}\selectfont
+   \renewcommand{\arraystretch}{1.25}\ignorespaces}
+  {\par\endgroup\addvspace{9pt}}
+\newenvironment{entry}[1]
+  {\par\addvspace{11pt}\pagebreak[2]\noindent{\color{pine}\rule{\linewidth}{.5pt}}\par\nobreak
+   \noindent{\large #1}\par\nobreak\smallskip}
+  {\par\addvspace{5pt}}
+\newcommand{\field}[2]{\noindent\makebox[4.5em][l]{\sffamily\bfseries\small #1}%
+  \parbox[t]{\dimexpr\linewidth-4.5em}{\raggedright #2\strut}\par\vspace{2pt}}
+
+% Source listings and their typeset results.
 \usepackage{tcolorbox}
-\tcbuselibrary{listings,skins}
+\tcbuselibrary{listings,skins,breakable}
 \usepackage{xeCJK-listings}
-\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont=Inconsolatazi4-Bold.otf,Scale=1.03,Ligatures=NoCommon]
 \definecolor{codepaper}{HTML}{F2F6F7}
 \definecolor{codeedge}{HTML}{D6E2E3}
 \definecolor{codecommand}{HTML}{185798}
 \definecolor{codecomment}{HTML}{456B5E}
 \definecolor{codekey}{HTML}{79488A}
 \lstdefinestyle{source}{
-  basicstyle=\ttfamily\fontsize{10.5}{13}\selectfont\color{ink},
+  basicstyle=\ttfamily\fontsize{9.5}{12}\selectfont\color{ink},
   columns=fullflexible,keepspaces=true,showstringspaces=false,
   breaklines=true,breakatwhitespace=false,breakindent=1em,
   aboveskip=0pt,belowskip=0pt,tabsize=2,
   keywordstyle=\color{codecommand}\bfseries,
   commentstyle=\color{codecomment},stringstyle=\color{codekey}}
 \lstdefinestyle{latexcode}{style=source,language=[LaTeX]TeX,texcsstyle=*\color{codecommand}\bfseries,
-  moretexcs={DegreeName,OutputMode,sysusetup,addplot,toprule,midrule,bottomrule,
+  moretexcs={ThesisFront,ThesisSymbols,ThesisAbbreviations,ifBlind,ifBachelor,ifDoctor,
+  chapter,subsection,subsubsection,frontmatter,mainmatter,appendix,tableofcontents,listoffigures,listoftables,
+  setcounter,includegraphics,multirow,cmidrule,SetKwInput,SetKwIF,SetKw,KwIn,KwOut,Return,
+  DegreeName,OutputMode,sysusetup,addplot,toprule,midrule,bottomrule,
   eqref,printbibliography,zihao,kaishu,heiti,songti,fangsong,linespread,
   endfirsthead,endhead,endfoot,endlastfoot,foreach,node,draw,fill,filldraw,
   pgfmathsetmacro,pgfmathtruncatemacro,pgfmathprintnumber}}
@@ -111,38 +143,40 @@
     address,publisher,year,translator,editor,location,journaltitle,volume,number,pages,type,
     institution,booktitle,date,entrysubtype,url,urldate,version},
   morecomment=[l]{\%}}
-\tcbset{manualcode/.style={enhanced,listing only,boxrule=.4pt,arc=2pt,
+\tcbset{manualcode/.style={enhanced,listing only,boxrule=.4pt,arc=1.5pt,
   colback=codepaper,colframe=codeedge,boxsep=0pt,
-  borderline west={2pt}{0pt}{pine},left=10pt,right=38pt,top=6pt,bottom=6pt,
+  borderline west={2pt}{0pt}{pine},left=10pt,right=34pt,top=5pt,bottom=5pt,
   before skip=8pt,after skip=9pt,
-  overlay={\node[anchor=north east,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,
-    text=pine,inner sep=0pt] at ([xshift=-6pt,yshift=-7pt]frame.north east) {#1};}}}
+  overlay={\node[anchor=north east,font=\sffamily\bfseries\fontsize{8}{9}\selectfont,
+    text=pine,inner sep=0pt] at ([xshift=-6pt,yshift=-6pt]frame.north east) {#1};}}}
 \newtcblisting{treeblock}{manualcode=Files,listing options={style=source}}
 \newtcblisting{jsonblock}{manualcode=JSON,listing options={style=source}}
-\newtcblisting{latexblock}{manualcode={\LaTeX},listing options={style=latexcode}}
-% Keep results in normal page flow for footnotes, floats and long tables.
+\newtcblisting{latexblock}{manualcode=TeX,listing options={style=latexcode}}
+\newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
+\newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
+\newcommand{\notebox}[2]{\begin{tcolorbox}[colback=codepaper,colframe=codepaper,boxrule=0pt,
+  borderline west={2pt}{0pt}{pine},arc=1pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  before skip=8pt,after skip=9pt]\raggedright{\sffamily\bfseries\color{pine}#1}\quad #2\end{tcolorbox}}
+\newcommand{\warning}[1]{\notebox{注意}{#1}}
+\newcommand{\note}[1]{\notebox{说明}{#1}}
+% Keep results directly below their source, including figures and tables.
+\let\manualfigure\figure\let\manualtable\table\let\manualalgorithm\algorithm
 \newenvironment{printresult}{%
-  \par\addvspace{6pt}\setlength{\parskip}{0pt}%
+  \par\addvspace{4pt}\setlength{\parskip}{0pt}%
+  \renewcommand{\figure}[1][]{\manualfigure[H]}\renewcommand{\table}[1][]{\manualtable[H]}%
+  \RenewDocumentCommand{\algorithm}{o}{\manualalgorithm[H]}%
   \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
   \setlength{\intextsep}{5pt}\setlength{\topsep}{3pt}%
-  \noindent{\footnotesize\heiti\color{pine}排印效果\enspace
+  \noindent{\footnotesize\sffamily\bfseries\color{pine}排印效果\enspace
     \textcolor{pine!35}{\leaders\hrule height .5pt\hfill}\kern0pt}\par
   \nobreak\vspace{5pt}\ignorespaces
 }{%
-  \par\nobreak\vspace{4pt}{\color{pine!30}\hrule height .4pt}\vspace{3pt}}
-\newcommand{\showresult}{\begin{printresult}\input{\jobname.listing}\end{printresult}}
-\newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
-\newtcblisting{bibblock}{manualcode={\ManualBib\TeX},listing options={style=bibcode}}
+  \par\nobreak\vspace{4pt}{\color{pine!30}\hrule height .4pt}\vspace{6pt}}
+\newcommand{\showresult}{\Needspace{6\baselineskip}\begin{printresult}\input{\jobname.listing}\end{printresult}}
 
-\newcommand{\tryit}[2]{\begin{tcolorbox}[colback=codepaper,colframe=pine,
-  boxrule=0pt,borderline west={2pt}{0pt}{pine},arc=1pt]
-  {\heiti\color{pine}#1}\quad #2\end{tcolorbox}}
-\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip}
+% Reuse the template's own formatting for the optional front matter lists.
 \input{front-lists.tex}
 \newcommand{\ThesisListHeading}[1]{\par{\centering\heiti\large #1\par}}
-\newcommand{\listdemo}[1]{%
-  \tcbinputlisting{manualcode={\LaTeX},listing file={chapters/#1.tex},listing options={style=latexcode}}%
-  \begin{printresult}\input{chapters/#1}\end{printresult}}
 % Read the displayed setup fields, then run the template's keyword formatter.
 \ExplSyntaxOn
 \cs_new_protected:Npn \manual_keyword_line:nnn #1#2#3
@@ -163,52 +197,31 @@
   \keys_set:nV {manual/keywords} \l_tmpa_tl
 }
 \ExplSyntaxOff
-\input{charts/style}
-\newcommand{\chartpage}[6]{%
-  \topic{#3}\noindent\file{charts/#2.tex}\quad #4\par
-  \begin{center}\input{charts/#2}\end{center}
-  \sub{绘图源码}
-  \tcbinputlisting{manualcode=TikZ,listing file={charts/#2.tex},
-    listing options={style=latexcode,basicstyle=\ttfamily\fontsize{10}{12}\selectfont\color{ink}}}
-  #5\par
-  \sub{动手改一次}
-  #6\par
-}
+
 \begin{document}
-\raggedright
-\pagenumbering{roman}
+\frontmatter
 \input{manual/cover}
-\manualcontents
-\manualpart{第一篇\texorpdfstring{\quad}{ }快速开始}
-\manualchapter{第 1 章}{模板介绍}{01-overview}
-\manualchapter{第 2 章}{安装与环境配置}{02-environment}
-\manualchapter{第 3 章}{编辑器与首次编译}{03-editors}
-\manualpart{第二篇\texorpdfstring{\quad}{ }\LaTeX{} 基础}
-\manualchapter{第 4 章}{\LaTeX{} 入门}{04-basics}
-\manualchapter{第 5 章}{项目文件结构}{05-project}
-\manualchapter{第 6 章}{基础排版}{06-typography}
-\addtocontents{toc}{\protect\newpage\protect\contentshead}
-\manualpart{第三篇\texorpdfstring{\quad}{ }使用 \SYSUThesis{} 撰写论文}
-\manualchapter{第 7 章}{模板配置}{07-settings}
-\manualchapter{第 8 章}{论文基本结构}{08-structure}
-\manualchapter{第 9 章}{正文写作}{09-writing}
-\manualchapter{第 10 章}{参考文献}{10-references}
-\addtocontents{toc}{\protect\newpage\protect\contentshead}
-\manualpart{第四篇\texorpdfstring{\quad}{ }高级排版与数据可视化}
-\manualchapter{第 11 章}{图片与表格}{11-floats}
-\manualchapter{第 12 章}{数学与程序}{12-mathematics}
-\manualchapter{第 13 章}{数据可视化}{13-charts}
-\manualpart{第五篇\texorpdfstring{\quad}{ }审核与提交}
-\manualchapter{第 14 章}{中山大学论文规范}{14-requirements}
-\manualchapter{第 15 章}{论文提交}{15-submission}
-\addtocontents{toc}{\protect\appendixtoc}
-\manualpart{附录\texorpdfstring{\quad}{ }速查与维护}
-\manualchapter{附录 A}{常用 \LaTeX{} 命令速查}{A-commands}
-\manualchapter{附录 B}{模板配置参数}{B-parameters}
-\manualchapter{附录 C}{编译错误与常见问题}{C-faq}
-\manualchapter{附录 D}{依赖宏包与手动安装}{D-dependencies}
-\manualchapter{附录 E}{版本迁移与兼容性}{E-migration}
-\manualchapter{附录 F}{项目许可、致谢与贡献}{F-community}
-\manualchapter{附录 G}{常用 \LaTeX{} 工具与开发环境}{G-tools}
-\label{manualend}
+\tableofcontents
+\mainmatter
+\manualpart{第一部分\texorpdfstring{\quad}{ }快速开始}
+\input{manual/01-overview}
+\input{manual/02-quickstart}
+\manualpart{第二部分\texorpdfstring{\quad}{ }使用指南}
+\input{manual/03-project}
+\input{manual/04-front}
+\input{manual/05-body}
+\input{manual/06-references}
+\input{manual/07-back}
+\input{manual/08-submission}
+\manualpart{第三部分\texorpdfstring{\quad}{ }参考}
+\input{manual/09-parameters}
+\input{manual/10-commands}
+\input{manual/11-requirements}
+\appendix
+\manualpart{附录}
+\input{manual/A-installation}
+\input{manual/B-editors}
+\input{manual/C-troubleshooting}
+\input{manual/D-migration}
+\input{manual/E-community}
 \end{document}

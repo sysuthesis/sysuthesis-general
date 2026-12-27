@@ -66,13 +66,14 @@ cd thesis
 
 | 练习册印刷页码 | 可复制的场景 | 额外宏包 |
 | --- | --- | --- |
-| I–V | 目录、插图目录、表格目录、符号说明表和缩略语表 | 无 |
-| 1 | 脚注、列表、定义、带编号的多行公式、定理与证明 | 定理示例用 `keytheorems` |
-| 2–3 | 并排子图、三线表、重复表头和续表 | `subcaption`、`longtable` |
-| 4 | 算法伪代码、Python 源码 | `algorithm2e`、`listings` |
-| 5 | 从计数到加权结果、并列公式和复算代码 | `listings` |
-| 6–11 | 12 种统计图与示意图 | `pgfplots`、TikZ |
-| 12–14 | 常用文献类型、参考文献、附录和字段释义 | 无 |
+| I–VI | 目录、插图目录、表格目录、符号说明表和缩略语表 | 无 |
+| 1–4 | LaTeX 入门：文档结构、段落、特殊字符、字体字号、标题与公式 | 无 |
+| 5 | 脚注、列表、定义、带编号的多行公式、定理与证明 | 定理示例用 `keytheorems` |
+| 6–8 | 并排子图、三线表、重复表头和续表、合并单元格 | `subcaption`、`longtable`、`multirow` |
+| 9 | 算法伪代码、Python 源码 | `algorithm2e`、`listings` |
+| 10 | 从计数到加权结果、并列公式和复算代码 | `listings` |
+| 11–22 | 12 种统计图与示意图，附源码和练习 | `pgfplots`、TikZ |
+| 23–32 | 20 条文献示例的源码、参考文献、附录和字段释义 | 无 |
 
 **选择入口。** 第一个参数是 `bachelor`（本科）、`master`（硕士）或 `doctor`（博士），第二个是 `blind`、`electronic` 或 `print`。只写学位会依次生成三个版本。完全省略参数生成九份论文，练习册单独编译。第一次拉取镜像较慢，后续可复用本地镜像。
 
@@ -187,7 +188,7 @@ State the question, method, main finding and limitations.
 
 ## 常用版式速查
 
-[下载 v1.3.0-beta.4 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-manual.pdf)。第 6 章展示常用版式，第 9 章讲解引用与脚注，第 13 章逐页展示十二种图表和源码，附录 G 介绍常用工具与开发环境。下表中的设置可先在副本中练习，正式论文请核对学院要求。
+[下载 v1.3.0-beta.4 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-manual.pdf)。主分支的[手册源码](../packaging/manual/)已重新编排，章节与该 PDF 不同。重编后的第 5 章说明图、表、公式与代码，第 6 章说明参考文献，第 9 至 11 章供查询参数、命令和格式数值。下表中的设置可先在副本中练习，正式论文请核对学院要求。
 
 | 目的 | 示例 | 注意事项 |
 | --- | --- | --- |
@@ -296,22 +297,22 @@ State the question, method, main finding and limitations.
 
 ### 十二种可编辑图表
 
-[下载练习册](../README.md#排版练习册)并打开第 5 章。每幅图都是独立的矢量绘图源码，可在 [charts](../example/charts) 中直接修改。下表按正文印刷页码排列，PDF 阅读器中的物理页码需加 3。
+用当前源码运行 `./build-docker workbook`，打开练习册第 6 章。每幅图都是独立的矢量绘图源码，可在 [charts](../example/charts) 中直接修改。下表按正文印刷页码排列，PDF 阅读器中的物理页码需加 6。
 
 | 页 | 场景与源码 | 如何替换数据 |
 | --- | --- | --- |
-| 6 | [折线图](../example/charts/line.tex) | 修改 `coordinates` 中的时刻和百分数，保持时间顺序，按需调整刻度 |
-| 6 | [饼图](../example/charts/pie.tex) | 改顶部三类计数，扇区角度与占比自动计算。总数须为正，极小扇区需检查标签 |
-| 7 | [分组柱状图](../example/charts/bars.tex) | 两个系列使用相同的类别顺序，纵轴从零开始 |
-| 7 | [散点图](../example/charts/scatter.tex) | 每个点是一对观测。更新数据时同步调整重合标记和文字 |
-| 8 | [流程图](../example/charts/flow.tex) | 修改节点文字、相对位置与箭头，条件出口注明是或否 |
-| 8 | [决策树](../example/charts/tree.tex) | 按规则修改阈值和分支，核对边界值的走向 |
-| 9 | [热力图](../example/charts/heatmap.tex) | 修改日期与百分比矩阵。缺失值单独处理，不计为零 |
-| 9 | [区间图](../example/charts/interval.tex) | 每行填上下界，虚线标明决策阈值 |
-| 10 | [直方图](../example/charts/histogram.tex) | 输入各组左边界与频数，最后补右边界坐标；频数之和等于样本数 |
-| 10 | [箱线图](../example/charts/box.tex) | 输入须端、上下四分位数和中位数，离群点另填坐标 |
-| 11 | [误差棒图](../example/charts/errorbars.tex) | 输入均值和误差幅度，注明标准差、标准误或置信区间 |
-| 11 | [甘特图](../example/charts/gantt.tex) | 修改任务名、起止周及颜色，扩展工期时同步调整周数 |
+| 11 | [折线图](../example/charts/line.tex) | 修改 `coordinates` 中的时刻和百分数，保持时间顺序，按需调整刻度 |
+| 12 | [饼图](../example/charts/pie.tex) | 改顶部三类计数，扇区角度与占比自动计算。总数须为正，极小扇区需检查标签 |
+| 13 | [分组柱状图](../example/charts/bars.tex) | 两个系列使用相同的类别顺序，纵轴从零开始 |
+| 14 | [散点图](../example/charts/scatter.tex) | 每个点是一对观测。更新数据时同步调整重合标记和文字 |
+| 15 | [流程图](../example/charts/flow.tex) | 修改节点文字、相对位置与箭头，条件出口注明是或否 |
+| 16 | [决策树](../example/charts/tree.tex) | 按规则修改阈值和分支，核对边界值的走向 |
+| 17 | [热力图](../example/charts/heatmap.tex) | 修改日期与百分比矩阵。缺失值单独处理，不计为零 |
+| 18 | [区间图](../example/charts/interval.tex) | 每行填上下界，虚线标明决策阈值 |
+| 19 | [直方图](../example/charts/histogram.tex) | 输入各组左边界与频数，最后补右边界坐标；频数之和等于样本数 |
+| 20 | [箱线图](../example/charts/box.tex) | 输入须端、上下四分位数和中位数，离群点另填坐标 |
+| 21 | [误差棒图](../example/charts/errorbars.tex) | 输入均值和误差幅度，注明标准差、标准误或置信区间 |
+| 22 | [甘特图](../example/charts/gantt.tex) | 修改任务名、起止周及颜色，扩展工期时同步调整周数 |
 
 在 `example/setup.tex` 开头增加 `\input{charts/style}`，然后将以下环境放进正文章节。若练习册也要编译，请把 `workbook.tex` 中相同的样式导入移除，避免重复定义。下面以折线图为例，其他图只需替换文件名、图题和标签。
 
@@ -392,7 +393,7 @@ valid = total > 0
 }
 ```
 
-手册第 10 章按类型对照 `.bib` 源码与实际排印结果。[示例库](../example/references.bib)里以 `demo` 开头的 20 条记录均为虚构练习材料。可在练习册试写 `\cite{demopaper,demoenglish}`，对照文末编号。正式写作请换成实际查阅的文献，避免用 `\nocite{*}` 把所有示例列入文献表。
+手册第 6 章比较三种文献样式，练习册第 7 章按类型列出 `.bib` 源码与文末结果。[示例库](../example/references.bib)里以 `demo` 开头的 20 条记录均为虚构练习材料。可在练习册试写 `\cite{demopaper,demoenglish}`，对照文末编号。正式写作请换成实际查阅的文献，避免用 `\nocite{*}` 把所有示例列入文献表。
 
 - 一般引用用 `\cite{cochran}`，括号引用用 `\parencite{cochran}`，需要作者融入句子时用 `\textcite{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
 - BibTeX 作者之间用 `and`，英文姓名可按 `Family, Given` 填写。题名中要保留大小写的缩写用大括号保护，如 `{GIS}`。

@@ -1,0 +1,89 @@
+\chapter{前置部分}\label{ch:front}
+前置部分包括封面、扉页、声明、摘要和各类目录。它们由 \file{content.tex} 开头的命令生成，内容来自 \file{setup.tex} 和身份文件。
+
+\section{身份信息}\label{sec:identity}
+姓名、学号、院系、导师、日期、密级和论文编号填写在 \file{private/identity.tex} 中。
+\begin{latexblock}
+\sysusetup[info]{
+  author = {示例同学}, author* = {Example Student},
+  student-id = {00000000},
+  department = {数学学院}, department* = {School of Mathematics},
+  supervisors = {张示例~教授, 李示例~副教授},
+  supervisors* = {Prof.~Zhang, Assoc.~Prof.~Li},
+  date = {2026/06/01},
+  secret-level = {公开}, thesis-code = {00000000}
+}
+\end{latexblock}
+多位导师之间用英文逗号分隔，中英文次序保持一致。一行放不下时，模板按导师换行。
+
+没有这个文件时，电子稿和印刷稿使用示例身份。盲审稿不读取任何身份文件。
+\warning{\file{private/} 只是普通文件夹，项目的协作者可以读取其中的内容。共享源码前，请删除该文件夹，并检查历史版本。}
+
+\section{题名}\label{sec:title}
+中英文题名填写在 \file{setup.tex} 的 \key{title} 和 \key{title*} 中。较长的题名会自动换行。需要指定换行位置时，在题名中写入 \cs{\textbackslash}。
+\begin{latexblock}
+title = {高校自习空间利用效率\\及资源配置优化研究},
+\end{latexblock}
+封面、扉页和 PDF 属性共用这一设置。PDF 属性中不保留换行。
+
+\section{摘要与关键词}\label{sec:abstract}
+摘要写在 \file{content.tex} 的两个环境中。关键词取自 \file{setup.tex}，自动排在摘要末尾，不要在摘要中重复书写。
+\begin{latexblock}
+\begin{abstract}
+中文摘要。
+\end{abstract}
+\begin{abstract*}
+English abstract.
+\end{abstract*}
+\end{latexblock}
+两组关键词都用英文逗号分隔，数量和次序保持一致。下面是六个关键词的设置及其在摘要中的效果。
+\begin{latexblock}
+keywords = {校园自习空间, 座位利用率, 多时点抽样调查,
+            教学资源配置, 供需差异分析, 空间规划},
+keywords* = {campus study spaces, seat occupancy,
+             time sampling, resource allocation,
+             supply and demand, space planning}
+\end{latexblock}
+\begin{printresult}
+\keyworddemo
+\end{printresult}
+关键词不会从中间断开，换行后与第一个关键词对齐。单个关键词超过一行时除外。
+
+\section{目录与图表目录}\label{sec:toc}
+\cs{tableofcontents} 生成正文目录。插图目录和表格目录默认关闭。需要时，在 \file{content.tex} 中删去相应行首的百分号。
+\begin{latexblock}
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+\end{latexblock}
+只有带 \cs{caption} 的图和表才会进入目录。题名较长时，可以在方括号中另写目录用的短题名。
+\begin{latexblock}
+\caption[观测区域]{观测区域平面图（2026 年 3 月测绘）}
+\end{latexblock}
+本科论文的目录列到第四级标题，研究生论文列到一级节。需要调整时，在 \cs{tableofcontents} 前设置 \key{tocdepth}，章为 0，一级节为 1，依此类推。
+\begin{latexblock}
+\setcounter{tocdepth}{2}
+\end{latexblock}
+
+\section{符号说明表与缩略语表}\label{sec:lists}
+两张表默认关闭。需要时，在 \file{content.tex} 中启用下面两行，并编辑 \file{chapters/} 中的同名文件。
+\begin{latexblock}
+\input{chapters/symbols}
+\input{chapters/abbreviations}
+\end{latexblock}
+符号表每行依次为符号、含义和单位，缩略语表每行依次为缩略语、英文全称和中文名称。各列用 \cmd{&} 分隔，行末写 \cs{\textbackslash}。
+\begin{latexblock}
+\ThesisSymbols{
+  $N_t$ & 时点 $t$ 可用的座位总数 & 座 \\
+  $r_t$ & 座位利用率，$n_t/N_t$ & 无量纲 \\
+}
+\ThesisAbbreviations{
+  CI  & Confidence Interval & 置信区间 \\
+  IQR & Interquartile Range & 四分位距 \\
+}
+\end{latexblock}
+\begin{printresult}
+\input{\jobname.listing}
+\end{printresult}
+条目按源码中的顺序排列，可以跨页。两张表不编号，也不进入表格目录。缩略语在正文首次出现时，仍需写出全称。

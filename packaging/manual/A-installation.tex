@@ -1,0 +1,46 @@
+\chapter{安装与编译环境}\label{app:install}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{7em}YY@{}}
+\toprule 环境 & 适用情况 & 需要安装\\\midrule
+在线编辑器 & 首次使用，或不便安装软件 & 无\\
+Docker & 希望得到与官方样例一致的结果 & Docker\\
+本机 \TeX{} & 经常离线写作，或需要编辑器的反向搜索 & 完整的 \TeX{} Live 或 MacTeX\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+在线编辑器的用法见\chapref{ch:quickstart}。在本机编译时，先完整解压写作包，再在 \file{main.tex} 所在目录打开终端。
+
+\section{Docker}\label{sec:docker}
+安装并启动 \href{https://docs.docker.com/get-docker/}{Docker}，在 macOS、Linux 或 Windows 的 WSL 终端中运行以下命令。
+\begin{shellblock}
+sh build-docker.sh
+\end{shellblock}
+第一次运行需要联网下载镜像，之后使用本机缓存。编译时容器不访问网络。PDF 输出到 \file{build/main.pdf}。
+
+使用仓库源码时，在仓库根目录指定学位和用途。省略全部参数时，生成九份论文。
+\begin{shellblock}
+./build-docker master blind
+\end{shellblock}
+
+\section{\texorpdfstring{\TeX{}}{TeX} Live 与 MacTeX}\label{sec:texlive}
+Windows 和 Linux 安装完整的 \href{https://tug.org/texlive/quickinstall.html}{\TeX{} Live}，macOS 安装 \href{https://tug.org/mactex/mactex-download.html}{MacTeX}。安装后重新打开终端，运行以下命令。
+\begin{shellblock}
+latexmk -xelatex -no-shell-escape main.tex
+\end{shellblock}
+PDF 输出到 \file{main.pdf}。本机字体与 Docker 镜像不同，换行和分页可能略有差异。
+
+\section{使用 CTAN 格式包}\label{sec:ctan}
+\file{sysuthesis-general.zip} 不含文档类和文献样式，需要先用 \file{tlmgr} 安装。文档类需要 1.1.0 或更新的版本。
+\begin{shellblock}
+tlmgr install sysuthesis biblatex biber latexmk biblatex-gb7714-2015
+\end{shellblock}
+\key{biblatex-gb7714-2015} 的新版本同时提供 2025 样式。由 Linux 发行版安装的 \TeX{} 请使用系统的包管理器。没有安装权限时，请改用写作包。
+
+\section{检查依赖}\label{sec:deps}
+\begin{shellblock}
+xelatex --version
+latexmk -v
+biber --version
+kpsewhich sysuthesis.cls gb7714-2025.bbx
+\end{shellblock}
+前三条命令显示版本号，最后一条显示文件路径。路径以 \file{./} 开头时，表示使用当前目录中的文件，这是写作包的正常结果。

@@ -1,0 +1,49 @@
+\chapter{文后部分}\label{ch:back}
+文后部分依次为参考文献、附录，以及致谢或后记。
+
+\section{参考文献的位置}\label{sec:bibposition}
+文档类在 \cs{appendix} 处自动输出参考文献。即使论文没有附录，也要在结论之后保留这条命令。不要再写 \cs{printbibliography}，否则会出现两份文献表。
+\begin{latexblock}
+\chapter{结论}
+结论内容。
+\appendix
+\end{latexblock}
+
+\section{附录}\label{sec:appendix}
+\cs{appendix} 之后的章按字母编号。
+\begin{latexblock}
+\appendix
+\chapter{观测口径}\label{app:rules}
+检修座位不计入开放座位总数。
+\end{latexblock}
+正文中写 \cmd{附录~\ref{app:rules}}，显示为“附录 A”。附录中的图、表和公式，本科编号为 A1，研究生编号为 A-1。
+
+\section{致谢与后记}\label{sec:thanks}
+示例中，本科论文使用致谢，研究生论文使用后记。两者都应放在 \cs{ifBlind} 条件中，确保不出现在盲审稿里。
+\begin{latexblock}
+\ifBlind\else
+  \ifBachelor
+    \begin{acknowledgements}
+    致谢内容。
+    \end{acknowledgements}
+  \else
+    \chapter*{后记}
+    \markboth{后记}{后记}
+    \addcontentsline{toc}{chapter}{后记}
+    后记内容。
+  \fi
+\fi
+\end{latexblock}
+\key{acknowledgements} 环境在盲审稿中自动省略。用 \cmd{\chapter*} 编写的后记没有这一功能，必须保留外层条件。
+
+\section{科研成果}\label{sec:achievements}
+模板没有预设科研成果页。需要时，按学院规定的位置和标题新建一章。
+\begin{latexblock}
+\ifBlind\else
+  \chapter*{在学期间取得的科研成果}
+  \markboth{在学期间取得的科研成果}{在学期间取得的科研成果}
+  \addcontentsline{toc}{chapter}{在学期间取得的科研成果}
+  成果列表。
+\fi
+\end{latexblock}
+学院要求盲审稿保留成果时，删去外层条件，并按要求隐去作者姓名等信息。

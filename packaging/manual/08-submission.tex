@@ -1,0 +1,66 @@
+\chapter{盲审、签字与提交}\label{ch:submission}
+
+\section{模板自动处理的内容}\label{sec:blindauto}
+将 \key{OutputMode} 设为 \key{blind} 后，模板会做以下处理。
+\begin{itemize}
+  \item 不读取 \file{identity.tex} 和 \file{private/identity.tex}。
+  \item 不输出封面、扉页和声明。
+  \item 不输出 \key{acknowledgements} 环境中的致谢。
+  \item 隐藏研究生中英文摘要中的专业、申请人和导师。
+  \item 不在 PDF 属性中写入作者。
+\end{itemize}
+
+\section{需要人工检查的内容}\label{sec:blindmanual}
+模板无法识别直接写在正文中的身份信息。提交前请逐项检查。
+\begin{itemize}
+  \item 正文、脚注、附录和图片中的姓名、单位、邮箱、项目编号。
+  \item “笔者此前的研究”一类可以推知身份的自引。
+  \item 截图、照片、二维码和地图中的标识。
+  \item PDF 的文件名、书签和文档属性。
+  \item 学院要求的匿名封面。模板不提供此页，请按学院文件另行准备。
+\end{itemize}
+
+在本机安装 Poppler 后，可以提取文字和属性辅助检查。图片中的文字无法提取，需要逐页查看。
+\begin{shellblock}
+pdftotext -layout main.pdf - | less
+pdfinfo main.pdf
+\end{shellblock}
+
+\section{替换签字页}\label{sec:signed}
+研究生电子稿可以用已签字的扫描件替换前五页。本科电子稿不支持替换，签名栏留空。
+\begin{enumerate}
+  \item 编译印刷稿，打印并签署扉页和声明。
+  \item 将扫描件制作成五页 A4 PDF，页序见下表。
+  \item 硕士论文保存为 \file{private/master-front.pdf}，博士论文保存为 \file{private/doctor-front.pdf}。
+  \item 将 \key{OutputMode} 设为 \key{electronic}，重新编译。
+\end{enumerate}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{6em}L{9em}Y@{}}
+\toprule 页 & 内容 & 来源\\\midrule
+1 & 封面 & 扫描件\\
+2 & 空白页 & 扫描件\\
+3 & 已签字的扉页 & 扫描件\\
+4 & 空白页 & 扫描件\\
+5 & 已签字的声明 & 扫描件\\
+6 & 空白页 & 模板生成\\
+7 & 中文摘要 & 模板生成\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+扫描件不是五页时，编译会报错。模板不检查签字是否齐全。涉及个人信息的扫描件，建议只在本机合并。
+
+\section{提交前检查}\label{sec:finalcheck}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{5em}Y@{}}
+\toprule 范围 & 检查内容\\\midrule
+示例残留 & 搜索“示例”“模拟数据”和 \key{Example}，确认摘要、关键词、附录和封面均已替换。\\
+引用 & 全文没有问号。抽查目录、图表和文献的跳转位置。\\
+版面 & 没有缺字方框、越界的表格和孤立的标题。\\
+盲审稿 & 完成\secref{sec:blindmanual}的检查，文件名不含姓名和学号。\\
+电子稿 & 题名、学位、日期和导师与提交系统一致，签字页顺序正确。\\
+印刷稿 & 按 A4 实际大小、长边翻转试打。检查装订边、章首页和空白页。\\
+存档 & 保存源文件、图片、文献库和最终 PDF。含签字的文件单独加密保存。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+图书馆的电子版提交要求见\href{https://library.sysu.edu.cn/article/4719}{图书馆提交指引}。

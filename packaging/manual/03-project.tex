@@ -1,0 +1,56 @@
+\chapter{项目结构与编译}\label{ch:project}
+
+\section{文件说明}\label{sec:files}
+\begin{treeblock}
+main.tex                选择学位和用途，也是编译入口
+setup.tex               题名、专业、关键词和文献样式
+identity.tex            示例身份信息
+private/identity.tex    自己的身份信息（自建，不要公开）
+content-preamble.tex    论文导言区，用于加载宏包
+content.tex             摘要、目录、正文、附录与致谢
+chapters/               分章文件、符号表和缩略语表
+charts/                 图表源码和共用样式
+figures/                自己的图片（自建）
+references.bib          文献数据库
+workbook.tex            练习册正文
+workbook-preamble.tex   练习册导言区
+\end{treeblock}
+文档类 \file{sysuthesis.cls}、扩展宏包 \file{sysuthesis-general.sty} 和文献样式文件通常不需要修改。
+
+仓库源码中的文件位于 \file{example/}，有以下不同。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{12em}Y@{}}
+\toprule 写作包 & 仓库源码\\\midrule
+\file{main.tex} & 每个学位和用途各有一个入口，例如 \file{example/master-blind.tex}。\\
+\file{content-preamble.tex} & 位于 \file{example/content.tex} 的文档环境之前。\\
+\file{workbook-preamble.tex} & 位于 \file{example/workbook.tex} 的文档环境之前。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+
+\section{编译流程}\label{sec:build}
+\file{latexmk} 会自动完成以下步骤，并在编号和目录稳定后停止。
+\begin{enumerate}
+  \item \XeLaTeX{} 读取 \file{main.tex} 及其引入的文件，写出文献请求 \file{main.bcf}。
+  \item Biber 读取 \file{references.bib}，生成文献表 \file{main.bbl}。
+  \item \XeLaTeX{} 再运行一至两次，更新目录、交叉引用和文献编号。
+\end{enumerate}
+
+只编译 \file{main.tex}。单独编译 \file{content.tex} 或某一章会报错，因为这些文件没有文档类。
+
+\section{输出位置}\label{sec:output}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{15em}Y@{}}
+\toprule 编译方式 & 生成的 PDF\\\midrule
+写作包的 Docker 脚本 & \file{build/main.pdf}\\
+写作包中直接运行 \file{latexmk} & \file{main.pdf}\\
+仓库源码的 Docker 脚本 & \file{build/<学位>-<用途>.pdf}\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\warning{编译失败时，上一次生成的 PDF 可能仍在原位置。使用前请确认本次编译成功。}
+
+\section{备份}\label{sec:backup}
+需要备份的是源文件、图片、文献库和定稿 PDF。\file{.aux}、\file{.bbl}、\file{.toc} 等辅助文件可以重新生成。
+
+每篇论文使用独立的私有项目，并保留一份未修改的写作包。出现难以解释的错误时，可以用它对照。

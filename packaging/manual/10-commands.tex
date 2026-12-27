@@ -1,0 +1,58 @@
+\chapter{命令与环境}\label{ch:commands}
+本章列出模板提供的命令和环境。\LaTeX{} 通用命令见\chapref{ch:body}和练习册。
+
+\section{设置命令}\label{sec:setupcommands}
+\begin{entry}{\cmd{\sysusetup[模块]{参数=值, ...}}}
+\field{作用}{设置论文信息、参考文献和样式。}
+\field{模块}{\key{info}、\key{bib}、\key{style}，参数见\chapref{ch:parameters}。}
+\field{位置}{导言区。写作包中为 \file{setup.tex} 和 \file{private/identity.tex}。}
+\field{说明}{对 \key{info} 重复设置同一参数时，以最后一次为准。\key{bib} 只设置一次。}
+\end{entry}
+
+\section{页面命令}\label{sec:pagecommands}
+\begin{entry}{\cs{ThesisFront}}
+\field{作用}{输出封面、扉页和声明。}
+\field{位置}{\file{content.tex} 开头，\cs{frontmatter} 之前，只写一次。}
+\field{盲审稿}{不输出任何页面。}
+\field{签字页}{研究生电子稿找到五页扫描件时，用它替换前五页，见\secref{sec:signed}。}
+\end{entry}
+\begin{entry}{\cs{frontmatter}\qquad\cs{mainmatter}\qquad\cs{appendix}}
+\field{作用}{依次开始前置部分、正文和附录。}
+\field{页码}{前置部分使用大写罗马数字，正文从阿拉伯数字 1 开始，附录延续正文页码。}
+\field{说明}{\cs{appendix} 同时输出参考文献，每篇论文必须保留一次。}
+\end{entry}
+\begin{entry}{\cs{tableofcontents}\qquad\cs{listoffigures}\qquad\cs{listoftables}}
+\field{作用}{生成正文目录、插图目录和表格目录。}
+\field{位置}{摘要之后，\cs{mainmatter} 之前。}
+\end{entry}
+
+\section{条件命令}\label{sec:conditionals}
+\begin{entry}{\cs{ifBlind}\qquad\cs{ifBachelor}\qquad\cs{ifDoctor}}
+\field{作用}{根据输出用途或学位选择内容，依次在盲审稿、本科、博士时成立。}
+\field{写法}{\cs{ifBlind} 盲审稿的内容 \cs{else} 其他版本的内容 \cs{fi}}
+\field{说明}{每个条件以 \cs{fi} 结束，可以嵌套。没有单独的硕士条件，硕士内容写在 \cs{ifBachelor} 和 \cs{ifDoctor} 都不成立的分支中。}
+\end{entry}
+下面的例子在盲审稿中隐去单位名称。
+\begin{latexblock}
+数据来自\ifBlind 某高校\else 中山大学\fi 图书馆。
+\end{latexblock}
+
+\section{摘要与致谢环境}\label{sec:environments}
+\begin{entry}{\key{abstract}\qquad\key{abstract*}}
+\field{作用}{排印中文摘要和英文摘要，在末尾加入相应的关键词。}
+\field{位置}{\cs{frontmatter} 之后，中文在前。}
+\field{学位差异}{研究生摘要在标题下显示题名、专业、申请人和导师。}
+\field{盲审稿}{保留题名，隐藏专业、申请人和导师。}
+\end{entry}
+\begin{entry}{\key{acknowledgements}}
+\field{作用}{排印致谢，并加入目录。}
+\field{位置}{附录之后。}
+\field{盲审稿}{自动省略。}
+\end{entry}
+
+\section{说明表命令}\label{sec:listcommands}
+\begin{entry}{\cmd{\ThesisSymbols{...}}\qquad\cmd{\ThesisAbbreviations{...}}}
+\field{作用}{排印符号说明表和缩略语表，每行三列。}
+\field{位置}{目录之后，\cs{mainmatter} 之前。内容保存在 \file{chapters/symbols.tex} 和 \file{chapters/abbreviations.tex}。}
+\field{说明}{表格可以跨页并重复表头，不编号。写法见\secref{sec:lists}。}
+\end{entry}

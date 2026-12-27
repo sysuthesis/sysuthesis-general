@@ -1,6 +1,6 @@
 # SYSUThesis General · 中山大学本硕博论文模板（通用版）
 
-一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 专用模板](https://github.com/sysuthesis/mbathesis)单独维护。
+一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 模板](https://github.com/sysuthesis/mbathesis)单独维护，依据 2012 年的格式要求制作，未必符合现行规定，使用前请向学院确认。
 
 [快速开始](#快速开始) · [写作指南](docs/guide.md) · [排版练习册](#排版练习册) · [提交前检查](#提交前检查) · [反馈与协作](#反馈与协作)
 
@@ -9,8 +9,8 @@
 | 目标 | 先打开 | 能看到什么 |
 | --- | --- | --- |
 | 开始写论文 | [正式版写作 ZIP](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-online.zip) | 导入在线编辑器，或解压后在本机编译 |
-| 学习模板 | [使用手册](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-manual.pdf) | `sysuthesis-manual.pdf` 讲解设置、语法、常见错误与交稿流程 |
-| 练习排版 | [练习册源码](example/workbook.tex) · [下载与编译](#排版练习册) | `sysuthesis-workbook.pdf` 展示图表、公式、代码与文献的排印效果 |
+| 学习模板 | [使用手册](https://github.com/sysuthesis/thesis/releases/latest/download/sysuthesis-manual.pdf) | `sysuthesis-manual.pdf` 说明设置、排版功能、参数、故障排查与提交流程 |
+| 练习排版 | [练习册源码](example/workbook.tex) · [下载与编译](#排版练习册) | `sysuthesis-workbook.pdf` 含 LaTeX 入门，以及图表、公式、代码与文献的源码和排印效果 |
 | 比较不同版本 | [九份论文样例](https://github.com/sysuthesis/thesis/releases/latest) | 对照本硕博三种学位的封面、匿名处理和双面页序 |
 
 ### 不装软件，直接开始写作
@@ -44,9 +44,10 @@ Beta.4 将练习册从 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当�
 
 | 练习内容 | 源码位置 |
 | --- | --- |
-| 三线表、跨页表、子图、证明、算法与 Python 代码 | [练习册第 1 至 4 章](example/workbook.tex) |
-| 折线图、饼图、流程图、决策树等 12 种图表 | [第 5 章的独立图表文件](example/charts/) |
-| 20 条常用文献示例与文末条目 | [第 6 章](example/workbook.tex) · [文献库](example/references.bib) |
+| LaTeX 基本语法、字体字号、标题与公式 | [第 1 章](example/chapters/basics.tex) |
+| 三线表、跨页表、子图、证明、算法与 Python 代码 | [第 2 至 5 章](example/workbook.tex) |
+| 折线图、饼图、流程图、决策树等 12 种图表 | [第 6 章](example/charts/gallery.tex) · [独立图表文件](example/charts/) |
+| 20 条常用文献示例与文末条目 | [第 7 章](example/workbook.tex) · [文献库](example/references.bib) |
 
 ## 按任务查阅
 
@@ -80,7 +81,7 @@ Beta.4 将练习册从 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当�
 | `gb7714-2015` | 学院要求 2015 版时使用 | 同样使用编号，示例中的英文姓氏为大写 |
 | `gb7714-2025ay` | 2025 著者与出版年制 | 正文显示作者、年份，文末条目不编号 |
 
-[手册第 10 章](packaging/manual/10-references.tex)对照同一段正文的三种排印效果。`demo` 开头的条目是虚构练习材料，正式写作时请替换为实际查阅的来源。参阅[文献与脚注](docs/guide.md#文献与脚注)。
+[手册第 6 章](packaging/manual/06-references.tex)对照同一段正文的三种排印效果。`demo` 开头的条目是虚构练习材料，正式写作时请替换为实际查阅的来源。参阅[文献与脚注](docs/guide.md#文献与脚注)。
 
 ## 示例内容
 
@@ -167,7 +168,7 @@ python3 tests/check.py
 
 ## 手册源码
 
-[手册入口](packaging/sysuthesis-manual.tex)按五篇十五章、七个附录组织。[各章源文件](packaging/manual/)可单独编辑。附录 G 按任务介绍写作、文献、绘图工具和模板开发环境。[本地重建与验证](docs/distribution.md#维护与验证)。
+[手册入口](packaging/sysuthesis-manual.tex)分为快速开始、使用指南和参考三个部分，共 11 章、5 个附录。[各章源文件](packaging/manual/)可单独编辑。模板开发环境见[贡献指南](CONTRIBUTING.md#开发环境)。[本地重建与验证](docs/distribution.md#维护与验证)。
 
 ## 反馈与协作
 

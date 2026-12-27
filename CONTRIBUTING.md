@@ -13,6 +13,20 @@
 
 公开反馈请从模拟数据开始。不要上传论文、签名、授权书、私人项目链接或完整日志。发现匿名信息泄漏时请用虚构身份重现，例如用“示例同学”说明哪个页眉仍显示姓名。
 
+## 开发环境
+
+需要 Git、Python 3.10 或更新版本、Docker、Poppler 和 qpdf。在仓库根目录先编译一个示例，再运行完整验证。
+
+```sh
+./build-docker master blind
+./build-docker
+python3 tests/check.py
+./tests/front.sh
+./build-docker workbook
+```
+
+检查脚本以公开示例的题名、页数、匿名字段和模拟数据为基准。不要在同一目录中放入自己的论文。
+
 ## 提交修改
 
 1. Fork 仓库，从最新的 `main` 建立分支。一次 PR 解决一个问题。较大改动先开 Issue 核对范围。

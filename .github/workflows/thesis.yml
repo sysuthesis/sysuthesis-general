@@ -32,7 +32,7 @@ jobs:
           ./build-docker workbook
           qpdf --check build/sysuthesis-workbook.pdf
           pdftotext -layout build/sysuthesis-workbook.pdf "$RUNNER_TEMP/workbook.txt"
-          for chart in 决策树 热力图 箱线图 甘特图; do
+          for chart in 入门 决策树 热力图 箱线图 甘特图; do
             grep -q "$chart" "$RUNNER_TEMP/workbook.txt"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

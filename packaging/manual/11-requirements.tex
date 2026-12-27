@@ -1,0 +1,57 @@
+\chapter{格式规范与模板实现}\label{ch:requirements}
+
+\section{实现数值}\label{sec:values}
+下表是模板的实际设置。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{7.2em}YY@{}}
+\toprule 项目 & 本科 & 硕士、博士\\\midrule
+纸张 & A4 & A4\\
+页边距 & 上 25 mm，下 20 mm，左右各 30 mm & 上下各 1 英寸，左右各 1.25 英寸\\
+正文 & 小四，1.5 倍行距 & 小四，1.5 倍行距\\
+中文题名 & 二号黑体 & 封面和扉页分别设置\\
+章标题 & 三号黑体，居中 & 小二黑体，居中，格式为“第 1 章”\\
+一级节标题 & 四号黑体，左对齐 & 小三宋体加粗，缩进两字\\
+二级节标题 & 小四宋体加粗，缩进两字 & 四号宋体加粗，缩进两字\\
+标题前后间距 & 各半行 & 各一行\\
+图表和公式编号 & 按章，格式为 2.1 & 按章，格式为 2-1\\
+图题与表题 & 图题在下，表题在上，五号 & 同本科\\
+目录深度 & 四级 & 两级（章和一级节）\\
+页码 & 页脚居中。前置部分为大写罗马数字，正文为阿拉伯数字 & 同本科\\
+脚注 & 带圈数字 & 同本科\\
+文献表字号 & 五号 & 与正文相同\\
+章起始页 & 双面排版时为奇数页 & 同本科\\
+文献样式 & GB/T 7714—2025 顺序编码制 & 同本科\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\warning{本科规范指定 GB/T 7714—2015，与模板的默认样式不同。执行该规范时，请按\secref{sec:bibstyle}切换样式。}
+
+\section{规范依据}\label{sec:sources}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{5.5em}Y@{}}
+\toprule 适用范围 & 文件\\\midrule
+本科 & 《中山大学本科毕业论文（设计）写作与印制规范》，见\href{https://science.sysu.edu.cn/article/1329}{理学院 2026 届答辩通知}附件 1。\\
+本科盲审 & \href{https://jwb.sysu.edu.cn/article/2638}{教务部盲审说明}，要求删除封面、扉页、致谢和学术诚信声明。\\
+硕士、博士 & \href{https://historyzh.sysu.edu.cn/sites/default/files/2026-03/附件4\%20中山大学研究生学位论文格式要求.pdf}{《中山大学研究生学位论文格式要求》}，2012 年 8 月修订，由历史学系（珠海）网站提供。\\
+电子版提交 & \href{https://library.sysu.edu.cn/article/4719}{图书馆 2026 届提交指引}。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+研究生格式要求为 2012 年修订的版本，使用前请向学院确认是否有更新。学院也可能另有规定。例如，\href{https://zssom.sysu.edu.cn/article/12279}{中山医学院送审通知}对成果披露和致谢有专门限制。逐条对照结果见仓库中的\href{https://github.com/sysuthesis/thesis/blob/main/docs/requirements.md}{格式核对表}。
+
+\section{需要作者处理的要求}\label{sec:manualitems}
+以下要求取决于论文内容或办理流程，模板无法代为完成。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{6em}YY@{}}
+\toprule 项目 & 本科规范 & 研究生规范\\\midrule
+题名 & 核对换行和中英文含义 & 25 字以内，中英文一致\\
+中文摘要 & 宜 300 至 500 字 & 硕士一般不超过 1200 字，博士一般不超过 2000 字\\
+关键词 & 一般 3 至 5 个 & 一般 3 至 5 个\\
+正文字数 & 一般不少于 8000 字，专业另有要求的从其规定 & 按学院要求\\
+纸质封面 & 由学院统一印发 & 按研究生院印制安排办理\\
+签字与密级 & 按学院通知办理 & 声明由本人和导师签字，密级按审批材料填写\\
+科研成果 & 可放在参考文献与附录之间 & 按学院要求决定是否列出\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\note{模板通过编译和自动检查，不代表论文已经通过学院的格式审核。}

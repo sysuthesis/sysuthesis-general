@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -48,36 +49,78 @@ def check_manual(pdf):
     subprocess.run(["qpdf", "--check", pdf], check=True)
     doc = json.loads(subprocess.check_output(["qpdf", "--json", pdf]))
     parts = doc["outlines"][2:]
-    require([len(p["kids"]) for p in parts] == [3, 3, 4, 3, 2, 7], "manual chapters")
-    topics = [t for p in parts for c in p["kids"] for t in c["kids"]]
-    require([t["destpageposfrom1"] for t in topics] == list(range(5, len(doc["pages"]) + 1)),
-            "manual pagination or bookmark targets")
-    require("开发环境" in parts[-1]["kids"][-1]["title"], "tools appendix")
+    require([len(p["kids"]) for p in parts] == [2, 6, 3, 5], "manual chapters")
+    chapters = [c for p in parts for c in p["kids"]]
+    entries = [t for c in chapters for t in (c, *c["kids"])]
+    targets = [t["destpageposfrom1"] for t in entries]
+    first = targets[0]
+    require(targets == sorted(targets) and targets[-1] <= len(doc["pages"]), "manual bookmark targets")
+    starts = [c["destpageposfrom1"] for c in chapters]
+    require(len(set(starts)) == len(starts), "manual chapters must start on separate pages")
 
-    comparison = next(t for t in topics if t["title"] == "同一段正文，三种文献样式")
-    page = str(comparison["destpageposfrom1"])
-    text = subprocess.check_output(["pdftotext", "-layout", "-f", page, "-l", page, pdf, "-"]).decode()
-    require(text.count("Sampling Techniques") == 3 and "COCHRAN W G." in text
-            and "Cochran W G, 1977." in text and "Cochran W G. Sampling" in text
-            and "(Cochran, 1977)" in text, "three rendered citation styles")
+    comparison = next(t for t in entries if t["title"].endswith("三种样式对比"))
+    page = comparison["destpageposfrom1"]
+    text = subprocess.check_output(["pdftotext", "-layout", "-f", str(page), "-l", str(page + 1),
+                                    pdf, "-"]).decode()
+    require("COCHRAN W G." in text and "Cochran W G, 1977." in text
+            and "Cochran W G. Sampling" in text and "(Cochran, 1977)" in text,
+            "three rendered citation styles")
 
     def resolve(ref):
         return doc["qpdf"][1]["obj:" + ref]["value"] if isinstance(ref, str) else ref
 
     def links(page):
-        annotations = resolve(resolve(page["object"])["/Annots"])
+        annotations = resolve(resolve(page["object"]).get("/Annots", []))
         return [resolve(a).get("/A", {}).get("/D") for a in annotations]
 
-    targets = {target for page in doc["pages"][4:] for target in links(page)}
-    require({"u:cite.0@cochran", "u:cite.0@lohr"} <= targets, "manual citation links")
-    require(len({t for t in targets if t and t.startswith("u:cite.1@demo")}) == 20,
-            "manual bibliography examples")
-    require({"u:equation.1", "u:equation.2"} <= targets, "distinct equation references")
-    toc = {target for page in doc["pages"][1:4] for target in links(page) if target}
-    entries = sum(1 + len(p["kids"]) for p in parts)
-    entries += sum(len(c["kids"]) for p in parts[:-1] for c in p["kids"])
-    require(len(toc) == entries, "manual contents links")
-    require(all("u:contents.0" in links(page) for page in doc["pages"][4:]), "return links")
+    body = {target for page in doc["pages"][first - 1:] for target in links(page) if target}
+    require({"u:cite.0@cochran", "u:cite.0@lohr"} <= body, "manual citation links")
+    # Every chapter and section, plus one entry for each part.
+    toc = {target for page in doc["pages"][1:first - 1] for target in links(page) if target}
+    toc.discard("u:contents.0")
+    subsections = sum(len(c["kids"]) for c in chapters)
+    require(len(toc) == len(parts) + len(chapters) + subsections, "manual contents links")
+    require(all("u:contents.0" in links(page) for page in doc["pages"][first - 1:]), "return links")
+
+
+def check_workbook(pdf):
+    """Return the text after checking the lists, charts and reference examples."""
+    subprocess.run(["qpdf", "--check", pdf], check=True)
+    text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"]).decode()
+    pages = ["".join(page.split()) for page in text.split("\f")]
+
+    def page_with(start):
+        # Front lists have a running header and a heading, so the title occurs twice.
+        found = [p for p in pages if p.startswith(start * 2)]
+        require(len(found) == 1, f"workbook page {start}")
+        return found[0]
+
+    for start, terms in {
+        "插图目录": ("3-1分时座位利用率", "6-1甲室试测日", "6-12八周观测研究"),
+        "表格目录": ("3-1单日观测记录", "3-2每日早间观测记录", "3-3分时占用数"),
+        "符号说明表": ("座位利用率", "无量纲"),
+        "缩略语表": ("InterquartileRange", "四分位距"),
+    }.items():
+        page = page_with(start)
+        require(all(term in page for term in terms), f"workbook {start}")
+    require("上午与晚间对比" not in page_with("插图目录")
+            and sum("上午与晚间对比" in page for page in pages) == 1, "short figure caption and full title")
+    require("符号说明表" not in page_with("表格目录") and "缩略语表" not in page_with("表格目录"),
+            "front lists leaked into list of tables")
+    joined = "".join(pages)
+    require("入门" in joined and "观测单位" in joined, "workbook chapters")
+    for name in sorted(n for n in FILES if n.startswith("charts/")):
+        if name not in ("charts/gallery.tex", "charts/style.tex"):
+            require(f"绘图源码为{name}" in joined, f"workbook chart source {name}")
+    # The source of all 20 entries is listed next to a citation of the entry.
+    keys = re.findall(r"@\w+\{(demo\w+),", (ROOT / "example/references.bib").read_text())
+    require(len(keys) == 20, "reference example count")
+    for key in keys:
+        require(re.search(r"@\w+\{" + key + ",", joined), f"workbook reference source {key}")
+    for marker in ("[J]", "[D]", "[C]", "[G]", "[R]", "[S]", "[P]", "[N]",
+                   "[EB/OL]", "[DB/OL]", "[DS/OL]", "[CP/OL]", "[A]", "[CM]"):
+        require(marker in text, f"workbook bibliography missing {marker}")
+    return text
 
 
 def unpack(channel, dest):
@@ -247,30 +290,11 @@ def test(channel, source, jobs):
             require(term in "".join(pages[i].split()), f"lists: {term}")
         require("space planning" in pages[1] and "示例同学" not in "".join(pages),
                 "English phrase split or identity leak")
-        workbook = output / "sysuthesis-workbook.pdf"
-        subprocess.run(["qpdf", "--check", workbook], check=True)
-        text = subprocess.check_output(["pdftotext", "-layout", workbook, "-"]).decode()
-        require(all(word in text for word in ("决策树", "甘特图", "箱线图", "热力图", "Cochran")), "workbook")
+        text = check_workbook(output / "sysuthesis-workbook.pdf")
         if channel == "online":
             legacy = compile_one(("bachelor", "guide"), "legacy-workbook")
             require(subprocess.check_output(["pdftotext", "-layout", legacy, "-"]).decode() == text,
                     "legacy guide mode differs from workbook")
-        for marker in ("[J]", "[D]", "[C]", "[G]", "[R]", "[S]", "[P]", "[N]",
-                       "[EB/OL]", "[DB/OL]", "[DS/OL]", "[CP/OL]", "[A]", "[CM]"):
-            require(marker in text, f"workbook bibliography missing {marker}")
-        pages = ["".join(page.split()) for page in text.split("\f")]
-        for index, terms in enumerate([
-            ("插图目录", "2-1分时座位利用率", "5-1甲室试测日"),
-            ("表格目录", "2-1单日观测记录", "2-2每日早间观测记录"),
-            ("符号说明表", "座位利用率", "无量纲"),
-            ("缩略语表", "InterquartileRange", "四分位距"),
-            ("研究设计", "观测单位"),
-        ], 1):
-            require(all(term in pages[index] for term in terms), f"workbook page {index+1}")
-        require("上午与晚间对比" not in pages[1] and "上午与晚间对比" in pages[6],
-                "short figure caption and full title")
-        require("符号说明表" not in pages[2] and "缩略语表" not in pages[2],
-                "front lists leaked into list of tables")
         front = work / "front.pdf"
         subprocess.run(["qpdf", output / "master-print.pdf", "--pages", ".", "3,2,1,4,5",
                         "--", front], check=True)

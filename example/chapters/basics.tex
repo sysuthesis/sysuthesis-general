@@ -1,0 +1,112 @@
+% Introductory chapter of the workbook. LPPL 1.3c or later.
+\chapter{\LaTeX{} 入门}\label{ch:basics}
+本章面向第一次使用 \LaTeX{} 的读者。每个方框的上半部分是源码，下半部分是排印结果。
+
+\section{第一份文档}
+在练习目录中新建 \texttt{main.tex}，以 UTF-8 编码保存下面的内容，用 XeLaTeX 编译。
+% Escaped so that online editors do not mistake this chapter for the main file.
+\begin{lstlisting}[style=source,escapechar=!]
+!\textbackslash documentclass![UTF8]{ctexart}
+\usepackage{amsmath}
+\begin{document}
+\section{自习室观察}
+今天开放了 80 个座位，其中 32 个有人使用。
+
+上午的座位利用率为 40\%。
+\end{document}
+\end{lstlisting}
+
+生成的 PDF 包含一个带编号的标题和两段文字。\texttt{\textbackslash documentclass} 选择文档类，\verb|\usepackage| 加载宏包，正文写在 \texttt{document} 环境中。论文模板已经包含这些内容，移入论文时只复制正文。
+
+\practice 将 32 改为 48，40 改为 60，重新编译。百分数是输入的文字，LaTeX 不会自动计算。
+
+\section{命令、环境与注释}
+命令以反斜杠开头，花括号中是参数，方括号中是可选参数。环境由成对的 \verb|\begin| 和 \verb|\end| 组成。百分号之后的内容是注释，不会排印。
+\begin{demo}
+% 观测步骤
+\begin{enumerate}
+  \item 核对开放座位。
+  \item 清点\textbf{已占}座位。
+\end{enumerate}
+\end{demo}
+\practice 将首尾两处 \texttt{enumerate} 都改为 \texttt{itemize}，编号会变成项目符号。
+
+\section{段落与对齐}
+空一行表示另起一段。源码中单独的换行不会分段。
+\begin{demo}
+第一段说明抽样地点。
+这一句仍在第一段。
+
+\noindent 第二段取消了段首缩进。
+
+{\centering 居中的文字\par}
+{\raggedleft 右对齐的文字\par}
+\end{demo}
+
+\section{特殊字符}
+下列字符在 \LaTeX{} 中有特殊含义，排印时需要转义。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+源码 & 结果 & 原有含义\\
+\midrule
+\verb|85\%| & 85\% & 开始注释\\
+\verb|A\&B| & A\&B & 表格分列\\
+\verb|room\_id| & room\_id & 数学下标\\
+\verb|\#1| & \#1 & 宏的参数\\
+\verb|\{x\}| & \{x\} & 参数分组\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+网址使用 \verb|\url{...}| 排印，其中的特殊字符不需要转义。
+
+\section{字体与字号}
+论文的正文字体、标题字体和字号由模板设置。下列命令只用于局部调整，并用花括号限制范围。
+\begin{demo}
+{\heiti 黑体}，{\songti 宋体}，\textbf{加粗}，
+\emph{emphasis}，\texttt{seat\_count}。
+
+{\zihao{4}四号}，{\zihao{-4}小四号}，{\zihao{5}五号}。
+\end{demo}
+
+\verb|\zihao| 的参数为负数时表示“小”字号，例如 \verb|\zihao{-4}| 是小四号。
+
+\section{标题层级}
+标题命令只写题名，编号自动生成。
+\begin{lstlisting}[style=source]
+\chapter{研究设计}
+\section{样本选择}
+\subsection{纳入条件}
+\subsubsection{开放时段}
+\end{lstlisting}
+\practice 在两节之间插入一个新的 \verb|\section|，重新编译后检查后续编号和目录。
+
+\section{公式与交叉引用}
+行内公式写在两个美元符号之间，下划线表示下标，尖号表示上标。独立公式使用 \texttt{equation} 环境。
+\begin{demo}
+第 $t$ 次观测的占用数为 $n_t$，下一次为 $n_{t+1}$。
+\begin{equation}\label{eq:first}
+  r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
+\end{equation}
+按式~\eqref{eq:first}，48 个座位占 80 个座位的 60\%。
+\end{demo}
+
+\verb|\label| 为公式命名，\verb|\eqref| 取回它的编号。编号变化后，引用随之更新。
+
+\practice 在这个公式之前插入另一个 \texttt{equation}，重新编译。原公式及其引用的编号都应加一。
+
+\section{分页}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+命令 & 作用\\
+\midrule
+\verb|\newpage| & 结束当前页\\
+\verb|\clearpage| & 先输出尚未排印的图表，再结束当前页\\
+\verb|\cleardoublepage| & 双面排版时转到下一个奇数页\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+正文通常不需要手动分页。模板会处理每章的起始页。

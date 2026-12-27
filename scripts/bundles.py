@@ -17,14 +17,13 @@ PREVIEWS = [f"manual/citation-{style}.pdf" for style in VERSIONS]
 STYLES = [f"gb7714-{style}.{ext}" for style in VERSIONS
           for ext in ("bbx", "cbx")]
 MANUAL_FILES = [f"manual/{name}.tex" for name in """
-    citation-sample cover 01-overview 02-environment 03-editors 04-basics 05-project
-    06-typography 07-settings 08-structure 09-writing 10-references 11-floats
-    12-mathematics 13-charts 14-requirements 15-submission A-commands
-    B-parameters C-faq D-dependencies E-migration F-community G-tools
+    citation-sample cover 01-overview 02-quickstart 03-project 04-front 05-body
+    06-references 07-back 08-submission 09-parameters 10-commands 11-requirements
+    A-installation B-editors C-troubleshooting D-migration E-community
 """.split()]
 CHARTS = "bars box errorbars flow gallery gantt heatmap histogram interval line pie scatter style tree"
 FILES = ["front-lists.tex", "sysuthesis-general.sty", "setup.tex", "identity.tex", "references.bib"]
-FILES += [f"chapters/{s}.tex" for s in ("bounds", "fieldwork", "weights", "symbols", "abbreviations")]
+FILES += [f"chapters/{s}.tex" for s in ("basics", "bounds", "fieldwork", "weights", "symbols", "abbreviations")]
 FILES += [f"charts/{s}.tex" for s in CHARTS.split()]
 
 

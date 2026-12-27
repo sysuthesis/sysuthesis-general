@@ -1,0 +1,245 @@
+\chapter{正文}\label{ch:body}
+本章说明论文中常用元素的写法。\LaTeX{} 基础语法和更多练习见练习册。
+
+使用某些功能前需要加载宏包。写作包中，把 \cs{usepackage} 写入 \file{content-preamble.tex}，每个宏包只加载一次。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{11em}L{11em}Y@{}}
+\toprule 功能 & 需要加载的宏包 & 说明\\\midrule
+子图 & \key{subcaption} & 见\secref{sec:figures}。\\
+合并单元格 & \key{multirow} & 见\secref{sec:tables}。\\
+定理与证明 & \key{keytheorems} & 博士示例已加载。\\
+算法 & \key{algorithm2e} & 加载时使用 \key{ruled} 选项。\\
+项目自带的图表 & 无 & 改为写入 \cmd{\input{charts/style}}。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+插图、三线表、长表、公式和代码清单所需的宏包已经加载。文档类内置 \key{unicode-math}，不要再加载 \key{amssymb} 或 \key{bm}。
+
+\section{章节与标签}\label{sec:sections}
+每一章单独保存为一个文件，在 \file{content.tex} 的 \cs{mainmatter} 之后按顺序引入。
+\begin{latexblock}
+\input{chapters/method}
+\end{latexblock}
+章节文件只包含正文，不写文档类和文档环境。标题编号自动生成，标签紧跟在标题之后。
+\begin{latexblock}
+\chapter{研究设计}\label{ch:design}
+\section{样本选择}\label{sec:sample}
+\subsection{纳入条件}
+\subsubsection{开放时段}
+\end{latexblock}
+不编号的标题使用带星号的命令。需要列入目录时，另加一行。
+\begin{latexblock}
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+\end{latexblock}
+示例正文用 \cs{ifBachelor}、\cs{ifDoctor} 等条件区分学位。替换示例时，条件命令与对应的 \cs{fi} 要成对保留或删除，用法见\secref{sec:conditionals}。
+
+\section{交叉引用}\label{sec:crossref}
+用 \cs{label} 为对象命名，再用下表中的命令引用。编号变化后，引用会随之更新。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{5em}L{8em}L{15em}Y@{}}
+\toprule 对象 & 标签示例 & 引用写法 & 标签位置\\\midrule
+章 & \key{ch:design} & \cmd{第~\ref{ch:design}~章} & 标题之后\\
+节 & \key{sec:sample} & \cmd{第~\ref{sec:sample}~节} & 标题之后\\
+图 & \key{fig:site} & \cmd{图~\ref{fig:site}} & \cs{caption} 之后\\
+表 & \key{tab:pilot} & \cmd{表~\ref{tab:pilot}} & \cs{caption} 之后\\
+公式 & \key{eq:rate} & \cmd{式~\eqref{eq:rate}} & 公式环境内\\
+附录 & \key{app:rules} & \cmd{附录~\ref{app:rules}} & 标题之后\\
+页码 & 任意标签 & \cmd{第~\pageref{ch:design}~页} & 同上\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+波浪号表示不可换行的空格，防止编号单独落到下一行。每个标签只能定义一次。
+
+\section{脚注与引文}\label{sec:footnotes}
+\begin{latexblock}
+本次统计开放座位\footnote{检修中的座位不计入总数。}。
+\end{latexblock}
+论文中的脚注使用带圈数字，每页重新编号。不要在标题和图表题名中使用脚注。表格的说明文字放在表格下方。
+
+较长的引文使用 \key{quote} 环境单独成段，并注明出处和页码。
+\begin{latexblock}
+\begin{quote}
+引文内容。\cite[23]{cochran}
+\end{quote}
+\end{latexblock}
+
+\section{图}\label{sec:figures}
+图片放在 \file{figures/} 中。线条图优先使用 PDF 格式，照片和截图可用 JPG 或 PNG。图题位于图的下方。
+\begin{latexblock}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.22\linewidth]{example-image-a}
+  \caption{观测区域示意}\label{fig:site}
+\end{figure}
+观测区域见图~\ref{fig:site}。
+\end{latexblock}
+\showresult
+\file{example-image-a} 是 \TeX{} 发行版自带的测试图。使用时换成自己的文件。
+
+\key{htbp} 允许图片出现在当前位置、页顶、页底或单独一页。图片可能移到后面的页面，正文应使用图号引用，不写“下图”。
+
+\subsection{子图}
+子图需要加载 \key{subcaption}。两幅子图之间不能有空行，否则会上下排列。
+\begin{latexblock}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{.45\linewidth}
+    \centering\rule{.4\linewidth}{4mm}
+    \caption{上午}\label{fig:am}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{.45\linewidth}
+    \centering\rule{.9\linewidth}{4mm}
+    \caption{晚间}\label{fig:pm}
+  \end{subfigure}
+  \caption{同一地点的时点比较}\label{fig:day}
+\end{figure}
+\end{latexblock}
+\showresult
+示例用色块代替图片。换成 \cs{includegraphics} 时，宽度写 \cmd{width=\linewidth}，即当前子图的宽度。
+
+\subsection{项目自带的图表}\label{sec:charts}
+\file{charts/} 提供 12 种可编辑的图表，绘图源码和说明见练习册第 6 章。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{12em}Y@{}}
+\toprule 用途 & 文件\\\midrule
+变化与构成 & \file{line.tex} 折线图，\file{pie.tex} 饼图\\
+比较与相关 & \file{bars.tex} 分组柱状图，\file{scatter.tex} 散点图\\
+步骤与判断 & \file{flow.tex} 流程图，\file{tree.tex} 决策树\\
+强度与范围 & \file{heatmap.tex} 热力图，\file{interval.tex} 区间图\\
+分布 & \file{histogram.tex} 直方图，\file{box.tex} 箱线图\\
+误差与进度 & \file{errorbars.tex} 误差棒图，\file{gantt.tex} 甘特图\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+先在 \file{content-preamble.tex} 中加入 \cmd{\input{charts/style}}，再将图表放入 \key{figure} 环境。修改前请复制一份，因为练习册也使用这些文件。
+\begin{latexblock}
+\begin{figure}[htbp]
+  \centering\input{charts/line}
+  \caption{分时利用率}\label{fig:usage}
+\end{figure}
+\end{latexblock}
+
+\section{表}\label{sec:tables}
+论文使用三线表，表题位于表的上方。
+\begin{latexblock}
+\begin{table}[htbp]
+  \centering
+  \caption{分时观测结果（模拟）}\label{tab:pilot}
+  \begin{tabular}{lrrr}
+    \toprule
+    时点 & 开放座位 & 占用座位 & 利用率 \\
+    \midrule
+    09:00 & 80 & 32 & 40\% \\
+    19:00 & 80 & 72 & 90\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{latexblock}
+\showresult
+\key{lrrr} 表示第一列左对齐，其余三列右对齐。需要自动换行的列写成 \cmd{p{8cm}}。
+
+\subsection{合并单元格}
+横向合并使用 \cs{multicolumn}，纵向合并使用 \key{multirow} 宏包的 \cs{multirow}。被合并的单元格仍需保留分隔符。
+\begin{latexblock}
+\begin{table}[htbp]
+  \centering
+  \caption{分时占用数（座）}\label{tab:hours}
+  \begin{tabular}{lrrr}
+    \toprule
+    \multirow{2}{*}{地点} & \multicolumn{3}{c}{观测时刻}\\
+    \cmidrule(lr){2-4}
+    & 09:00 & 14:00 & 19:00\\
+    \midrule
+    甲室 & 32 & 56 & 72\\
+    乙室 & 12 & 18 & 20\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{latexblock}
+\showresult
+
+\subsection{跨页长表}\label{sec:longtable}
+超过一页的表格使用 \key{longtable} 环境，不要放入 \key{table} 环境。下面的设置会在续页重复表头，并标明续表。
+\begin{latexblock}
+\begin{longtable}{lr}
+\caption{观测记录}\label{tab:log}\\
+\toprule 时点 & 开放座位 \\ \midrule
+\endfirsthead
+\multicolumn{2}{c}{续表~\thetable}\\
+\toprule 时点 & 开放座位 \\ \midrule
+\endhead
+\midrule \multicolumn{2}{r}{接下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+09:00 & 80 \\
+14:00 & 80 \\
+\end{longtable}
+\end{latexblock}
+练习册第 3 章有实际跨页的例子。
+
+\section{公式与定理}\label{sec:math}
+带编号的公式使用 \key{equation} 环境。多行推导在其中嵌套 \key{aligned}，以 \cmd{&} 标记对齐位置。
+\begin{latexblock}
+\begin{equation}\label{eq:weighted}
+  \begin{aligned}
+    r &= \frac{n_1+n_2}{N_1+N_2}\\
+      &= \frac{72+20}{80+40} = \frac{23}{30}.
+  \end{aligned}
+\end{equation}
+合计利用率由式~\eqref{eq:weighted} 给出。
+\end{latexblock}
+\showresult
+
+加载 \key{keytheorems} 后，论文可以直接使用下列环境，编号按章排列。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{8em}Y@{}}
+\toprule 编号方式 & 环境\\\midrule
+共用编号 & \key{theorem} 定理，\key{lemma} 引理，\key{proposition} 命题，\key{corollary} 推论，\key{assumption} 假设\\
+各自编号 & \key{definition} 定义，\key{example} 例，\key{remark} 注\\
+不编号 & \key{proof} 证明\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\begin{latexblock}
+\begin{proposition}\label{prop:bound}
+若 $N>0$ 且 $0\le n\le N$，则 $0\le n/N\le1$。
+\end{proposition}
+\begin{proof}
+不等式各项除以正数 $N$，不等号方向保持不变。
+\end{proof}
+\end{latexblock}
+\showresult
+证明末尾的小方框是证毕符号，不是缺字。
+
+\section{算法与代码}\label{sec:code}
+算法使用 \key{algorithm2e} 宏包。在导言区写入 \cmd{\usepackage[ruled]{algorithm2e}}。论文中，算法标题自动显示为中文，关键字默认为英文。需要中文关键字时，在导言区加入以下设置。
+\begin{latexblock}
+\SetKwInput{KwIn}{输入}
+\SetKwInput{KwOut}{输出}
+\SetKwIF{If}{ElseIf}{Else}{如果}{则}{否则如果}{否则}{结束}
+\SetKw{Return}{返回}
+\end{latexblock}
+\input{\jobname.listing}
+\begin{latexblock}
+\begin{algorithm}[htbp]
+  \caption{计算单次利用率}\label{alg:usage}
+  \KwIn{占用数 $n$，可用数 $N$}
+  \KwOut{利用率或无效标记}
+  \If{$N\le0$ 或 $n<0$ 或 $n>N$}{\Return 无效\;}
+  \Return $n/N$\;
+\end{algorithm}
+\end{latexblock}
+\showresult
+
+程序代码使用 \key{listings} 宏包的 \key{lstlisting} 环境，论文示例已经加载。代码只作为文本排印，编译时不会运行。
+\begin{latexblock}
+\begin{lstlisting}[language=Python,basicstyle=\small\ttfamily,frame=single]
+def occupancy(n, total):
+    if total <= 0 or not 0 <= n <= total:
+        return None
+    return n / total
+\end{lstlisting}
+\end{latexblock}
+较长的代码可以保存为单独的文件，用 \cs{lstinputlisting} 引入，并放在附录中。

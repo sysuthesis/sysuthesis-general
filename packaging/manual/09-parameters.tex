@@ -1,0 +1,68 @@
+\chapter{配置参数}\label{ch:parameters}
+本章列出写作包使用的全部参数。粗体表示写作包中的初始值。带星号的参数对应英文内容。
+
+\section{入口参数}\label{sec:entrykeys}
+在 \file{main.tex} 开头设置。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{6.6em}L{14em}Y@{}}
+\toprule 参数 & 取值 & 作用\\\midrule
+\key{DegreeName} & \dft{bachelor}、\key{master}、\key{doctor} & 选择本科、硕士或博士。\\
+\key{OutputMode} & \dft{electronic}、\key{blind}、\key{print}、\key{workbook} & 选择电子稿、盲审稿、印刷稿或练习册。旧值 \key{guide} 等同于 \key{workbook}。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+取值使用小写字母，不能含空格。填写其他值时，编译会停止并列出可用的值。练习册忽略学位设置，也不读取身份文件。
+
+使用仓库源码时，学位和用途由入口文件决定，例如 \file{example/doctor-print.tex}，不需要修改这两个参数。
+
+\section{论文信息}\label{sec:infokeys}
+使用 \cmd{\sysusetup[info]{...}} 设置。“印出”一列说明哪些学位的论文会显示该项。表中的“身份文件”指 \file{private/identity.tex}。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{9.4em}L{3.4em}L{5.4em}L{4.4em}Y@{}}
+\toprule 参数 & 印出 & 填写位置 & 盲审稿 & 说明\\\midrule
+\key{title}、\key{title*} & 全部 & \file{setup.tex} & 保留 & 中英文题名，可用 \cs{\textbackslash} 指定换行。\\
+\key{keywords}、\key{keywords*} & 全部 & \file{setup.tex} & 保留 & 用英文逗号分隔，整体放在花括号内。\\
+\key{major} & 全部 & \file{setup.tex} & 不显示 & 专业名称。\\
+\key{major*} & 研究生 & \file{setup.tex} & 不显示 & 专业英文名，用于英文摘要。\\
+\key{author} & 全部 & 身份文件 & 不读取 & 中文姓名，同时写入 PDF 属性。\\
+\key{author*} & 研究生 & 身份文件 & 不读取 & 英文姓名，用于英文摘要。\\
+\key{supervisors} & 全部 & 身份文件 & 不读取 & 导师姓名与职称，多位用英文逗号分隔。\\
+\key{supervisors*} & 研究生 & 身份文件 & 不读取 & 导师英文名，用于英文摘要。\\
+\key{department} & 本科 & 身份文件 & 不读取 & 院系名称，用于封面和扉页。\\
+\key{department*} & 无 & 身份文件 & 不读取 & 可以填写，当前版式不会印出。\\
+\key{student-id} & 本科 & 身份文件 & 不读取 & 学号，保留开头的零。\\
+\key{date} & 全部 & 身份文件 & 不读取 & 格式为 \key{yyyy/mm/dd}，未设置时为编译当天。\\
+\key{secret-level} & 研究生 & 身份文件 & 不读取 & 密级，用于封面。\\
+\key{thesis-code} & 研究生 & 身份文件 & 不读取 & 论文编号，用于封面。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+
+\section{参考文献}\label{sec:bibkeys}
+使用 \cmd{\sysusetup[bib]{...}} 设置，位于 \file{setup.tex}。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{5em}L{13em}Y@{}}
+\toprule 参数 & 取值 & 说明\\\midrule
+\key{backend} & \dft{biblatex} & 本模板只支持此值。上游文档类的默认值是 \key{bibtex}，因此不能省略。\\
+\key{resource} & \dft{references.bib} & 文献库文件，保留扩展名。多个文件用英文逗号分隔，并放在花括号内。\\
+\key{style} & \dft{gb7714-2025}、\key{gb7714-2015}、\key{gb7714-2025ay} & 文献样式，区别见\secref{sec:stylecompare}。\\
+\key{option} & \key{biblatex} 宏包选项 & 可选。例如 \cmd{option={doi=false}} 不显示 DOI。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+
+\section{字体、颜色与校徽}\label{sec:stylekeys}
+使用 \cmd{\sysusetup[style]{...}} 设置，写在 \file{setup.tex} 末尾。这些参数由上游文档类提供，通常不需要修改。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{5.5em}L{13em}Y@{}}
+\toprule 参数 & 取值 & 说明\\\midrule
+\key{cjk-font} & \key{windows}、\key{mac}、\key{ubuntu}、\key{fandol} 等 & 中文字体集。默认按操作系统选择，Linux 和 Docker 使用 \key{ubuntu}。\\
+\key{math-font} & \key{xits}、\key{newcm}、\key{stix2}、\key{termes} 等 & 数学字体，默认为 \key{xits}。\\
+\key{color} & \key{sysugreen}、\key{sysured} 或其他颜色名 & 主题色，默认为 \key{sysugreen}。\\
+\key{logo-path} & 图片路径 & 封面校徽或校名图片。未找到图片时，由 \key{sysuvisual} 绘制。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+西文字体为 Times New Roman。系统没有该字体时，使用 \TeX{} Gyre Termes。更换字体可能改变分页，定稿前请固定编译环境。
+
+其他取值见\href{https://ctan.org/pkg/sysuthesis}{上游文档类手册}。

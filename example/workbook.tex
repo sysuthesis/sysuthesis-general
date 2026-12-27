@@ -6,8 +6,53 @@
 \input{setup}
 \input{charts/style}
 \sysusetup[info]{title={论文排版练习册},keywords={排版,图表,引用}}
-\usepackage{subcaption,longtable,listings,keytheorems}
+\usepackage{subcaption,longtable,multirow,float,listings,keytheorems}
 \usepackage[ruled]{algorithm2e}
+\SetKwInput{KwIn}{输入}
+\SetKwInput{KwOut}{输出}
+\SetKwIF{If}{ElseIf}{Else}{如果}{则}{否则如果}{否则}{结束}
+\SetKw{Return}{返回}
+% 以下设置只用于在练习册中展示源码，论文中不需要。
+\usepackage{xeCJK-listings,tcolorbox,needspace}
+\tcbuselibrary{listings,skins}
+\lstdefinestyle{source}{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+  breaklines=true,showstringspaces=false,tabsize=2,frame=single,rulecolor=\color{black!25},
+  framesep=5pt,xleftmargin=5.4pt,xrightmargin=5.4pt,aboveskip=10pt,belowskip=10pt}
+\newcommand{\practice}{\par\addvspace{6pt}\noindent\textbf{练习}\quad}
+\newtcblisting{demo}{enhanced,listing options={style=source,frame=none,xleftmargin=0pt,xrightmargin=0pt,aboveskip=0pt,belowskip=0pt},
+  colback=white,colframe=black!25,colbacklower=black!3,boxrule=.4pt,arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt}
+\newcommand{\chartsource}[3]{%
+  绘图源码为 \texttt{charts/#1.tex}。#2\par
+  \lstinputlisting[style=source]{charts/#1.tex}
+  \practice #3\par}
+% 从文献库中找出指定条目的起止行，直接列出原始源码。
+\ExplSyntaxOn
+\ior_new:N \l_workbook_bib_stream
+\int_new:N \l_workbook_bib_line_int
+\newcommand{\biblines}[1]{
+  \int_zero:N \l_workbook_bib_line_int
+  \def\bibfirst{0}
+  \ior_open:Nn \l_workbook_bib_stream {references.bib}
+  \ior_str_map_inline:Nn \l_workbook_bib_stream {
+    \int_incr:N \l_workbook_bib_line_int
+    \str_if_in:nnT {##1} {#1,}
+      {\edef\bibfirst{\int_use:N \l_workbook_bib_line_int}}
+    \int_compare:nNnT {\bibfirst} > {0} {
+      \str_if_eq:eeT {##1} {\c_right_brace_str} {\ior_map_break:}
+    }
+  }
+  \ior_close:N \l_workbook_bib_stream
+  \edef\biblast{\int_use:N \l_workbook_bib_line_int}
+  \int_compare:nNnT {\bibfirst} = {0} {\PackageError{workbook}{Missing~#1}{}}
+}
+\ExplSyntaxOff
+\newcommand{\bibsample}[3]{%
+  \biblines{#1}%
+  % A heading already reserves room for its first entry.
+  \csname if@nobreak\endcsname\else\Needspace{\dimexpr\numexpr\biblast-\bibfirst+4\relax\baselineskip}\fi
+  \noindent\textbf{#2}\cite{#1}\quad #3\par\nobreak
+  \lstinputlisting[style=source,firstline=\bibfirst,lastline=\biblast]{references.bib}}
 \begin{document}
 \frontmatter
 \tableofcontents
@@ -16,6 +61,7 @@
 \input{chapters/symbols}
 \input{chapters/abbreviations}
 \mainmatter
+\input{chapters/basics}
 \chapter{研究设计}\label{ch:design}
 \section{观测单位}
 将记录保存为逗号分隔值（CSV）文件。多日数据可用标准差（SD）与四分位距（IQR）描述波动，用置信区间（CI）报告估计的不确定性。
@@ -42,6 +88,12 @@
 由定义可知 $0\le r_t\le 1$，逐项相加并除以 $T$ 即得结论。
 \end{proof}
 用式~\eqref{eq:mean} 计算平均值，再用定理~\ref{thm:range} 检查取值范围。
+
+两个房间的多日记录可以写成矩阵，行表示日期，列表示房间。
+\begin{equation}
+  X=\begin{bmatrix} 72 & 20\\ 68 & 22\\ 76 & 18 \end{bmatrix}
+\end{equation}
+\practice 将 \texttt{bmatrix} 改为 \texttt{pmatrix}，方括号会变成圆括号。再增加一行数据，注意每行末尾的 \verb|\\|。
 
 \chapter{图表与引用}
 \section{并排比较}
@@ -119,6 +171,25 @@
   31 & 80 & 33 \\
 \end{longtable}
 
+\section{合并单元格}
+表~\ref{tab:hours} 的首列跨两行，三个时点共用一个表头。
+\begin{table}[H]
+  \centering
+  \caption{分时占用数（座）}\label{tab:hours}
+  \begin{tabular}{lrrr}
+    \toprule
+    \multirow{2}{*}{地点} & \multicolumn{3}{c}{观测时刻}\\
+    \cmidrule(lr){2-4}
+    & 09:00 & 14:00 & 19:00\\
+    \midrule
+    甲室 & 32 & 56 & 72\\
+    乙室 & 12 & 18 & 20\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\practice 增加 21:00 一列。需要同步修改列声明、合并的列数、横线范围和每行数据，完成后共有五列。
+
 \chapter{算法与代码}
 算法~\ref{alg:rate} 先检查分母再计算比例。
 \begin{algorithm}[htbp]
@@ -135,6 +206,8 @@ def occupancy(n, total):
         return None
     return n / total
 \end{lstlisting}
+\practice 分别代入 $(72,80)$、$(0,80)$、$(0,0)$ 和 $(81,80)$。前两组返回 0.9 和 0，后两组应返回无效标记。
+
 \chapter{从原始记录到可复核的结论}
 \section{选择分母}
 两间自习室的利用率分别为 90\% 和 50\%。怎样把它们写进摘要？先看表~\ref{tab:denominator}。前两列保留原始计数，最后一列才给出比率，读者可以据此重算合计值。
@@ -170,33 +243,50 @@ print(f"{by_room:.2%}", f"{by_seat:.2%}")
 运行结果应为 70.00\% 和 76.67\%。保留计算过程的精度，在最终输出时统一舍入。字段说明见附录~\ref{app:fields}。
 \input{charts/gallery}
 \chapter{常用文献类型}
-以下引用键以 \texttt{demo} 开头，作者、题名、编号和网址均为虚构示例，仅用于对照文末排印效果。正式写作时请换成实际查阅的文献。
+本章条目的引用键以 \texttt{demo} 开头，作者、题名、编号和网址均为虚构示例，仅用于对照文末排印效果。正式写作时请换成实际查阅的文献。
 
-\section{按来源选择条目}
-中文专著\cite{demobook}、译著\cite{demotrans}。
+各字段的含义见使用手册第 6 章。条目源码取自 \texttt{references.bib}，方括号中的编号对应文末的参考文献。
 
-中文期刊\cite{demopaper}、英文期刊\cite{demoenglish}。
+\Needspace{18\baselineskip}
+\section{图书与文集}
+\bibsample{demobook}{中文专著}{版次填数字，第一版可以省略。}
+\bibsample{demotrans}{译著}{外文作者按“姓, 名”填写，译者填入 \texttt{translator}。}
+\bibsample{democoll}{整本文集}{以 \texttt{editor} 表示编者，机构名称多加一层花括号。}
+\bibsample{demochapter}{文集中的一篇}{篇章作者与全书编者分别填写。}
 
-硕士论文\cite{demomaster}、博士论文\cite{demophd}。
+\Needspace{18\baselineskip}
+\section{期刊与报纸}
+\bibsample{demopaper}{中文期刊}{卷和期分别填写，页码范围使用两个短横线。}
+\bibsample{demoenglish}{英文期刊}{多位作者用 \texttt{and} 分隔，花括号保护缩写的大小写。}
+\bibsample{demonews}{报纸文章}{设置 \texttt{entrysubtype}，版次填入 \texttt{number}。}
 
-单篇会议论文\cite{democonf}、整本会议录\cite{demoproc}。
+\Needspace{18\baselineskip}
+\section{学位论文与会议}
+\bibsample{demomaster}{硕士论文}{学位授予单位填入 \texttt{institution}。}
+\bibsample{demophd}{博士论文}{以 \texttt{type} 区分学位，文末都标为 D。}
+\bibsample{democonf}{单篇会议论文}{会议录名称填入 \texttt{booktitle}。}
+\bibsample{demoproc}{整本会议录}{填写编者，不填单篇的作者和页码。}
 
-整本文集\cite{democoll}、文集中的一篇\cite{demochapter}。
+\Needspace{18\baselineskip}
+\section{报告、标准与专利}
+\bibsample{demoreport}{研究报告}{报告编号填入 \texttt{number}。}
+\bibsample{demostd}{技术标准}{使用 2015 版样式时，标准号若未显示，可写入题名末尾。}
+\bibsample{demopat}{专利}{填写专利权人、公开号和公开日期。}
 
-研究报告\cite{demoreport}、技术标准\cite{demostd}。
+\Needspace{18\baselineskip}
+\section{网络资源、数据与软件}
+\bibsample{demoweb}{网页}{\texttt{date} 为发布日期，\texttt{urldate} 为访问日期。}
+\bibsample{demodb}{在线数据库}{引用整个平台时，记录平台名称和访问日期。}
+\bibsample{demodata}{数据集}{注明实际使用的版本。}
+\bibsample{demosoft}{软件}{链接指向相应版本的发行页。}
 
-专利\cite{demopat}、报纸文章\cite{demonews}。
+\Needspace{18\baselineskip}
+\section{档案与地图}
+\bibsample{demoarch}{档案}{档号随题名著录，避免重复输出。}
+\bibsample{demomap}{地图}{填写出版地、出版机构和出版年。}
 
-网页\cite{demoweb}、在线数据库\cite{demodb}。
-
-数据集\cite{demodata}、软件\cite{demosoft}。
-
-档案\cite{demoarch}、地图\cite{demomap}。
-
-\section{动手练习}
-在 \texttt{references.bib} 中找到 \texttt{demopaper}，把页码改为
-\texttt{31--39}，重新编译并检查文末条目。再把单篇引用改为
-\verb|\cite{demopaper,demoenglish}|，观察两篇论文的合并标记\cite{demopaper,demoenglish}。
+\section{练习}
+将 \texttt{demopaper} 的页码改为 \texttt{31-{}-39}，重新编译并检查文末条目。连续引用两篇论文时，编号会合并\cite{demopaper,demoenglish}。
 \appendix
 \chapter{字段定义}\label{app:fields}
 \begin{description}

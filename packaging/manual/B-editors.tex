@@ -1,0 +1,28 @@
+\chapter{编辑器配置}\label{app:editors}
+任何文本编辑器都可以编辑源文件。使用编辑器前，请先在终端中成功编译一次。
+
+\section{VS Code}\label{sec:vscode}
+安装 James Yu 发布的 \href{https://github.com/James-Yu/LaTeX-Workshop}{LaTeX Workshop} 扩展，用 VS Code 打开整个项目文件夹。
+
+已安装完整 \TeX{} 环境时，扩展的默认配方通过 \file{latexmk} 编译。项目的编译引擎由 \file{main.tex} 首行的注释指定为 \XeLaTeX{}。
+
+使用 Docker 时，在项目的 \file{.vscode/settings.json} 中加入以下配置。文件中已有其他设置时，请合并，不要覆盖。
+\begin{jsonblock}
+{
+  "latex-workshop.latex.tools": [{
+    "name": "sysu-docker",
+    "command": "sh",
+    "args": ["%DIR%/build-docker.sh"]
+  }],
+  "latex-workshop.latex.recipes": [{
+    "name": "SYSU Docker",
+    "tools": ["sysu-docker"]
+  }],
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "never"
+}
+\end{jsonblock}
+打开 \file{main.tex}，在命令面板中选择 LaTeX Workshop 的 “Build with recipe”，再选择 \key{SYSU Docker}。脚本只输出 PDF，不支持从 PDF 反向定位源码。
+
+\section{其他编辑器}\label{sec:othereditors}
+在 \href{https://www.texstudio.org/}{TeXstudio} 等编辑器中，将默认编译器设为 \XeLaTeX{}，文献工具设为 Biber，或将构建命令设为\secref{sec:texlive}中的 \file{latexmk} 命令。

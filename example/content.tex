@@ -1,0 +1,66 @@
+\begin{document}
+\ThesisFront
+\frontmatter
+\begin{abstract}
+为说明分时观测能为校园自习空间管理提供哪些信息，本文以一间设有八十个座位的自习室为例，构造一组模拟数据，比较同一天早间、午后和晚间三个时点的座位利用率。观测时记录可用座位总数和正在使用的座位数，将临时停用的座位从总数中扣除，再按统一口径计算各时点的比例。结果显示，三个时点分别有三十二、五十六和七十二个座位正在使用，利用率依次为百分之四十、百分之七十和百分之九十。晚间观测时仅剩八个空位，比早间少四十个。尽管晚间观测值最高，单次记录仍无法确定高峰的起止时间，也无法判断是否有人因缺少座位而离开。若要据此决定是否延长开放时间，建议在多个教学周内分别抽取工作日和周末，加密晚间观测，并同步记录等候人数。示例仅用于说明分析方法，不能据此推断全校的实际座位需求。
+\end{abstract}
+\begin{abstract*}
+We use simulated data from an 80-seat campus study room to examine what time sampling can tell space managers. At each observation, we divide the number of occupied seats by the number of available seats, excluding seats temporarily out of service. Morning, afternoon and evening counts of 32, 56 and 72 yield occupancy rates of 40, 70 and 90 percent. Only eight seats remain free in the evening, 40 fewer than in the morning. The highest observed rate tells us neither how long the peak lasts nor whether students leave for lack of seats. Before extending opening hours, we recommend sampling weekdays and weekends over several teaching weeks, observing more frequently in the evening and recording queues. These simulated observations cannot establish actual campus-wide demand.
+\end{abstract*}
+\tableofcontents
+\mainmatter
+\chapter{绪论}
+自习室座位紧张的时段如何识别？本文用模拟数据说明分时观测的用途与局限。
+\section{相关研究}
+抽样设计需要先界定总体与抽样单位\cite{cochran}。本文以单个时点为观测单位，比较同一间自习室的使用情况。
+\section{观测方法}
+本文选取早、中、晚三个时点记录已使用的座位数。若要估计全校平均利用率，还需设计覆盖不同日期和场地的抽样方案。
+\section{指标定义}
+设可用座位总数为 $N$，时点 $t$ 的已使用座位数为 $n_t$，则利用率为
+\begin{equation}\label{eq:rate}
+  r_t = \frac{n_t}{N} \times 100\%.
+\end{equation}
+\chapter{结果与讨论}
+根据式~\eqref{eq:rate}，晚间利用率比早间高 50 个百分点。表~\ref{tab:data} 只反映三个时点的状态，无法说明高峰持续了多久。
+\begin{table}[htbp]
+\centering
+\caption{自习室分时观测结果（模拟数据）}\label{tab:data}
+\begin{tabular}{lrr}
+\toprule
+观测时点 & 已使用座位数 & 利用率 \\
+\midrule
+09:00 & 32 & 40\% \\
+14:00 & 56 & 70\% \\
+19:00 & 72 & 90\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+图~\ref{fig:occupancy} 比较三个观测时点的座位利用率。
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{rlr}
+09:00 & \rule{40mm}{2mm} & 40\% \\
+14:00 & \rule{70mm}{2mm} & 70\% \\
+19:00 & \rule{90mm}{2mm} & 90\% \\
+\end{tabular}
+\caption{各时点座位利用率（模拟数据）}\label{fig:occupancy}
+\end{figure}
+\chapter{结论}
+三个时点中，晚间的空位最少。要判断是否需要延长开放时间，还应在闭馆前连续观测，并记录等候人数。
+% 文档类在此处自动插入参考文献。
+\appendix
+\chapter{观测记录说明}
+每次记录观测时间、可用座位总数和已使用座位数。临时停用的座位不计入分母。
+\ifBlind\else
+  \ifBachelor
+    \begin{acknowledgements}
+    感谢参与讨论观测方法的同学。
+    \end{acknowledgements}
+  \else
+    \chapter*{后记}
+    \markboth{后记}{后记}
+    \addcontentsline{toc}{chapter}{后记}
+    感谢参与讨论观测方法的同学。
+  \fi
+\fi
+\end{document}

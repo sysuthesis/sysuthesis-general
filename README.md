@@ -1,0 +1,53 @@
+# SYSUThesis · 中山大学本硕博论文 LaTeX 模板
+
+一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 专用模板](https://github.com/sysuthesis/mbathesis)单独维护。
+
+## 快速开始
+
+安装并启动 Docker。首次运行需要联网拉取 [SYSUThesis TeX Live](https://github.com/sysuthesis/texlive)。在终端执行
+
+```sh
+git clone https://github.com/sysuthesis/thesis.git
+cd thesis
+./build-docker master blind
+```
+
+打开 `build/master-blind.pdf`。脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、BibTeX 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
+
+| 学位 | 盲审版 | 电子提交版 | 双面印刷版 |
+| --- | --- | --- | --- |
+| 本科 | `./build-docker bachelor blind` | `./build-docker bachelor electronic` | `./build-docker bachelor print` |
+| 硕士 | `./build-docker master blind` | `./build-docker master electronic` | `./build-docker master print` |
+| 博士 | `./build-docker doctor blind` | `./build-docker doctor electronic` | `./build-docker doctor print` |
+
+只指定学位时编译该学位的三版。省略全部参数时生成九份 PDF。每个入口位于 [example](example)，文件名与输出同名。
+
+## 开始写作
+
+1. 每篇论文使用单独的工作目录。编辑 [setup.tex](example/setup.tex) 中的题名、专业与关键词。编辑 [content.tex](example/content.tex) 和 [references.bib](example/references.bib)，替换全部模拟数据。即使没有附录也保留 `\appendix`，上游文档类在这里插入参考文献。
+2. 运行以下命令创建个人信息文件，然后修改姓名、院系、导师、编号、密级及日期。缺少该文件会使用示例身份。
+
+```sh
+mkdir -p example/private
+cp -n example/identity.tex example/private/identity.tex
+```
+
+3. 盲审入口跳过个人信息文件、封面、扉页、声明、致谢及后记，并清空作者元数据。**请手工复核**正文、自引、图像、附件、专业、致谢性文字、项目编号、书签和文件名。若学院要求匿名封面或单独摘要，请按通知补充。
+4. 本科电子版保留空白签名栏，连续排页。印刷版用 A4 长边翻转、实际大小，保留空白背页。校院统一印发封面时，先核对是否需要另印封面。
+5. 研究生电子版默认与印刷版相同，签名栏留空。需要签字扫描件时，按印刷版前五页准备 A4 PDF，依次为封面、空白、已签扉页、空白、已签声明。放入 `example/private/master-front.pdf` 或 `example/private/doctor-front.pdf`，再编译对应电子版。仅检查页数，须自行核对签字、方向和清晰度。第六页自动留白，第七页开始摘要。学院另发的封底、承诺书和系统材料需另行准备。
+
+`example/private/` 与生成的 PDF 已被 Git 忽略。正文和文献仍受版本控制，切勿将真实论文推送至公开仓库。
+
+## 验证公开示例
+
+使用干净检出，另需 Python 3、Poppler 和 qpdf。以下回归测试按仓库自带示例的内容和页数断言，不适用于改写后的个人论文。
+
+```sh
+./build-docker
+python3 tests/check.py
+./tests/front.sh
+```
+
+## 来源与许可
+
+基于 Renier Tan 的 [irenier/sysuthesis](https://github.com/irenier/sysuthesis)，原样保留[本次采用的文档类源码](https://github.com/sysuthesis/sysuthesis-irenier/tree/33355eef48695353bb53d01e5909b542dabbcd54)及 [CTAN 说明](README-CTAN.md)。本仓库新增入口、样式配置、示例和测试，采用 [LPPL 1.3c 或后续版本](LICENSE)。文档类上游维护者仍为原作者。样式配置使用该版本的模板实例，升级时需重跑测试。

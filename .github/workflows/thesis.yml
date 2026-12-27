@@ -1,0 +1,66 @@
+name: Thesis PDF checks and release
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install PDF inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+      - name: Compile all nine examples
+        run: ./build-docker
+      - name: Verify PDF contents, anonymity, pagination and signed front pages
+        run: |
+          python3 tests/check.py
+          ./tests/front.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: thesis-pdfs
+          path: build/*.pdf
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  release:
+    if: github.repository == 'sysuthesis/thesis' && github.ref_type == 'tag' && github.event.created
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: thesis-pdfs
+          path: build
+      - name: Publish only the nine verified PDFs for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(build/{bachelor,master,doctor}-{blind,electronic,print}.pdf)
+          for file in "${files[@]}"; do
+            test -s "$file"
+          done
+          ref=$(jq -rn --arg ref "refs/tags/$TAG" '$ref | @uri')
+          sha=$(gh api "repos/$GH_REPO/commits/$ref" --jq .sha)
+          test "$sha" = "$GITHUB_SHA"
+          gh release create --verify-tag --generate-notes \
+            --title "SYSUThesis $TAG · 中山大学本硕博通用论文模板" \
+            --notes "附件按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
+            -- "$TAG" "${files[@]}"

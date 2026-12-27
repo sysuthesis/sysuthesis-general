@@ -51,3 +51,16 @@ python3 tests/check.py
 ## 来源与许可
 
 基于 Renier Tan 的 [irenier/sysuthesis](https://github.com/irenier/sysuthesis)，原样保留[本次采用的文档类源码](https://github.com/sysuthesis/sysuthesis-irenier/tree/33355eef48695353bb53d01e5909b542dabbcd54)及 [CTAN 说明](README-CTAN.md)。本仓库新增入口、样式配置、示例和测试，采用 [LPPL 1.3c 或后续版本](LICENSE)。文档类上游维护者仍为原作者。样式配置使用该版本的模板实例，升级时需重跑测试。
+
+## 自动验证与发布
+
+[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`，保存 7 天。
+
+只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
+
+```sh
+git tag -a v1.0.1 -m 'SYSUThesis v1.0.1' HEAD
+git push origin refs/tags/v1.0.1
+```
+
+发布任务直接使用本次验证通过的九份 PDF。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。

@@ -1,5 +1,5 @@
 \chapter{故障排查}\label{app:trouble}
-编译失败时，先查看日志中的第一条错误。后面的错误往往由它引起。每次只修改一处，然后重新编译。
+编译失败时，先查看日志中的第一条错误。后面的错误往往由它引起。日志中 \key{l.72} 一类的标记表示出错的行号。\secref{sec:errorcases}按实例说明修复方法。每次只修改一处，然后重新编译。
 
 \section{编译错误}\label{sec:errors}
 \begin{reftable}
@@ -8,6 +8,7 @@
 \key{Undefined control sequence} & 命令拼写错误，或没有加载宏包 & 核对命令，按\chapref{ch:body}加载宏包\\
 \key{Missing \$ inserted} & 普通文字中有未转义的下划线或尖号 & 下划线写作 \cs{\_}\\
 \key{Runaway argument?} & 缺少右花括号，或花括号被百分号注释 & 检查报错位置之前的几行\\
+\key{Unable to load picture} & 图片路径、大小写或格式错误 & 见\secref{sec:errorcases}\\
 \key{File ... not found} & 文件名、大小写或路径错误 & 路径以 \file{main.tex} 所在目录为起点\\
 \key{Select XeLaTeX for main.tex} & 编译器选择错误 & 将编译器改为 \XeLaTeX{}\\
 \key{Invalid DegreeName}、\key{Invalid OutputMode} & 入口参数拼写错误 & 使用\secref{sec:entrykeys}中的值\\
@@ -51,3 +52,103 @@ PDF 没有变化 & 编译失败，或打开了旧文件 & 查看文件时间和�
 \end{tabularx}
 \end{reftable}
 修改样式或学位后结果异常时，清除辅助文件，再从头编译。在线编辑器可使用“从头编译”功能，本机可运行 \file{latexmk -C}。Docker 脚本每次都从头编译。
+
+\section{错误修复实例}\label{sec:errorcases}
+以下日志来自在写作包中重现的错误，行号会因论文而异。
+
+\subsection{下划线没有转义}
+\begin{logblock}
+! Missing $ inserted.
+l.72 字段 seat_
+             count 表示座位数。
+\end{logblock}
+下划线在正文中有特殊含义。日志在出错的字符处换行。
+\begin{wrongblock}
+字段 seat_count 表示座位数。
+\end{wrongblock}
+\begin{rightblock}
+字段 seat\_count 表示座位数。
+\end{rightblock}
+\showresult
+百分号、井号和 \cmd{&} 也要这样书写，即 \cs{\%}、\cs{\#} 和 \cs{\&}。
+
+\subsection{找不到图片}
+\begin{logblock}
+! Unable to load picture or PDF file 'figures/map.png'.
+l.71 ...n{figure}\includegraphics{figures/map.png}
+\end{logblock}
+实际文件名为 \file{Map.PNG}。在线编辑器和 Docker 区分大小写，本机能够编译的路径在那里可能出错。
+\begin{wrongblock}
+\includegraphics{figures/map.png}
+\end{wrongblock}
+\begin{rightblock}
+\includegraphics[width=.8\linewidth]{figures/Map.PNG}
+\end{rightblock}
+路径以 \file{main.tex} 所在目录为起点。文件名只用英文字母、数字和连字符。图片格式使用 PDF、PNG 或 JPG。
+
+\subsection{文献条目缺少逗号}
+Biber 的错误写在 \file{main.blg} 中。
+\begin{logblock}
+ERROR - BibTeX subsystem: ..., line 4, syntax error: found "edition",
+expected end of entry ("}" or ")") (skipping to next "@")
+\end{logblock}
+日志指出的是读到 \key{edition} 时出错，原因在它的前一行。
+\begin{wrongbib}
+title = {Sampling Techniques}
+edition = {3},
+\end{wrongbib}
+\begin{rightbib}
+title = {Sampling Techniques},
+edition = {3},
+\end{rightbib}
+出错的条目会被整条跳过，正文中对它的引用也随之失效。修复后清除辅助文件，重新编译。
+
+\subsection{引用键不一致}
+这种错误不会中断编译，只在日志中给出警告。
+\begin{logblock}
+WARN - I didn't find a database entry for 'cochrane' (section 0)
+LaTeX Warning: Citation 'cochrane' on page 1 undefined on input line 29.
+\end{logblock}
+\begin{wrongblock}
+抽样方法见教材\cite{cochrane}。
+\end{wrongblock}
+\begin{rightblock}
+抽样方法见教材\cite{cochran}。
+\end{rightblock}
+\showresult
+引用键必须与 \file{references.bib} 中条目第一行的名称完全相同。
+
+\subsection{缺少中文字体}
+\begin{logblock}
+! Package fontspec Error:
+(fontspec)                The font "SimSun" cannot be found; ...
+\end{logblock}
+项目指定了 Windows 字体，但在线编辑器或 Docker 中没有安装。
+\begin{wrongblock}
+\sysusetup[style]{cjk-font=windows}
+\end{wrongblock}
+\begin{rightblock}
+\sysusetup[style]{cjk-font=fandol}
+\end{rightblock}
+Fandol 字体随 \TeX{} Live 提供。也可以删除这一设置，由模板按操作系统选择字体。
+
+个别字符缺失时，编译能够完成，但 PDF 中没有该字。日志会给出具体字符。
+\begin{logblock}
+Missing character: There is no <字符> (U+263A) in font ...
+\end{logblock}
+括号中的 \key{U+263A} 是该字符的 Unicode 编码。将该字符换成常用写法或图片。生僻字可以更换 \key{cjk-font}，再检查日志。
+
+\subsection{在线编译超时}\label{sec:timeout}
+在线平台限制单次编译时间，超时后通常没有完整的日志。按以下顺序处理。
+\begin{enumerate}
+  \item 在 \file{content.tex} 中，用百分号暂时注释其他章节，只编译正在写的一章。
+\begin{latexblock}
+\input{chapters/introduction}
+%\input{chapters/method}
+%\input{chapters/results}
+\end{latexblock}
+  \item 恢复各章，逐一编译，找出耗时最长的一章。
+  \item 将照片压缩到印刷所需的大小，将复杂的 TikZ 图单独编译成 PDF 后插入。
+  \item 仍然超时时，按\appref{app:install}在本机编译。
+\end{enumerate}
+提交前必须恢复全部章节，并完整编译一次。

@@ -45,7 +45,7 @@
 | LaTeX 基本语法、字体字号、标题与公式 | [第 1 章](example/chapters/basics.tex) |
 | 三线表、跨页表、子图、证明、算法与 Python 代码 | [第 2 至 5 章](example/workbook.tex) |
 | 折线图、饼图、流程图、决策树等 12 种图表 | [第 6 章](example/charts/gallery.tex) · [独立图表文件](example/charts/) |
-| 20 条常用文献示例与文末条目 | [第 7 章](example/workbook.tex) · [文献库](example/references.bib) |
+| 20 条常用文献示例与文末条目 | [第 7 章](example/workbook.tex) · [练习文献库](example/workbook-references.bib) |
 
 ## 按任务查阅
 
@@ -79,7 +79,7 @@
 | `gb7714-2015` | 2015 数字顺序制，本科默认 | 同样使用编号，示例中的英文姓氏为大写 |
 | `gb7714-2025ay` | 2025 著者与出版年制 | 正文显示作者、年份，文末条目不编号 |
 
-[手册第 6 章](packaging/manual/06-references.tex)对照同一段正文的三种排印效果。`demo` 开头的条目是虚构练习材料，正式写作时请替换为实际查阅的来源。参阅[文献与脚注](docs/guide.md#文献与脚注)。
+[手册第 6 章](packaging/manual/06-references.tex)对照同一段正文的三种排印效果。练习册的虚构条目单独放在 `workbook-references.bib`，不影响论文的 `references.bib`。参阅[文献与脚注](docs/guide.md#文献与脚注)。
 
 ## 示例内容
 
@@ -119,7 +119,7 @@ cd sysuthesis-general
 | 正文和图表 | [example/chapters/](example/chapters/) · [example/charts/](example/charts/) | `chapters/` · `charts/` |
 | 文献库 | [example/references.bib](example/references.bib) | `references.bib` |
 | 身份信息与签字扫描件 | `example/private/` | `private/` |
-| 练习册 | [example/workbook.tex](example/workbook.tex) | `workbook-preamble.tex` 和 `workbook.tex` |
+| 练习册 | [example/workbook.tex](example/workbook.tex) | `workbook-preamble.tex`、`workbook.tex` 和 `workbook-references.bib` |
 
 ## 提交前检查
 

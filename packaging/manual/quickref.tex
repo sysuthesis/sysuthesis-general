@@ -1,0 +1,40 @@
+\clearpage
+\pdfbookmark[-1]{新手速查}{quickref}
+\markboth{新手速查}{}
+{\noindent\sffamily\bfseries\LARGE\color{ink}新手速查\par}
+\medskip
+{\noindent\sffamily\bfseries\large\color{pine}要修改的内容在哪个文件\par}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{17em}L{12em}Y@{}}
+\toprule 修改内容 & 文件 & 说明\\\midrule
+学位、电子稿、盲审稿、印刷稿 & \file{main.tex} & \secref{sec:entrykeys}\\
+题名、专业、关键词、文献样式 & \file{setup.tex} & \secref{sec:infokeys}\\
+姓名、学号、院系、导师、日期 & \file{private/identity.tex} & \secref{sec:identity}\\
+中英文摘要、章节顺序、致谢 & \file{content.tex} & \secref{sec:abstract}\\
+各章正文 & \file{chapters/} & \secref{sec:sections}\\
+参考文献 & \file{references.bib} & \chapref{ch:references}\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\medskip
+{\noindent\sffamily\bfseries\large\color{pine}常见任务\par}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{17em}Y@{}}
+\toprule 我想 & 做法\\\midrule
+第一次使用模板 & 按\chapref{ch:quickstart}完成一次修改\\
+把示例换成自己的论文 & 按\secref{sec:replace}清理示例文件\\
+让论文题名在指定位置换行 & 在题名中写入 \cs{\textbackslash}，见\secref{sec:title}\\
+增加第二位导师 & 用英文逗号分隔，见\secref{sec:identity}\\
+显示或取消插图目录、表格目录 & 删去或加上行首的百分号，见\secref{sec:toc}\\
+修改目录显示的层级 & 设置 \key{tocdepth}，见\secref{sec:toc}\\
+调整图片大小 & 修改 \key{width}，见\secref{sec:figures}\\
+引用文献时注明页码 & \cmd{\cite[23]{引用键}}，见\secref{sec:cite}\\
+引用论文中某个图表所在的页 & \cmd{\pageref{标签}}，见\secref{sec:crossref}\\
+更换参考文献标准 & 修改 \key{style}，见\secref{sec:bibstyle}\\
+取消双面排版的空白页 & 见\secref{sec:blank}\\
+用签字扫描件替换前五页 & 见\secref{sec:signed}\\
+处理编译错误 & 见\appref{app:trouble}\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\clearpage\markboth{}{}

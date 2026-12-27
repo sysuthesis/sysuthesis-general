@@ -34,7 +34,7 @@
 \usepackage[ruled]{algorithm2e}
 \SetAlgorithmName{算法}{算法}{算法目录}
 \usepackage[backend=biber,style=gb7714-2025]{biblatex}
-\addbibresource{references.bib}
+\addbibresource{workbook-references.bib}
 % Each example entry is printed once, after its type. Numbers follow citation order.
 \BiblatexSplitbibDefernumbersWarningOff
 \DeclareBibliographyCategory{demo}
@@ -173,6 +173,12 @@
 \newtcblisting{latexblock}{manualcode=TeX,listing options={style=latexcode}}
 \newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
 \newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
+\newtcblisting{logblock}{manualcode=日志,listing options={style=source}}
+% No optional argument here: scanning for it would swallow a leading command.
+\newtcblisting{wrongblock}{manualcode=错误,listing options={style=latexcode}}
+\newtcblisting{rightblock}{manualcode=正确,listing options={style=latexcode}}
+\newtcblisting{wrongbib}{manualcode=错误,listing options={style=bibcode}}
+\newtcblisting{rightbib}{manualcode=正确,listing options={style=bibcode}}
 \newcommand{\notebox}[2]{\begin{tcolorbox}[colback=codepaper,colframe=codepaper,boxrule=0pt,
   borderline west={2pt}{0pt}{pine},arc=1pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
   before skip=8pt,after skip=9pt]\raggedright{\sffamily\bfseries\color{pine}#1}\quad #2\end{tcolorbox}}
@@ -200,7 +206,7 @@
     \vspace{3pt}{\footnotesize #5\par}%
   \end{minipage}}
 \newenvironment{pageresult}[1][14]
-  {\Needspace{#1\baselineskip}\begin{printresult}\noindent}
+  {\Needspace{#1\baselineskip}\begin{printresult}\noindent\ignorespaces}
   {\end{printresult}}
 \newcommand{\chartsample}[2]{%
   \begin{minipage}[t]{.47\linewidth}\centering\vspace{0pt}%
@@ -236,6 +242,7 @@
 \begin{document}
 \frontmatter
 \input{manual/cover}
+\input{manual/quickref}
 \tableofcontents
 \mainmatter
 \manualpart{第一部分\texorpdfstring{\quad}{ }快速开始}

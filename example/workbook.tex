@@ -5,6 +5,8 @@
 \def\OutputMode{blind}
 \input{setup}
 \input{charts/style}
+% 练习册使用自己的文献库，与论文的 references.bib 互不影响。
+\sysusetup[bib]{resource=workbook-references.bib}
 \sysusetup[info]{title={论文排版练习册},keywords={排版,图表,引用}}
 \usepackage{subcaption,longtable,multirow,float,listings,keytheorems}
 \usepackage[ruled]{algorithm2e}
@@ -33,7 +35,7 @@
 \newcommand{\biblines}[1]{
   \int_zero:N \l_workbook_bib_line_int
   \def\bibfirst{0}
-  \ior_open:Nn \l_workbook_bib_stream {references.bib}
+  \ior_open:Nn \l_workbook_bib_stream {workbook-references.bib}
   \ior_str_map_inline:Nn \l_workbook_bib_stream {
     \int_incr:N \l_workbook_bib_line_int
     \str_if_in:nnT {##1} {#1,}
@@ -52,7 +54,7 @@
   % A heading already reserves room for its first entry.
   \csname if@nobreak\endcsname\else\Needspace{\dimexpr\numexpr\biblast-\bibfirst+4\relax\baselineskip}\fi
   \noindent\textbf{#2}\cite{#1}\quad #3\par\nobreak
-  \lstinputlisting[style=source,firstline=\bibfirst,lastline=\biblast]{references.bib}}
+  \lstinputlisting[style=source,firstline=\bibfirst,lastline=\biblast]{workbook-references.bib}}
 \begin{document}
 \frontmatter
 \tableofcontents
@@ -245,7 +247,7 @@ print(f"{by_room:.2%}", f"{by_seat:.2%}")
 \chapter{常用文献类型}
 本章条目的引用键以 \texttt{demo} 开头，作者、题名、编号和网址均为虚构示例，仅用于对照文末排印效果。正式写作时请换成实际查阅的文献。
 
-各字段的含义见使用手册第 6 章。条目源码取自 \texttt{references.bib}，方括号中的编号对应文末的参考文献。
+各字段的含义见使用手册第 6 章。条目源码取自 \texttt{workbook-references.bib}，方括号中的编号对应文末的参考文献。
 
 \Needspace{18\baselineskip}
 \section{图书与文集}

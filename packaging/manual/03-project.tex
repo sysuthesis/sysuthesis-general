@@ -11,9 +11,10 @@ content.tex             摘要、目录、正文、附录与致谢
 chapters/               分章文件、符号表和缩略语表
 charts/                 图表源码和共用样式
 figures/                自己的图片（自建）
-references.bib          文献数据库
+references.bib          论文的文献库
 workbook.tex            练习册正文
 workbook-preamble.tex   练习册导言区
+workbook-references.bib 练习册的文献库，论文不使用
 \end{treeblock}
 文档类 \file{sysuthesis.cls}、扩展宏包 \file{sysuthesis-general.sty} 和文献样式文件通常不需要修改。
 
@@ -27,6 +28,64 @@ workbook-preamble.tex   练习册导言区
 \bottomrule
 \end{tabularx}
 \end{reftable}
+
+\section{从示例到自己的论文}\label{sec:replace}
+完成\chapref{ch:quickstart}的练习后，按以下步骤清理示例。开始前另存一份未修改的写作包，供排查错误时对照。
+\begin{enumerate}
+  \item 在 \file{chapters/} 中为每一章新建一个文件，例如 \file{introduction.tex}，首行写 \cmd{\chapter{绪论}}。
+  \item 用下面的骨架替换 \file{content.tex} 的全部内容，按自己的章节修改 \cs{input} 各行。
+\begin{latexblock}
+\ThesisFront
+\frontmatter
+\begin{abstract}
+中文摘要。
+\end{abstract}
+\begin{abstract*}
+English abstract.
+\end{abstract*}
+\tableofcontents
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/method}
+\input{chapters/conclusion}
+\appendix
+\ifBlind\else
+  \begin{acknowledgements}
+  致谢内容。
+  \end{acknowledgements}
+\fi
+\end{latexblock}
+  \item 编译成功后，删除下表列出的示例文件。
+  \item 清空 \file{references.bib} 中的示例条目，加入自己的文献。
+  \item 搜索示例残留，再检查全文。
+\end{enumerate}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{16.5em}Y@{}}
+\toprule 可以删除 & 条件\\\midrule
+\file{chapters/} 中的 \file{basics.tex}、\file{fieldwork.tex}、\file{weights.tex}、\file{bounds.tex} & \file{content.tex} 已不再引入它们。\file{basics.tex} 只用于练习册。\\
+\file{chapters/symbols.tex}、\file{abbreviations.tex} & 不需要符号说明表和缩略语表。\\
+\file{charts/} & 论文没有使用自带的图表。\\
+\file{workbook.tex}、\file{workbook-preamble.tex}、\file{workbook-references.bib} & 不再编译练习册。删除上面任何一项后，练习册都无法编译，请一并删除。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{16.5em}Y@{}}
+\toprule 必须保留 & 作用\\\midrule
+\cs{ThesisFront} & 输出封面、扉页和声明。\\
+\cs{frontmatter}、\cs{mainmatter} & 切换页码格式。\\
+\key{abstract}、\key{abstract*} & 输出摘要和关键词。\\
+\cs{appendix} & 输出参考文献。没有附录时也要保留。\\
+\cmd{\ifBlind\else ... \fi} & 防止致谢出现在盲审稿中。\\
+\file{main.tex}、\file{setup.tex}、\file{identity.tex}、\file{front-lists.tex}，以及 \file{.cls}、\file{.sty}、\file{.bbx}、\file{.cbx} 文件 & 编译所需的模板文件。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+在本机终端中，用下面的命令查找示例残留。没有输出表示没有找到。在线编辑器可使用项目搜索功能，逐个搜索这些词。
+\begin{shellblock}
+grep -rnE '示例|模拟|自习|Example|cochran' content.tex setup.tex references.bib chapters private
+\end{shellblock}
+正文本来就会用到“模拟”等词时，逐条判断即可。最后按\secref{sec:finalcheck}整理提交文件。
 
 \section{编译流程}\label{sec:build}
 \cmd{latexmk} 依次运行 \XeLaTeX{}、Biber 和 \XeLaTeX{}，在编号和目录稳定后停止。Biber 读取 \file{references.bib}，生成文献表 \file{main.bbl}。

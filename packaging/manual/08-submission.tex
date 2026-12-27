@@ -46,6 +46,15 @@ pdfinfo main.pdf
 
 第 1 至 5 页来自扫描件，第 6 页及以后由模板生成。图中为未签字的硕士样张，博士论文的页序相同。扫描件不是五页时，编译会报错。模板不检查签字是否齐全。涉及个人信息的扫描件，建议只在本机合并。
 
+\section{取消双面空白页}\label{sec:blank}
+本科电子稿和所有盲审稿都是单面排版，没有空白页。研究生电子稿和所有印刷稿按双面排版，新的一章从奇数页开始，前一章在奇数页结束时会补一张空白页。研究生规范要求这种页序，印刷稿不要改动。
+
+学院明确要求单面的研究生电子稿时，在 \file{main.tex} 的 \key{electronic} 分支中，将 \key{twoside} 改为 \key{oneside}。
+\begin{latexblock}
+{\PassOptionsToClass{oneside}{sysuthesis}}%
+\end{latexblock}
+改后的页序与签字扫描件不对应，不能再使用\secref{sec:signed}的方法。
+
 \section{提交前检查}\label{sec:finalcheck}
 \begin{reftable}
 \begin{tabularx}{\linewidth}{@{}L{5em}Y@{}}
@@ -57,6 +66,17 @@ pdfinfo main.pdf
 电子稿 & 题名、学位、日期和导师与提交系统一致，签字页顺序正确。\\
 印刷稿 & 按 A4 实际大小、长边翻转试打。检查装订边、章首页和空白页。\\
 存档 & 保存源文件、图片、文献库和最终 PDF。含签字的文件单独加密保存。\\
+\bottomrule
+\end{tabularx}
+\end{reftable}
+提交和存档时，按下表整理文件。
+\begin{reftable}
+\begin{tabularx}{\linewidth}{@{}L{9em}Y@{}}
+\toprule 用途 & 文件\\\midrule
+盲审 & 只提交盲审稿 PDF，文件名按学院要求填写。不要提交源码。\\
+电子版归档 & 电子稿 PDF 和学校要求的附件。\\
+印刷 & 印刷稿 PDF，不要使用缩放打印。\\
+自己存档 & 整个项目文件夹、各版 PDF 和签字扫描件。\\
 \bottomrule
 \end{tabularx}
 \end{reftable}

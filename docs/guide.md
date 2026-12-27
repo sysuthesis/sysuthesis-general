@@ -393,7 +393,7 @@ valid = total > 0
 }
 ```
 
-手册第 6 章比较三种文献样式，练习册第 7 章按类型列出 `.bib` 源码与文末结果。[示例库](../example/references.bib)里以 `demo` 开头的 20 条记录均为虚构练习材料。可在练习册试写 `\cite{demopaper,demoenglish}`，对照文末编号。正式写作请换成实际查阅的文献，避免用 `\nocite{*}` 把所有示例列入文献表。
+手册第 6 章比较三种文献样式，练习册第 7 章按类型列出 `.bib` 源码与文末结果。[练习文献库](../example/workbook-references.bib)里以 `demo` 开头的 20 条记录均为虚构练习材料。可在练习册试写 `\cite{demopaper,demoenglish}`，对照文末编号。正式写作请换成实际查阅的文献，避免用 `\nocite{*}` 把所有示例列入文献表。
 
 - 一般引用用 `\cite{cochran}`，括号引用用 `\parencite{cochran}`，需要作者融入句子时用 `\textcite{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
 - BibTeX 作者之间用 `and`，英文姓名可按 `Family, Given` 填写。题名中要保留大小写的缩写用大括号保护，如 `{GIS}`。

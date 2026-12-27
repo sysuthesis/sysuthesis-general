@@ -14,13 +14,16 @@
   secret-level = {公开}, thesis-code = {00000000}
 }
 \end{latexblock}
-\begin{pageresult}[16]
-\samplepage{.31}{bachelor}{1}{本科封面}\hfill
-\samplepage{.31}{master}{1}{硕士封面}\hfill
-\samplepage{.31}{doctor}{1}{博士封面}\par\medskip\noindent
-\samplepage{.31}{bachelor}{2}{本科扉页}\hfill
-\samplepage{.31}{master}{3}{硕士扉页}\hfill
-\samplepage{.31}{doctor}{3}{博士扉页}
+\begin{pageresult}[20]
+\samplepage[18 165 18 70]{.47}{bachelor}{1}{本科封面}\hfill
+\samplepage[18 165 18 70]{.47}{bachelor}{2}{本科扉页}
+\end{pageresult}
+\begin{pageresult}[34]
+\centering
+\samplepage[80 70 80 60]{.4}{master}{1}{硕士封面}\qquad
+\samplepage[80 70 80 60]{.4}{master}{3}{硕士扉页}\par\medskip
+\samplepage[80 70 80 60]{.4}{doctor}{1}{博士封面}\qquad
+\samplepage[80 70 80 60]{.4}{doctor}{3}{博士扉页}
 \end{pageresult}
 多位导师之间用英文逗号分隔，中英文次序保持一致。一行放不下时，模板按导师换行。
 
@@ -47,16 +50,21 @@ title = {高校自习空间利用效率\\及资源配置优化研究},
 English abstract.
 \end{abstract*}
 \end{latexblock}
+\begin{pageresult}[12]
+\samplepage[80 580 80 36]{.48}{bachelor}{4}{本科中文摘要}\hfill
+\samplepage[80 580 80 36]{.48}{bachelor}{5}{本科英文摘要}
+\end{pageresult}
+\begin{pageresult}[17]
+\samplepage[80 415 80 36]{.48}{master}{7}{硕士中文摘要}\hfill
+\samplepage[80 415 80 36]{.48}{master}{9}{硕士英文摘要}
+\end{pageresult}
+\begin{pageresult}[17]
+\samplepage[80 415 80 36]{.48}{doctor}{7}{博士中文摘要}\hfill
+\samplepage[80 415 80 36]{.48}{doctor}{9}{博士英文摘要}
+\end{pageresult}
 \begin{pageresult}[13]
-\samplepage[75 385 75 36]{.31}{bachelor}{4}{本科中文摘要}\hfill
-\samplepage[75 385 75 36]{.31}{master}{7}{硕士中文摘要}\hfill
-\samplepage[75 385 75 36]{.31}{doctor}{7}{博士中文摘要}\par\medskip\noindent
-\samplepage[75 385 75 36]{.31}{bachelor}{5}{本科英文摘要}\hfill
-\samplepage[75 385 75 36]{.31}{master}{9}{硕士英文摘要}\hfill
-\samplepage[75 385 75 36]{.31}{doctor}{9}{博士英文摘要}\par\medskip\noindent
-\centering
-\samplepage[75 385 75 36]{.31}{blind}{1}{硕士盲审稿中文摘要}\qquad
-\samplepage[75 385 75 36]{.31}{blind}{2}{硕士盲审稿英文摘要}
+\samplepage[80 535 80 36]{.48}{blind}{1}{硕士盲审稿中文摘要}\hfill
+\samplepage[80 535 80 36]{.48}{blind}{2}{硕士盲审稿英文摘要}
 \end{pageresult}
 两组关键词都用英文逗号分隔，数量和次序保持一致。下面是六个关键词的设置及其在摘要中的效果。
 \begin{latexblock}
@@ -79,10 +87,9 @@ keywords* = {campus study spaces, seat occupancy,
 \listoftables
 \mainmatter
 \end{latexblock}
-\begin{pageresult}
-\samplepage[75 400 75 36]{.31}{bachelor}{6}{正文目录}\hfill
-\samplepage[75 400 75 36]{.31}{bachelor}{7}{插图目录}\hfill
-\samplepage[75 400 75 36]{.31}{bachelor}{8}{表格目录}
+\begin{pageresult}[7]
+\samplepage[75 675 75 36]{.48}{bachelor}{7}{插图目录}\hfill
+\samplepage[75 675 75 36]{.48}{bachelor}{8}{表格目录}
 \end{pageresult}
 只有带 \cs{caption} 的图和表才会进入目录。题名较长时，可以在方括号中另写目录用的短题名。
 \begin{latexblock}

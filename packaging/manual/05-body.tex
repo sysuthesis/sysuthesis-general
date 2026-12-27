@@ -28,9 +28,9 @@
 \subsubsection{开放时段}
 \end{latexblock}
 \begin{pageresult}[13]
-\samplepage[75 562 75 75]{.31}{bachelor}{10}{本科}\hfill
-\samplepage[75 491 75 75]{.31}{master}{19}{硕士}\hfill
-\samplepage[75 491 75 75]{.31}{doctor}{19}{博士，与硕士相同}
+\samplepage[75 562 75 75]{.48}{bachelor}{10}{本科}\hfill
+\samplepage[75 491 75 75]{.48}{master}{19}{硕士}\par\medskip\noindent
+\centering\samplepage[75 491 75 75]{.48}{doctor}{19}{博士，与硕士相同}
 \end{pageresult}
 本科论文的四级标题全部编号。研究生论文只为前三级编号，\cs{subsubsection} 不显示编号。
 
@@ -95,6 +95,8 @@
 \end{latexblock}
 \showresult
 \file{example-image-a} 是 \TeX{} 发行版自带的测试图。使用时换成自己的文件。
+
+\key{width} 控制图片大小，高度按比例变化。\cmd{.22\linewidth} 表示正文宽度的 22\%，通栏图片常用 \cmd{.8\linewidth}。
 
 \key{htbp} 允许图片出现在当前位置、页顶、页底或单独一页。图片可能移到后面的页面，正文应使用图号引用，不写“下图”。
 

@@ -152,3 +152,20 @@ jobs:
             --title "SYSUThesis $TAG · 中山大学本硕博论文模板（通用版）" \
             --notes "${intro}"$'\n\n### 下载说明\n\n'"Overleaf 和 TeXPage 请导入 sysuthesis-online.zip，使用 XeLaTeX 编译 main.tex。sysuthesis-general.zip 为 CTAN 格式的独立发行包，尚未提交 CTAN。使用说明见 sysuthesis-manual.pdf。文献样式本科默认 GB/T 7714-2015，硕士和博士默认 GB/T 7714-2025，均可切换。sysuthesis-workbook.pdf 是排版练习册，含十二种可编辑图表，配套中文手册见源码 docs/guide.md。九份论文示例按学位（bachelor 本科、master 硕士、doctor 博士）和用途（blind 盲审、electronic 电子提交、print 双面印刷）命名。示例使用模拟数据，签名栏留空。请按学院当届通知核对格式与匿名要求。" \
             -- "$TAG" "${files[@]}"
+      - name: Verify the public download links
+        env:
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/$GH_REPO/releases"
+          links=$(cd build && printf "$base/download/$TAG/%s\n" *.pdf *.zip)
+          # The latest links in the docs only follow stable releases.
+          if [[ "$TAG" != *-* ]]; then
+            links+=$'\n'$(grep -ohE "$base/latest/download/[A-Za-z0-9._-]+" README.md docs/*.md | sort -u)
+          fi
+          while read -r link; do
+            curl -fsSIL --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "$link"
+            echo "OK $link"
+          done <<< "$links"

@@ -1,15 +1,24 @@
 \chapter{快速开始}\label{ch:quickstart}
-本章使用在线编辑器完成第一次编译，无需安装软件。在本机编译的方法见\appref{app:install}。
+本章使用在线编辑器，从导入示例开始，完成一次完整的论文修改，无需安装软件。在本机编译的方法见\appref{app:install}。每完成一步就编译一次，出错时便于找到原因。
 
 \section{导入并编译示例}\label{sec:import}
 \begin{enumerate}
   \item 从\href{https://github.com/sysuthesis/sysuthesis-general/releases}{发行页}下载 \file{sysuthesis-online.zip}，不要解压。
   \item 在 \href{https://www.overleaf.com/}{Overleaf} 或 \href{https://www.texpage.com/}{TeXPage} 中新建项目，上传整个 ZIP 文件。
   \item 在项目设置中，将主文件设为 \file{main.tex}，编译器设为 \XeLaTeX{}。
-  \item 编译。预览中应出现本科电子稿示例，目录和参考文献完整。
+  \item 打开 \file{main.tex}，在开头选择学位。本科填 \key{bachelor}，硕士填 \key{master}，博士填 \key{doctor}。用途保持 \key{electronic}，即电子稿。
+\begin{latexblock}
+\def\DegreeName{bachelor}
+\def\OutputMode{electronic}
+\end{latexblock}
+  \item 编译。预览中应出现所选学位的封面，目录和参考文献完整。
 \end{enumerate}
-
-先编译未经修改的示例，确认环境正常，再填写自己的内容。
+\begin{pageresult}[9]
+\samplepage[95 600 95 70]{.31}{bachelor}{1}{\key{bachelor}：本科封面}\hfill
+\samplepage[95 500 95 170]{.31}{master}{1}{\key{master}：硕士封面}\hfill
+\samplepage[95 500 95 170]{.31}{doctor}{1}{\key{doctor}：博士封面}
+\end{pageresult}
+先编译未经修改的示例，确认环境正常，再填写自己的内容。编译失败时，请查\appref{app:trouble}。
 
 \section{填写论文信息}\label{sec:fillinfo}
 \begin{enumerate}
@@ -24,39 +33,63 @@
 }
 \end{latexblock}
   \item 新建文件夹 \file{private}，将 \file{identity.tex} 复制到其中，在副本中填写姓名、学号、院系、导师和日期。
-  \item 打开 \file{content.tex}，替换摘要和正文。在 \file{references.bib} 中加入自己的文献。
+  \item 编译，检查封面和扉页。
 \end{enumerate}
-
-各字段的格式见\secref{sec:infokeys}。上述设置的排印效果如下。
-\begin{pageresult}[16]
-\samplepage{.31}{bachelor}{1}{封面：题名、专业}\hfill
-\samplepage{.31}{bachelor}{2}{扉页：中英文题名}\hfill
-\samplepage{.31}{title}{4}{摘要：关键词}
+\begin{pageresult}[20]
+\samplepage[18 165 18 70]{.47}{bachelor}{1}{封面：题名、姓名、专业、导师}\hfill
+\samplepage[18 165 18 70]{.47}{bachelor}{2}{扉页：中英文题名}
 \end{pageresult}
+各字段的格式见\secref{sec:infokeys}。封面仍显示“示例同学”时，检查 \file{private/identity.tex} 的位置和文件名。
 
-\section{切换学位与输出用途}\label{sec:switch}
-在 \file{main.tex} 开头修改两个值。下面是硕士盲审稿的设置。
+\section{修改摘要和第一章}\label{sec:firstedit}
+\begin{enumerate}
+  \item 打开 \file{content.tex}，在 \cmd{\begin{abstract}} 和 \cmd{\end{abstract}} 之间写入自己的中文摘要。
+  \item 在同一文件中找到 \cmd{\chapter{绪论}}，替换其后的第一段文字。
+  \item 编译，确认摘要和绪论已经更新。
+\end{enumerate}
+暂时保留其余示例内容。全部替换的步骤见\secref{sec:replace}。
+
+\section{添加一条参考文献}\label{sec:firstcite}
+\begin{enumerate}
+  \item 打开 \file{references.bib}，在末尾加入一条文献。
+\begin{bibblock}
+@article{demopaper,
+  author = {陈示例 and 李示例},
+  title = {自习室座位利用率的时段差异},
+  journaltitle = {示例研究},
+  year = {2025}, volume = {8}, number = {2}, pages = {15--23}
+}
+\end{bibblock}
+  \item 在绪论中用引用键 \key{demopaper} 引用它。
+\begin{latexblock}
+抽样方法见教材\cite{cochran}，时段差异见期刊论文\cite{demopaper}。
+\end{latexblock}
+  \item 编译。正文出现编号，文末自动列出这两条文献。
+\end{enumerate}
+\begin{pageresult}[8]
+\includegraphics[width=\linewidth]{manual/citation-2015.pdf}
+\end{pageresult}
+图中为本科默认的 2015 版样式。只有正文引用过的文献才会列出。其他文献类型见\secref{sec:bibfields}。
+
+\section{生成盲审稿并比较}\label{sec:switch}
+先将当前的 PDF 另存，再把 \file{main.tex} 中的用途改为 \key{blind}，重新编译。
 \begin{latexblock}
 \def\DegreeName{master}
 \def\OutputMode{blind}
 \end{latexblock}
-\begin{pageresult}[13]
-\samplepage{.23}{bachelor}{1}{本科电子稿}\hfill
-\samplepage{.23}{master}{1}{硕士电子稿}\hfill
-\samplepage{.23}{doctor}{1}{博士电子稿}\hfill
-\samplepage{.23}{blind}{1}{硕士盲审稿}
+\begin{pageresult}[14]
+\samplepage[60 430 60 36]{.47}{master}{1}{硕士电子稿第 1 页（上半页）：封面}\hfill
+\samplepage[60 430 60 36]{.47}{blind}{1}{硕士盲审稿第 1 页（上半页）：摘要}
 \end{pageresult}
-可用的值见\secref{sec:entrykeys}。每次编译都会更新同一个 PDF。需要保留多个版本时，请在切换前将 PDF 另存。
+盲审稿不显示姓名、学号和导师，这是正常现象。继续写作时，把用途改回 \key{electronic}。准备印刷时改为 \key{print}。
 
 \section{检查结果}\label{sec:firstcheck}
 \begin{reftable}
-\begin{tabularx}{\linewidth}{@{}L{12em}Y@{}}
+\begin{tabularx}{\linewidth}{@{}L{8em}Y@{}}
 \toprule 检查项 & 正常结果\\\midrule
-题名与身份 & 电子稿的封面显示自己的信息。若仍为“示例同学”，检查 \file{private/identity.tex} 的位置和文件名。\\
+题名与身份 & 电子稿的封面显示自己的信息，盲审稿中没有身份信息。\\
 目录与引用 & 没有问号，点击后能跳转到对应位置。\\
-编译日志 & 搜索 \key{SYSUThesis:}，可以看到当前学位、用途和身份文件来源。\\
-盲审稿 & 没有封面和身份信息，日志显示 \key{identity skipped (anonymous)}。\\
+编译日志 & 搜索 \key{SYSUThesis:}，可以看到当前学位、用途和身份文件来源。盲审稿显示 \key{identity skipped (anonymous)}。\\
 \bottomrule
 \end{tabularx}
 \end{reftable}
-编译失败时，请查\appref{app:trouble}。

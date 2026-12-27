@@ -48,7 +48,7 @@ def install(tree, source):
 def check_manual(pdf):
     subprocess.run(["qpdf", "--check", pdf], check=True)
     doc = json.loads(subprocess.check_output(["qpdf", "--json", pdf]))
-    parts = doc["outlines"][2:]
+    parts = doc["outlines"][3:]  # after the cover, quick reference and contents
     require([len(p["kids"]) for p in parts] == [2, 6, 3, 5], "manual chapters")
     chapters = [c for p in parts for c in p["kids"]]
     entries = [t for c in chapters for t in (c, *c["kids"])]
@@ -97,7 +97,8 @@ def check_manual(pdf):
     body = {target for page in doc["pages"][first - 1:] for target in links(page) if target}
     require({"u:cite.0@cochran", "u:cite.0@lohr"} <= body, "manual citation links")
     # Every chapter and section, plus one entry for each part.
-    toc = {target for page in doc["pages"][1:first - 1] for target in links(page) if target}
+    toc_start = doc["outlines"][2]["destpageposfrom1"]
+    toc = {target for page in doc["pages"][toc_start - 1:first - 1] for target in links(page) if target}
     toc.discard("u:contents.0")
     subsections = sum(len(c["kids"]) for c in chapters)
     require(len(toc) == len(parts) + len(chapters) + subsections, "manual contents links")
@@ -134,7 +135,7 @@ def check_workbook(pdf):
         if name not in ("charts/gallery.tex", "charts/style.tex"):
             require(f"绘图源码为{name}" in joined, f"workbook chart source {name}")
     # The source of all 20 entries is listed next to a citation of the entry.
-    keys = re.findall(r"@\w+\{(demo\w+),", (ROOT / "example/references.bib").read_text())
+    keys = re.findall(r"@\w+\{(demo\w+),", (ROOT / "example/workbook-references.bib").read_text())
     require(len(keys) == 20, "reference example count")
     for key in keys:
         require(re.search(r"@\w+\{" + key + ",", joined), f"workbook reference source {key}")
@@ -222,6 +223,23 @@ def long_fields(project):
 """)
 
 
+def own_thesis(project):
+    """Follow the manual: remove the example files and start from its skeleton."""
+    source = (ROOT / "packaging/manual/03-project.tex").read_text()
+    section = source.split(r"\label{sec:replace}", 1)[1]
+    skeleton = section.split(r"\begin{latexblock}", 1)[1].split(r"\end{latexblock}", 1)[0]
+    shutil.rmtree(project / "chapters")
+    shutil.rmtree(project / "charts")
+    for name in ("workbook.tex", "workbook-preamble.tex", "workbook-references.bib"):
+        (project / name).unlink()
+    (project / "chapters").mkdir()
+    for name in re.findall(r"\\input\{(chapters/\w+)\}", skeleton):
+        (project / (name + ".tex")).write_text("\\chapter{新章}\n正文\\cite{mybook}。\n")
+    (project / "references.bib").write_text(
+        "@book{mybook, author={甲}, title={书名}, publisher={出版社}, location={广州}, year={2026}}\n")
+    (project / "content.tex").write_text(skeleton)
+
+
 def check_long_fields(pdf, degree, reference):
     def pages(path):
         return subprocess.check_output(["pdftotext", "-layout", path, "-"]).decode().rstrip("\f").split("\f")
@@ -270,6 +288,11 @@ def test(channel, source, jobs):
                 text = setup.read_text()
                 require(text.count("style=gb7714-2025}") == 1, "graduate style setting")
                 setup.write_text(text.replace("style=gb7714-2025}", f"style={variant}}}"))
+            if mode in ("workbook", "guide"):
+                # The workbook must not depend on the reader's own bibliography.
+                (copy / "references.bib").write_text("% my own references\n")
+            if variant == "own-thesis":
+                own_thesis(copy)
             if variant.startswith("long-"):
                 long_fields(copy)
             if variant == "lists":
@@ -313,6 +336,10 @@ def test(channel, source, jobs):
             require(term in "".join(pages[i].split()), f"lists: {term}")
         require("space planning" in pages[1] and "示例同学" not in "".join(pages),
                 "English phrase split or identity leak")
+        own = compile_one(("master", "electronic"), "own-thesis")
+        text = subprocess.check_output(["pdftotext", own, "-"]).decode()
+        require("书名" in text and "致谢内容" in text and "??" not in text and "自习室" not in text.split("目录", 1)[1],
+                "thesis built from the manual's skeleton")
         text = check_workbook(output / "sysuthesis-workbook.pdf")
         if channel == "online":
             legacy = compile_one(("bachelor", "guide"), "legacy-workbook")
@@ -329,7 +356,7 @@ def test(channel, source, jobs):
             text = "".join(subprocess.check_output(["pdftotext", result, "-"]).decode().split())
             require("cochran" in text.lower() and "1977" in text and "??" not in text, style)
             require(("[1]COCHRAN" in text) == (style == "gb7714-2015"), style + " citation mode")
-        print(channel, "OK: nine PDFs, workbook, mock scan, two alternative styles", flush=True)
+        print(channel, "OK: nine PDFs, workbook, mock scan, own thesis, two alternative styles", flush=True)
 
 
 if __name__ == "__main__":

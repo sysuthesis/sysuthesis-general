@@ -25,10 +25,22 @@ jobs:
         run: |
           python3 tests/check.py
           ./tests/front.sh
+      - name: Compile the separate typesetting guide
+        run: ./build-docker guide
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: thesis-pdfs
-          path: build/*.pdf
+          path: |
+            build/bachelor-*.pdf
+            build/master-*.pdf
+            build/doctor-*.pdf
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: typesetting-guide
+          path: build/guide.pdf
           if-no-files-found: error
           retention-days: 7
           overwrite: true

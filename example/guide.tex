@@ -1,0 +1,140 @@
+% 独立练习册，不会进入九份学位论文示例。复制某个环境时一并复制所需宏包。
+\documentclass[oneside,anonymous]{sysuthesis}
+\sysusetup[option]{type=master}
+\def\DegreeName{master}
+\def\OutputMode{blind}
+\input{setup}
+\sysusetup[info]{title={论文排版练习册},keywords={排版,图表,引用}}
+\usepackage{subcaption,longtable,listings,keytheorems}
+\usepackage[ruled]{algorithm2e}
+\begin{document}
+\frontmatter
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+\chapter{研究设计}\label{ch:design}
+\section{观测单位}
+每隔一小时记录一次占用座位数。\footnote{示例均为模拟数据。}
+抽样单位的选择会影响统计量的解释\cite{cochran}。
+\begin{enumerate}
+  \item 记录时点、可用座位数和已占座位数。
+  \item 剔除可用座位数为零的记录，保留原因。
+\end{enumerate}
+\subsection{利用率与均值}
+\begin{definition}
+时点 $t$ 的座位利用率是占用数 $n_t$ 与可用数 $N_t$ 之比。
+\end{definition}
+\begin{equation}\label{eq:mean}
+  \begin{aligned}
+    r_t &= n_t/N_t, \qquad N_t > 0,\\
+    \bar r &= \frac{1}{T}\sum_{t=1}^{T} r_t .
+  \end{aligned}
+\end{equation}
+\begin{theorem}\label{thm:range}
+当 $T\ge 1$ 且每次观测都满足 $0\le n_t\le N_t$ 时，$0\le\bar r\le1$。
+\end{theorem}
+\begin{proof}
+由定义可知 $0\le r_t\le 1$，逐项相加并除以 $T$ 即得结论。
+\end{proof}
+用式~\eqref{eq:mean} 计算平均值，再用定理~\ref{thm:range} 检查取值范围。
+
+\chapter{图表与引用}
+\section{并排比较}
+第~\ref{ch:design}~章定义了观测指标。图~\ref{fig:rooms} 中两个色块的全宽均代表 100\%。
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{.45\linewidth}
+    \centering
+    \textcolor{sysugreen}{\rule{.4\linewidth}{5mm}}\rule{.6\linewidth}{.3pt}
+    \caption{上午，40\%}\label{fig:am}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{.45\linewidth}
+    \centering
+    \textcolor{sysugreen}{\rule{.9\linewidth}{5mm}}\rule{.1\linewidth}{.3pt}
+    \caption{晚间，90\%}\label{fig:pm}
+  \end{subfigure}
+  \caption{不同时段的座位利用率}\label{fig:rooms}
+\end{figure}
+
+\section{三线表与跨页表}
+表~\ref{tab:sample} 列出两次观测。表~\ref{tab:log} 展示跨页续表格式。
+\begin{table}[htbp]
+  \centering
+  \caption{单日观测记录}\label{tab:sample}
+  \begin{tabular}{lrr}
+    \toprule
+    时点 & 占用数 & 利用率 \\
+    \midrule
+    09:00 & 32 & 40\% \\
+    19:00 & 72 & 90\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{longtable}{crr}
+  \caption{每日早间观测记录}\label{tab:log}\\
+  \toprule 日期（日） & 可用数 & 占用数 \\ \midrule
+  \endfirsthead
+  \multicolumn{3}{r}{续表~\thetable}\\
+  \toprule 日期（日） & 可用数 & 占用数 \\ \midrule
+  \endhead
+  \midrule\multicolumn{3}{r}{接下页}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  1 & 80 & 31 \\
+  2 & 80 & 32 \\
+  3 & 80 & 33 \\
+  4 & 80 & 34 \\
+  5 & 80 & 35 \\
+  6 & 80 & 36 \\
+  7 & 80 & 30 \\
+  8 & 80 & 31 \\
+  9 & 80 & 32 \\
+  10 & 80 & 33 \\
+  11 & 80 & 34 \\
+  12 & 80 & 35 \\
+  13 & 80 & 36 \\
+  14 & 80 & 30 \\
+  15 & 80 & 31 \\
+  16 & 80 & 32 \\
+  17 & 80 & 33 \\
+  18 & 80 & 34 \\
+  19 & 80 & 35 \\
+  20 & 80 & 36 \\
+  21 & 80 & 30 \\
+  22 & 80 & 31 \\
+  23 & 80 & 32 \\
+  24 & 80 & 33 \\
+  25 & 80 & 34 \\
+  26 & 80 & 35 \\
+  27 & 80 & 36 \\
+  28 & 80 & 30 \\
+  29 & 80 & 31 \\
+  30 & 80 & 32 \\
+  31 & 80 & 33 \\
+\end{longtable}
+
+\chapter{算法与代码}
+算法~\ref{alg:rate} 先检查分母再计算比例。
+\begin{algorithm}[htbp]
+  \caption{计算单次利用率}\label{alg:rate}
+  \KwIn{占用数 $n$，可用数 $N$}
+  \KwOut{利用率或无效标记}
+  \If{$N\le0$ 或 $n<0$ 或 $n>N$}{\Return 无效\;}
+  \Return $n/N$\;
+\end{algorithm}
+\begin{lstlisting}[language=Python,basicstyle=\small\ttfamily,
+  breaklines=true,frame=single,showstringspaces=false]
+def occupancy(n, total):
+    if total <= 0 or not 0 <= n <= total:
+        return None
+    return n / total
+\end{lstlisting}
+\appendix
+\chapter{字段定义}\label{app:fields}
+\begin{description}
+  \item[可用数] 观测时可以正常使用的座位总数。
+  \item[占用数] 观测时正在使用的座位总数。
+\end{description}
+\end{document}

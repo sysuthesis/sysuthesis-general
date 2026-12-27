@@ -1,0 +1,242 @@
+# SYSUThesis 论文写作与排版手册
+
+第一次使用请从第一节开始。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
+
+[第一次编译](#第一次编译) · [填写封面和摘要](#填写封面和摘要) · [分章与目录](#分章与目录) · [插图和表格](#插图和表格) · [公式与定理](#公式与定理) · [算法与代码](#算法与代码) · [文献与脚注](#文献与脚注) · [附录与致谢](#附录与致谢) · [盲审与定稿](#盲审与定稿) · [排错](#排错)
+
+## 第一次编译
+
+安装并启动 Docker，确认 `docker version` 同时显示客户端和服务端版本。macOS、Linux 用终端，Windows 可在已接通 Docker 的 WSL 中运行。下载 ZIP 并解压，或按下列命令克隆。已解压的用户从包含 `build-docker` 的目录运行最后两行即可。
+
+```sh
+git clone https://github.com/sysuthesis/thesis.git
+cd thesis
+./build-docker master electronic
+./build-docker guide
+```
+
+第一份成品是 `build/master-electronic.pdf`。第二份是 `build/guide.pdf`，可对照[排版练习册源码](../example/guide.tex)学习。练习册省略封面和摘要，专门展示正文排版。无需把它整体插入论文。
+
+| 练习册印刷页码 | 可复制的场景 | 额外宏包 |
+| --- | --- | --- |
+| I–III | 目录、插图目录、表格目录 | 无 |
+| 1 | 脚注、列表、定义、带编号的多行公式、定理与证明 | 定理示例用 `keytheorems` |
+| 2–3 | 并排子图、三线表、重复表头和续表 | `subcaption`、`longtable` |
+| 4 | 算法伪代码、Python 源码 | `algorithm2e`、`listings` |
+| 5–6 | 文献、附录和字段释义 | 无 |
+
+**选择入口。** 第一个参数是 `bachelor`（本科）、`master`（硕士）或 `doctor`（博士），第二个是 `blind`、`electronic` 或 `print`。只写学位会依次生成三个版本。完全省略参数生成九份论文，练习册单独编译。第一次拉取镜像较慢，后续可复用本地镜像。
+
+**日常写作。** 在 VS Code 打开整个文件夹，用内置终端执行命令，点击 `build/` 下相应 PDF 预览。若安装了 LaTeX Workshop，可用其 PDF 查看器。编译仍用本仓库脚本，单独编译 `content.tex` 缺少文档类。控制台最后应出现 `missing=0 unresolved=0` 和 `Written:`。失败时上一次的 PDF 仍可能存在。
+
+## 填写封面和摘要
+
+| 文件 | 修改内容 | 盲审是否读取 |
+| --- | --- | --- |
+| [setup.tex](../example/setup.tex) | 只改开头的信息字段及按需增加宏包 | 是 |
+| [identity.tex](../example/identity.tex) | 复制到 `example/private/identity.tex`，在副本里改个人信息 | 否 |
+| [content.tex](../example/content.tex) | 双语摘要、目录、正文、附录、致谢 | 是，身份相关段落要加条件 |
+| [references.bib](../example/references.bib) | 文献数据库 | 是，检查自引与作者信息 |
+
+```sh
+mkdir -p example/private
+cp -n example/identity.tex example/private/identity.tex
+```
+
+保留已有副本。检查姓名中英文、院系、导师职称、学号和日期，日期格式为 `2026/06/01`。研究生填入密级和论文编号。学号保留前导零。双导师可写成 `supervisors = {第一导师~教授, 第二导师~副教授}`，英文也按相同次序填写。字段之间用英文逗号，姓名与职称间的 `~` 防止断行。
+
+在 `setup.tex` 的现有 `\sysusetup[info]` 中替换对应字段，不要再复制一套文档入口。
+
+```tex
+title = {校园空间利用率与高峰时段分析},
+title* = {Campus Space Use and Peak Hours},
+major = {统计学}, major* = {Statistics},
+keywords = {自习空间, 利用率, 分时观测},
+keywords* = {study spaces, occupancy, time sampling}
+```
+
+标题过长先精简，必要时用 `\\` 指定换行，再检查封面、扉页、摘要页与 PDF 属性。修改中文和英文摘要时保留两个环境，关键词从配置自动读取。研究生摘要页会根据模式调整信息栏。
+
+```tex
+\begin{abstract}
+说明研究问题、数据、方法、主要结果与适用范围。
+\end{abstract}
+\begin{abstract*}
+State the question, method, main finding and limitations.
+\end{abstract*}
+```
+
+本科中文摘要宜 300–500 字，硕士和博士一般分别不超过 1,200 和 2,000 字。具体来源、字体替代及学院例外见[规范核对表](requirements.md)。模板不会自动截断过长内容。
+
+## 分章与目录
+
+短论文直接改 `content.tex`。长论文可创建 `example/chapters/`，将 `\mainmatter` 到 `\appendix` 之间的内容按章移到文件中，原位置改为
+
+```tex
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/method}
+\input{chapters/results}
+\input{chapters/conclusion}
+\appendix
+```
+
+例如 `example/chapters/method.tex` 可以这样开始。子文件不写 `\documentclass` 或 `\begin{document}`。
+
+```tex
+\chapter{研究方法}\label{ch:method}
+\section{观测设计}\label{sec:design}
+\subsection{样本选择}
+我们在三个时点记录座位数。
+
+第二段说明剔除条件。具体方法见第~\ref{sec:design}~节。
+```
+
+空一行分段，避免用多个 `\\` 垫空白。标题和编号由模板处理。`\chapter*` 不编号，也不会自动写入目录。需要图表目录时，在 `\tableofcontents` 后、`\mainmatter` 前加 `\listoffigures` 和 `\listoftables`。没有相应内容可不加。
+
+**路径和引用。** 编译工作目录是 `example/`，即使在子文件里也从这里写相对路径。章节、图、表、公式、附录分别用 `ch:`、`fig:`、`tab:`、`eq:`、`app:` 前缀，每个标签全篇唯一。引用页码用 `\pageref{ch:method}`。
+
+## 插图和表格
+
+将图片放到 `example/figures/`。图表优先使用矢量 PDF，照片用 JPG，截图用 PNG。文件名建议用小写字母和连字符。PDF 默认被 Git 忽略，若需共享图源请单独确认其内容和版本管理方式。
+
+```tex
+如图~\ref{fig:peak} 所示，晚间座位需求较高。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.85\linewidth,height=.55\textheight,
+                   keepaspectratio]{figures/peak.png}
+  \caption{三个时点的座位利用率}\label{fig:peak}
+\end{figure}
+```
+
+先准备 `peak.png`，也可用练习册的色条示例直接编译。`[htbp]` 允许图片在附近、页顶、页底或浮动页排列。图题放下方，表题放上方，`\label` 紧跟 `\caption`。并排图用两个宽度为 `.45\linewidth` 的 `subfigure`，中间放 `\hfill`。为每个子图和总图分别命名标签。
+
+```tex
+\begin{table}[htbp]
+  \centering
+  \caption{自习室观测结果}\label{tab:room}
+  \begin{tabular}{lrr}
+    \toprule
+    时点 & 已占座位数 & 利用率 \\
+    \midrule
+    09:00 & 32 & 40\% \\
+    19:00 & 72 & 90\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+```
+
+列格式 `lrr` 表示首列左对齐、后两列右对齐。长文本列可换成 `p{.45\linewidth}` 自动折行。跨页时在 `setup.tex` 增加 `\usepackage{longtable}`，按练习册复制整个 `longtable` 环境，直接放正文，外层不要套 `table`。`\endfirsthead` 前写首个表头，`\endhead` 前写续表标题和重复表头，`\endfoot` 前写转页提示，`\endlastfoot` 前写末页底线。只替换后面的数据行即可。
+
+## 公式与定理
+
+行内用 `$N>0$`。多行共用一个编号时，将 `aligned` 放在 `equation` 中。每行都需编号时改用 `align`，不要再嵌套 `equation`。
+
+```tex
+\begin{equation}\label{eq:average}
+  \begin{aligned}
+    r_t &= n_t / N_t, \\
+    \bar r &= \frac{1}{T}\sum_{t=1}^{T}r_t .
+  \end{aligned}
+\end{equation}
+由式~\eqref{eq:average} 可得平均利用率。
+```
+
+`&` 标记对齐位置，`\eqref` 自动添加括号。文档类已加载 `amsmath`。需要定理时，在 `setup.tex` 加 `\usepackage{keytheorems}`，模板会定义 `definition`、`theorem`、`lemma` 等环境。不要同时加载 `thmtools`。
+
+```tex
+\begin{theorem}\label{thm:bound}
+若每个利用率均在 $[0,1]$ 内，则其算术平均值也在该区间内。
+\end{theorem}
+\begin{proof}
+对各项的上下界分别求和，再除以正的样本数即可。
+\end{proof}
+```
+
+## 算法与代码
+
+在 `setup.tex` 加 `\usepackage[ruled]{algorithm2e}` 和 `\usepackage{listings}`。伪代码在算法环境中用 `\;` 结束语句。程序片段直接放入 `lstlisting`，无需执行程序。
+
+```tex
+\begin{algorithm}[htbp]
+  \caption{检查可用座位数}\label{alg:check}
+  \KwIn{可用数 $N$}
+  \If{$N\le0$}{\Return 无效\;}
+  \Return 有效\;
+\end{algorithm}
+
+\begin{lstlisting}[language=Python,breaklines=true]
+valid = total > 0
+\end{lstlisting}
+```
+
+较长源码可放在 `example/code/rate.py`，用 `\lstinputlisting[language=Python]{code/rate.py}` 导入。Docker 关闭 shell escape，示例使用不依赖外部命令的排版方式。
+
+## 文献与脚注
+
+在 `references.bib` 追加文献条目。现有 `cochran` 是书籍示例。下面是期刊条目的填写框架，使用前替换为核实过的真实信息。
+
+```bibtex
+@article{survey2026,
+  author  = {作者甲 and 作者乙},
+  title   = {文章标题},
+  journal = {期刊全名},
+  year    = {2026},
+  volume  = {12},
+  number  = {3},
+  pages   = {21--36}
+}
+```
+
+- 上标引用用 `\cite{cochran}`，行内方括号引用用 `\citep{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
+- BibTeX 作者之间用 `and`，英文姓名可按 `Family, Given` 填写。题名中要保留大小写的缩写用大括号保护，如 `{GIS}`。
+- 补充解释用 `\footnote{这里说明调查口径。}`。脚注和文献引用用途不同。正文中的百分号、下划线、与号、井号分别写作 `\%`、`\_`、`\&`、`\#`。
+- 本项目自动运行 BibTeX，未引用的条目默认不列出。保留 `\appendix`，该命令触发参考文献输出。不要额外写一遍 `\bibliography`。
+
+## 附录与致谢
+
+`\appendix` 只写一次。之后每个 `\chapter` 自动按字母编号。正文用 `附录~\ref{app:survey}` 引用。没有附录时去掉附录章节，保留触发参考文献的命令。
+
+```tex
+\appendix
+\chapter{调查问卷}\label{app:survey}
+列出经匿名处理的问卷题目。
+\chapter{补充分析}
+列出稳健性检验。
+```
+
+让本科致谢、研究生后记保留在 `content.tex` 末尾已有的 `\ifBlind\else ... \fi` 内。含个人信息的成果清单可另存 `example/private/awards.tex`，仅在非盲审模式下读取。若学院要求匿名成果清单，另行制作符合要求的版本。
+
+## 盲审与定稿
+
+1. **送审前**运行 `./build-docker master blind`。从第一页检查摘要、目录、正文、参考文献与附录。搜中英文姓名、学号、单位、导师、项目号和邮箱，再查看页眉、PDF 属性、图中文字与文件名。模板无法识别正文中写入的身份信息。不要将源码目录交作盲审稿。
+2. **印刷前**运行 `./build-docker master print`。A4、实际大小、长边翻转。先试打前八页，核对装订边、奇数页起章、页码及封面是否由学院提供。不要批量删除空白背页。
+3. **本科电子稿**运行 `./build-docker bachelor electronic`。保留声明页，签名要求按学院当届通知执行。
+4. **硕博电子稿**先编译对应印刷版。将 A4 封面、空白页、已签扉页、空白页、已签声明合成五页 PDF，命名为 `example/private/master-front.pdf` 或 `example/private/doctor-front.pdf`。再运行 `./build-docker master electronic` 或 `./build-docker doctor electronic`。逐页比对前五页，确认第六页空白，第七页开始中文摘要。未提供扫描件时会使用未签名的排版页。若院系要求其他页序、封底或承诺书，需另行准备。
+5. **归档前**确认最终版可复制、未加密、字体已嵌入，核对题名与学校系统记录。安装 Poppler 后可用下列命令辅助检查。文字提取不能代替检查扫描图像。
+
+```sh
+pdfinfo build/master-electronic.pdf
+pdffonts build/master-electronic.pdf
+pdftotext -layout build/master-blind.pdf -
+```
+
+Git 忽略 `example/private/` 和 PDF，其他正文、图片、BibTeX 数据库可能被提交。建议在私人副本写作，公开仓库只保留模拟内容。打包 ZIP 时仍要手动排除私人文件。
+
+## 排错
+
+| 现象 | 先检查什么 |
+| --- | --- |
+| `Cannot connect to the Docker daemon` | 启动 Docker，检查 `docker version` 的服务端和当前上下文 |
+| `Permission denied` | 确认在项目根目录；ZIP 解压后可用 `sh build-docker master blind` |
+| 找不到 `sysuthesis.cls` | 用仓库脚本编译入口。脚本会在临时目录从 `sysuthesis.dtx` 提取类文件 |
+| 图片找不到 | 核对相对 `example/` 的路径和文件名大小写，避免链接到工程外的文件 |
+| `Missing character` | 查首个缺字提示，检查生僻字、特殊符号和字体，数学符号放入数学模式 |
+| `??` 或 `undefined citation` | 检查标签唯一性、引用键大小写、BibTeX 逗号与括号，以及 `\appendix` 是否保留 |
+| `Overfull` 或表格出界 | 缩短标题，调整图宽或改用定宽文本列，检查长网址与不可断开的字符串 |
+| `Expected exactly five front pages` | 检查对应学位的前置 PDF 是否恰好五页，并核对空白页位置 |
+| 修改后没有生效 | 核对入口、当前目录、输出时间和日志最后一行。失败后旧 PDF 仍可能存在 |
+| 自己的论文未通过 `tests/check.py` | 该脚本仅回归测试仓库原始示例，固定了页数、标题和模拟数据。个人论文按学院要求验收 |
+
+本手册参考了 [iRenier 示例](https://github.com/sysuthesis/sysuthesis-irenier/blob/33355eef48695353bb53d01e5909b542dabbcd54/test/sysuthesis-sample.tex)和 [DapengFeng 分章示例](https://github.com/sysuthesis/sysuthesis-dapengfeng/tree/aff88487a2b8a3e6df0434d805a973e8ea64e548/data)的场景组织。示例使用本仓库的命令与配置。

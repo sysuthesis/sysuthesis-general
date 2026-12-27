@@ -4,15 +4,23 @@ cd "$(dirname "$0")"
 image=${SYSU_TEX_IMAGE:-ghcr.io/sysuthesis/texlive:debian13}
 degrees=${1:-all}
 modes=${2:-all}
-usage() { echo 'Usage: ./build-docker [all|bachelor|master|doctor] [all|blind|electronic|print]' >&2; exit 2; }
+usage() { echo 'Usage: ./build-docker [all|bachelor|master|doctor|guide] [all|blind|electronic|print]' >&2; exit 2; }
 [ "$#" -le 2 ] || usage
+compile() {
+    docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+        --user "$(id -u):$(id -g)" -v "$PWD:/src:ro" -v "$PWD/build:/out" \
+        "$image" sysu-build --extract "example/$1.tex"
+}
+mkdir -p build
+if [ "$degrees" = guide ]; then
+    [ "$#" -eq 1 ] || usage
+    compile guide
+    exit 0
+fi
 case "$degrees" in all) degrees="bachelor master doctor";; bachelor|master|doctor) ;; *) usage;; esac
 case "$modes" in all) modes="blind electronic print";; blind|electronic|print) ;; *) usage;; esac
-mkdir -p build
 for degree in $degrees; do
     for mode in $modes; do
-        docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
-            --user "$(id -u):$(id -g)" -v "$PWD:/src:ro" -v "$PWD/build:/out" \
-            "$image" sysu-build --extract "example/$degree-$mode.tex"
+        compile "$degree-$mode"
     done
 done

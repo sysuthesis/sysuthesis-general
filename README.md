@@ -2,6 +2,15 @@
 
 一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 专用模板](https://github.com/sysuthesis/mbathesis)单独维护。
 
+**[中文使用手册](docs/guide.md)** · [排版练习册源码](example/guide.tex) · [下载九份论文样例](https://github.com/sysuthesis/thesis/releases/latest)
+
+| 我想做什么 | 阅读位置 |
+| --- | --- |
+| 填姓名、双导师、中英文摘要，拆分章节 | [封面和摘要](docs/guide.md#填写封面和摘要) · [分章与目录](docs/guide.md#分章与目录) |
+| 插图、三线表、跨页续表、自动编号 | [插图和表格](docs/guide.md#插图和表格) · [公式与定理](docs/guide.md#公式与定理) |
+| 排算法、贴代码、插入引用和脚注 | [算法与代码](docs/guide.md#算法与代码) · [文献与脚注](docs/guide.md#文献与脚注) |
+| 准备附录、匿名稿、签名页与印刷稿 | [附录与致谢](docs/guide.md#附录与致谢) · [盲审与定稿](docs/guide.md#盲审与定稿) · [排错](docs/guide.md#排错) |
+
 ## 快速开始
 
 安装并启动 Docker。首次运行需要联网拉取 [SYSUThesis TeX Live](https://github.com/sysuthesis/texlive)。在终端执行
@@ -12,7 +21,9 @@ cd thesis
 ./build-docker master blind
 ```
 
-打开 `build/master-blind.pdf`。脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、BibTeX 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
+打开 `build/master-blind.pdf`。想先学习排版，可另运行 `./build-docker guide`，对照 `build/guide.pdf` 和练习册源码查看效果。
+
+脚本从只读源码目录复制文件到临时目录，通过 XeLaTeX、BibTeX 和 latexmk 编译，容器内关闭网络与 shell escape。默认镜像为 `ghcr.io/sysuthesis/texlive:debian13`，可设置 `SYSU_TEX_IMAGE` 指向自行构建的同款镜像。编译失败时旧 PDF 可能仍在，请确认命令成功。
 
 | 学位 | 盲审版 | 电子提交版 | 双面印刷版 |
 | --- | --- | --- | --- |
@@ -54,7 +65,7 @@ python3 tests/check.py
 
 ## 自动验证与发布
 
-[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`，保存 7 天。
+[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），保存 7 天。练习册不进入 Release。
 
 只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 

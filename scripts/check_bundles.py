@@ -288,7 +288,7 @@ def test(channel, source, jobs):
                 text = setup.read_text()
                 require(text.count("style=gb7714-2025}") == 1, "graduate style setting")
                 setup.write_text(text.replace("style=gb7714-2025}", f"style={variant}}}"))
-            if mode in ("workbook", "guide"):
+            if mode == "workbook":
                 # The workbook must not depend on the reader's own bibliography.
                 (copy / "references.bib").write_text("% my own references\n")
             if variant == "own-thesis":
@@ -314,7 +314,7 @@ def test(channel, source, jobs):
             if front:
                 (copy / "private").mkdir()
                 shutil.copyfile(front, copy / "private/master-front.pdf")
-            if mode in ("blind", "workbook", "guide"):
+            if mode in ("blind", "workbook"):
                 (copy / "private").mkdir()
                 (copy / "private/identity.tex").write_text(r"\errmessage{Unexpected private input}")
             docker("sysu-build", "main.tex", "--output", name + ".pdf",
@@ -340,11 +340,7 @@ def test(channel, source, jobs):
         text = subprocess.check_output(["pdftotext", own, "-"]).decode()
         require("书名" in text and "致谢内容" in text and "??" not in text and "自习室" not in text.split("目录", 1)[1],
                 "thesis built from the manual's skeleton")
-        text = check_workbook(output / "sysuthesis-workbook.pdf")
-        if channel == "online":
-            legacy = compile_one(("bachelor", "guide"), "legacy-workbook")
-            require(subprocess.check_output(["pdftotext", "-layout", legacy, "-"]).decode() == text,
-                    "legacy guide mode differs from workbook")
+        check_workbook(output / "sysuthesis-workbook.pdf")
         front = work / "front.pdf"
         subprocess.run(["qpdf", output / "master-print.pdf", "--pages", ".", "3,2,1,4,5",
                         "--", front], check=True)

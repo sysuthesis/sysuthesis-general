@@ -28,7 +28,7 @@ In the folder containing main.tex, run the following command or select main.tex 
 latexmk -xelatex -no-shell-escape main.tex
 ```
 
-Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind, print or workbook. Workbook mode ignores the selected degree and also accepts the legacy value guide. Keep the relative folders intact. Edit setup.tex, content.tex, chapters/ and references.bib. Copy identity.tex to private/identity.tex before entering personal details. Review the text, figures and metadata manually before anonymous submission. Upload printed signature pages only to a trusted private project.
+Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind, print or workbook. Workbook mode ignores the selected degree. Keep the relative folders intact. Edit setup.tex, content.tex, chapters/ and references.bib. Copy identity.tex to private/identity.tex before entering personal details. Review the text, figures and metadata manually before anonymous submission. Upload printed signature pages only to a trusted private project.
 
 Dependencies include ctex, fontspec, unicode-math, etoolbox, booktabs, biblatex-gb7714-2015 (including 2025 styles or install the four 2025 files separately), listings, keytheorems, pdfpages, subcaption, longtable, algorithm2e, TikZ and PGFPlots. The class selects system fonts or substitutes depending on the environment. Only XeLaTeX is supported here.
 

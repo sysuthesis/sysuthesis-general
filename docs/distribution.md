@@ -64,7 +64,7 @@ kpsewhich gb7714-2025.cbx
 \def\OutputMode{blind}
 ```
 
-- `DegreeName` 可取 `bachelor`、`master`、`doctor`。`OutputMode` 可取 `blind`、`electronic`、`print`、`workbook`。旧值 `guide` 仍可使用。练习册模式忽略学位。盲审和练习册均跳过个人身份文件。
+- `DegreeName` 可取 `bachelor`、`master`、`doctor`。`OutputMode` 可取 `blind`、`electronic`、`print`、`workbook`。练习册模式忽略学位。盲审和练习册均跳过个人身份文件。
 - 上传时保留目录层次。若 Overleaf 的 URL 导入受限，请手工上传项目 ZIP。TeXPage 使用相同压缩包。首次编译后查看封面、中文字体、目录、文献、交叉引用与图表。平台若无法执行 Biber，请切换完整 TeX Live 环境或使用 Docker。
 - 组件调用顺序见 [main.tex](../packaging/main.tex)。扩展在文档类之后加载，依赖主文件中的两个选择变量。自定义入口必须在加载文档类前同步设置匿名和单双面选项，仅设置输出变量不能保证盲审安全。
 - 真实扫描件建议在本地合并。Git 忽略规则不适用于上传的在线 ZIP。

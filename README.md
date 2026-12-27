@@ -36,9 +36,9 @@
 ./build-docker workbook
 ```
 
-打开 `build/sysuthesis-workbook.pdf`，对照 [example/workbook.tex](example/workbook.tex) 修改一张图或一条引用，再次编译比较结果。练习册单独生成，不会插入学位论文。旧命令 `./build-docker guide` 仍可用，并额外生成 `build/guide.pdf`。
+打开 `build/sysuthesis-workbook.pdf`，对照 [example/workbook.tex](example/workbook.tex) 修改一张图或一条引用，再次编译比较结果。练习册单独生成，不会插入学位论文。
 
-在写作 ZIP 中，将 `main.tex` 的 `OutputMode` 改为 `workbook`，再编译 `main.tex`。此模式忽略学位，跳过个人信息。旧值 `guide` 仍可使用。恢复写论文时改回 `blind`、`electronic` 或 `print`。
+在写作 ZIP 中，将 `main.tex` 的 `OutputMode` 改为 `workbook`，再编译 `main.tex`。此模式忽略学位，跳过个人信息。恢复写论文时改回 `blind`、`electronic` 或 `print`。
 
 | 练习内容 | 源码位置 |
 | --- | --- |
@@ -144,7 +144,7 @@ cp -n example/identity.tex example/private/identity.tex
 | 现象 | 先检查 |
 | --- | --- |
 | 在线编辑器选错文件或提示引擎错误 | 导入 `sysuthesis-online.zip`，主文件设为 `main.tex`，选择 XeLaTeX |
-| 仍显示练习册 | 将 `OutputMode` 从 `workbook` 或 `guide` 切回论文模式 |
+| 仍显示练习册 | 将 `OutputMode` 从 `workbook` 切回论文模式 |
 | 引用出现问号 | 检查引用键和 `references.bib`，确认 Biber 成功运行，再从头编译 |
 | 改了源码，PDF 没变 | 确认命令成功，检查正在预览的文件名和输出路径 |
 

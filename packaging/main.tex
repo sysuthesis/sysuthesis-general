@@ -21,8 +21,6 @@
 \ifdefstring{\DegreeName}{bachelor}{}{%
   \ifdefstring{\DegreeName}{master}{}{\ifdefstring{\DegreeName}{doctor}{}{%
     \InvalidChoice{DegreeName}{bachelor, master or doctor}}}}
-% Older projects used guide for the same workbook.
-\ifdefstring{\OutputMode}{guide}{\def\OutputMode{workbook}}{}
 \ifdefstring{\OutputMode}{workbook}{%
   \typeout{SYSUThesis: workbook (degree ignored)}%
   \def\DegreeName{master}\def\OutputMode{blind}\def\BodyFile{workbook}%

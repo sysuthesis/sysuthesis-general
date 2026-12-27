@@ -14,7 +14,7 @@
 \begin{latexblock}
 \begin{table}[htbp]
   \centering
-  \caption{试测结果（模拟）}\label{tab:pilot}
+  \caption[试测结果]{试测结果（模拟）}\label{tab:pilot}
   \begin{tabular}{lrrr}
     \toprule
     时点 & 开放座位 & 占用座位 & 利用率 \\
@@ -52,12 +52,12 @@
 \tryit{看跨页效果}{在练习册 PDF 中搜索“续表”，对照首行、续页表头和末页底线。}
 \topic{插入外部图片并引用图号}
 \sub{先用发行版自带的测试图}
-完整 TeX Live 中的 \file{mwe} 提供测试图。导言区加载 \verb|\usepackage{graphicx}| 后，试着在正文中插入下面的图。
+完整 \TeX{} Live 中的 \file{mwe} 提供测试图。导言区加载 \verb|\usepackage{graphicx}| 后，试着在正文中插入下面的图。
 \begin{latexblock}
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.38\linewidth]{example-image-a}
-  \caption{观测区域示意（占位图）}\label{fig:site}
+  \caption[观测区域]{观测区域示意（占位图）}\label{fig:site}
 \end{figure}
 观测区域见图~\ref{fig:site}。
 \end{latexblock}

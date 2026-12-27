@@ -1,8 +1,10 @@
 \topic{写出第一份中文 PDF}\label{first}
-LaTeX 把文字和排版命令保存在纯文本文件中。编辑器用来写 \file{.tex} 文件，XeLaTeX 把它排成 PDF。修改内容后，保存源码并重新编译，就能看到新的页面。
+\LaTeX{} 用纯文本保存内容和排版命令。编辑 \file{.tex} 文件，保存后用 \XeLaTeX{} 编译成 PDF。
+%
+正文中写 \verb|\LaTeX{}| 和 \verb|\TeX{}|，得到 \LaTeX{} 和 \TeX{}。空花括号可保留随后的英文空格。
 
 \sub{新建一份练习文件}
-在空白项目里创建 \file{main.tex}，以 UTF-8 保存。下面是完整文件。已在写论文的同学请另开项目，保留原有的论文主文件。
+另建空白项目，创建 \file{main.tex}，以 UTF-8 保存下面的完整示例。
 \begin{latexblock}
 \documentclass[UTF8]{ctexart}
 \usepackage{amsmath,lmodern}
@@ -14,7 +16,7 @@ LaTeX 把文字和排版命令保存在纯文本文件中。编辑器用来写 \
 \end{document}
 \end{latexblock}
 \sub{编译并核对结果}
-在线编辑器中选择 XeLaTeX，点击编译。本机安装 TeX 后，在练习文件所在目录运行下面的命令。若只安装了 Docker，可复制一份内置项目包，在副本中替换主文件，运行第~\pageref{start}~页的脚本。
+在线编辑器中选择 \XeLaTeX{}，点击编译。本机安装 \TeX{} 后，在练习文件所在目录运行下面的命令。若只安装了 Docker，可复制一份内置项目包，在副本中替换主文件，运行第~\pageref{start}~页的脚本。
 \begin{shellblock}
 latexmk -xelatex -no-shell-escape main.tex
 \end{shellblock}
@@ -25,7 +27,7 @@ latexmk -xelatex -no-shell-escape main.tex
 \hspace*{2em}上午的座位利用率为 40\%。
 \end{printresult}
 \sub{动手改一次}
-把 32 换成 48，再把 40 换成 60。保存后重新编译，检查两处是否都更新。这里的百分数是你输入的文字，LaTeX 不会自动重算。
+把 32 换成 48，再把 40 换成 60。保存后重新编译，检查两处是否都更新。这里的百分数是你输入的文字，\LaTeX{} 不会自动重算。
 
 \newpage
 \topic{读懂命令、参数和环境}
@@ -80,4 +82,4 @@ latexmk -xelatex -no-shell-escape main.tex
   N_t = 80.
 \end{equation}
 \end{latexblock}
-重新编译后，利用率公式和下文引用都应变为 (2)。若暂时显示两个问号，再运行一次 XeLaTeX。使用 \file{latexmk} 时它会按需重复编译。若仍有问号，检查标签拼写和大小写。
+重新编译后，利用率公式和下文引用都应变为 (2)。若暂时显示两个问号，再运行一次 \XeLaTeX{}。使用 \file{latexmk} 时它会按需重复编译。若仍有问号，检查标签拼写和大小写。

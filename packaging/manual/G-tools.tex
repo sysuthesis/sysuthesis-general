@@ -3,9 +3,9 @@
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 任务 & 推荐起点与替代选择\\\midrule
 不装软件就写作 & \href{https://www.overleaf.com/}{Overleaf} 或 \href{https://www.texpage.com/}{TeXPage}。上传内置 ZIP，平台承担编译。已有在线平台账号时可先沿用。\\
-本地写作与预览 & \href{https://code.visualstudio.com/}{VS Code} 配合 \href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}{LaTeX Workshop}，或使用 \href{https://www.texstudio.org/}{TeXstudio}。编辑器仍需能调用编译环境。\\
-复现仓库版式 & 已有 Docker 可直接使用项目脚本，无需单独管理 TeX 宏包。\\
-原生 TeX 环境 & Windows、Linux 可选 TeX Live，macOS 可选 MacTeX。已有 MiKTeX 时先检查所需类、字体与 Biber 版本。\\
+本地写作与预览 & \href{https://code.visualstudio.com/}{VS Code} 配合 \href{https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile}{\LaTeX{} Workshop}，或使用 \href{https://www.texstudio.org/}{TeXstudio}。编辑器仍需能调用编译环境。\\
+复现仓库版式 & 已有 Docker 可直接使用项目脚本，无需单独管理 \TeX{} 宏包。\\
+原生 \TeX{} 环境 & Windows、Linux 可选 \TeX{} Live，macOS 可选 MacTeX。已有 MiKTeX 时先检查所需类、字体与 Biber 版本。\\
 整理参考文献 & 直接编辑 \file{references.bib} 即可。资料多时可用 \href{https://www.zotero.org/}{Zotero} 或 \href{https://www.jabref.org/}{JabRef} 管理，先导出一条测试。\\
 绘图 & 先用项目自带的 TikZ 和 PGFPlots 示例。已有外部图可用 PDF 或 PNG 插入。需要手工改矢量图时可选 Inkscape。\\
 检查 PDF & 先用阅读器搜索文字和查看文档属性。批量核验可用 Poppler 和 qpdf。\\
@@ -34,7 +34,7 @@ PDF 已更新，预览仍旧 & 查看预览文件的实际路径。Docker 与原
 \bottomrule
 \end{tabularx}
 \sub{记录一次可复现的环境}
-原生用户可记录以下命令的版本信息。Docker 用户记录脚本使用的镜像标识，在线用户记录平台项目的编译器和可见的 TeX Live 年份。
+原生用户可记录以下命令的版本信息。Docker 用户记录脚本使用的镜像标识，在线用户记录平台项目的编译器和可见的 \TeX{} Live 年份。
 \begin{shellblock}
 xelatex --version
 latexmk -v
@@ -48,7 +48,7 @@ sh build-docker master blind
 sh build-docker
 python3 tests/check.py
 sh tests/front.sh
-sh build-docker guide
+sh build-docker workbook
 \end{shellblock}
 回归测试以公开示例的题名、页数、匿名字段和模拟数据为基准。学生改过的论文可能不符合这些断言。签字页替换测试只用模拟页面。
 \sub{重建发行包}
@@ -60,7 +60,7 @@ python3 scripts/check_bundles.py ctan
 \end{shellblock}
 在 \file{build/} 核对手册、两个 ZIP 和各自的清单。抽查嵌入的手册是否与独立 PDF 一致。修改图片时应同时检查手册和练习册。
 \sub{只编译手册}
-解压同版本 CTAN 格式包，进入带有手册源文件的目录，保留 \file{manual/}、\file{charts/} 和 \file{references.bib}。手册也用 Biber 排印文献，所需样式见附录 D。
+解压同版本 CTAN 格式包，进入带有手册源文件的目录，请保留完整目录，包含 \file{front-lists.tex}、\file{chapters/}、\file{manual/}、\file{charts/} 和 \file{references.bib}。依赖见附录 D。
 \begin{shellblock}
 latexmk -xelatex -no-shell-escape sysuthesis-manual.tex
 \end{shellblock}

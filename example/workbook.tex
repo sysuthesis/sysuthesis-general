@@ -13,9 +13,12 @@
 \tableofcontents
 \listoffigures
 \listoftables
+\input{chapters/symbols}
+\input{chapters/abbreviations}
 \mainmatter
 \chapter{研究设计}\label{ch:design}
 \section{观测单位}
+将记录保存为逗号分隔值（CSV）文件。多日数据可用标准差（SD）与四分位距（IQR）描述波动，用置信区间（CI）报告估计的不确定性。
 每隔一小时记录一次占用座位数。\footnote{示例均为模拟数据。}
 抽样单位的选择会影响统计量的解释\cite{cochran}。
 \begin{enumerate}
@@ -55,14 +58,14 @@
     \textcolor{sysugreen}{\rule{.9\linewidth}{5mm}}\rule{.1\linewidth}{.3pt}
     \caption{晚间，90\%}\label{fig:pm}
   \end{subfigure}
-  \caption{不同时段的座位利用率}\label{fig:rooms}
+  \caption[分时座位利用率]{不同时段的座位利用率（上午与晚间对比）}\label{fig:rooms}
 \end{figure}
 
 \section{三线表与跨页表}
 表~\ref{tab:sample} 列出两次观测。表~\ref{tab:log} 展示跨页续表格式。
 \begin{table}[htbp]
   \centering
-  \caption{单日观测记录}\label{tab:sample}
+  \caption[单日观测记录]{单日观测记录（可用座位数为 80）}\label{tab:sample}
   \begin{tabular}{lrr}
     \toprule
     时点 & 占用数 & 利用率 \\
@@ -166,6 +169,34 @@ print(f"{by_room:.2%}", f"{by_seat:.2%}")
 \end{lstlisting}
 运行结果应为 70.00\% 和 76.67\%。保留计算过程的精度，在最终输出时统一舍入。字段说明见附录~\ref{app:fields}。
 \input{charts/gallery}
+\chapter{常用文献类型}
+以下引用键以 \texttt{demo} 开头，作者、题名、编号和网址均为虚构示例，仅用于对照文末排印效果。正式写作时请换成实际查阅的文献。
+
+\section{按来源选择条目}
+中文专著\cite{demobook}、译著\cite{demotrans}。
+
+中文期刊\cite{demopaper}、英文期刊\cite{demoenglish}。
+
+硕士论文\cite{demomaster}、博士论文\cite{demophd}。
+
+单篇会议论文\cite{democonf}、整本会议录\cite{demoproc}。
+
+整本文集\cite{democoll}、文集中的一篇\cite{demochapter}。
+
+研究报告\cite{demoreport}、技术标准\cite{demostd}。
+
+专利\cite{demopat}、报纸文章\cite{demonews}。
+
+网页\cite{demoweb}、在线数据库\cite{demodb}。
+
+数据集\cite{demodata}、软件\cite{demosoft}。
+
+档案\cite{demoarch}、地图\cite{demomap}。
+
+\section{动手练习}
+在 \texttt{references.bib} 中找到 \texttt{demopaper}，把页码改为
+\texttt{31--39}，重新编译并检查文末条目。再把单篇引用改为
+\verb|\cite{demopaper,demoenglish}|，观察两篇论文的合并标记\cite{demopaper,demoenglish}。
 \appendix
 \chapter{字段定义}\label{app:fields}
 \begin{description}

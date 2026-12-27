@@ -53,3 +53,80 @@ We compare occupancy at three times of day.
 \sub{写完后怎么核对}
 先从摘要中圈出研究对象、方法、结果和限制，再核对英文稿中的数字、单位、样本量与结论方向。示例只有一句，用于说明环境位置。论文摘要长度以本院通知为准。
 \tryit{常见重复}{若输出两份封面或两个目录，搜索主文件和所有章节中的前置页命令及目录命令。对每种输出只保留一处入口。}
+
+\topic{中英文关键词与续行对齐}
+\sub{一次填写两组关键词}
+在 \file{setup.tex} 的 \verb|\sysusetup[info]| 内替换原有的两个字段。下例放在字段列表末尾。若后面还有字段，在最后一个右花括号后补英文逗号。
+\begin{latexblock}
+keywords = {校园自习空间, 座位利用率, 多时点抽样调查,
+            教学资源配置, 供需差异分析, 空间规划},
+keywords* = {campus study spaces, seat occupancy,
+             time sampling, resource allocation,
+             supply and demand, space planning}
+\end{latexblock}
+\begin{printresult}
+\keyworddemo
+\end{printresult}
+\sub{观察换行位置}
+中文摘要和英文摘要各自在结尾读取一组关键词。这里把两组放在同一页，便于逐项核对。中文输出全角逗号，英文输出半角逗号加空格。宽度不足时，普通词组整体移到下一行，续行对齐第一个关键词。单个短语超过一行时，允许在可断行处换行。
+\sub{检查三个细节}
+\begin{enumerate}
+  \item 输入时两组都用英文逗号分隔。中文逗号会被视为词内标点。
+  \item 保持中英文数量、含义和次序一致。关键词数量按院系要求确定。
+  \item 不要在摘要正文末尾再写一次“关键词”，也不必手动插入换行符。
+\end{enumerate}
+\tryit{动手改一次}{将最后一对关键词移动到最前面，再查看两个摘要页和 PDF 属性中的中文关键词。}
+
+\topic{生成插图目录和表格目录}
+\sub{在主目录后按需开启}
+在 \file{content.tex} 中找到已有的 \verb|\tableofcontents|。去掉它下方所需命令前的百分号，保留后面的 \verb|\mainmatter|。只有表格时只开启表格目录。
+\begin{latexblock}
+\listoffigures
+\listoftables
+\end{latexblock}
+\begin{printresult}
+\begingroup\small
+\ctexset{listfigurename=插图目录,listtablename=表格目录,
+  section={format=\centering\heiti\large,beforeskip=4pt,afterskip=3pt}}
+\input{\jobname.listing}
+\endgroup
+\end{printresult}
+以上条目由手册中实际编号的图表生成，可点击跳转。手册采用连续编号。论文按章编号，练习册中的图和表分别从 2-1 开始。
+\sub{给长题名一个目录短名}
+\begin{latexblock}
+\caption[观测区域]{观测区域示意（占位图）}
+\label{fig:site}
+\end{latexblock}
+方括号里的短名出现在插图目录，花括号里的完整题名出现在图下。表题同理。把标签放在题名之后，交叉引用才能指向正确的图表。
+\tryit{目录为空？}{检查正文里是否有带编号的题名。单独插图不会生成目录项。运行 latexmk 或重复编译到目录与页码稳定。}
+
+\topic{符号说明表与计量单位}
+\sub{把符号集中在正文之前}
+在 \file{content.tex} 的目录后、正文开始前启用下一行。没有符号表要求时保留注释。修改 \file{chapters/symbols.tex} 中的条目即可。
+\begin{latexblock}
+\input{chapters/symbols}
+\end{latexblock}
+\sub{符号表文件的完整源码}
+\listdemo{symbols}
+\sub{分清比例和百分数}
+练习册中 $r_t=n_t/N_t$。当 $n_t=72$、$N_t=80$ 时，$r_t=0.9$，写成百分数是 $90\%$。若正文使用固定容量 $N$，请将表中相应符号也改为 $N$。
+\tryit{增加一行}{在末尾右花括号之前加入观测总次数 $T$，单位写“次”。每行用两个与号分列，末尾用两个反斜杠结束。}
+
+\begingroup\setlength{\parskip}{3pt}
+\topic{缩略语表与首次释义}
+\sub{把缩写、全称和译名放在同一行}
+在 \file{content.tex} 中按需启用下一行。可放在符号说明表之后。
+\begin{latexblock}
+\input{chapters/abbreviations}
+\end{latexblock}
+\sub{缩略语表文件的完整源码}
+\listdemo{abbreviations}
+\sub{正文第一次出现时仍要解释}
+\begin{latexblock}
+采用四分位距（Interquartile Range，IQR）描述离散程度。
+后文用 IQR 表示同一指标。
+\end{latexblock}
+\showresult
+两张说明表按源码顺序排印，可跨页并重复表头。它们不占正文表号，也不会出现在表格目录里。
+\tryit{交稿前}{按缩写排序，删去没有用到的条目。保留英文单词之间的空格。}
+\endgroup

@@ -4,17 +4,23 @@ cd "$(dirname "$0")"
 image=${SYSU_TEX_IMAGE:-ghcr.io/sysuthesis/texlive:debian13}
 degrees=${1:-all}
 modes=${2:-all}
-usage() { echo 'Usage: ./build-docker [all|bachelor|master|doctor|guide] [all|blind|electronic|print]' >&2; exit 2; }
+usage() { echo 'Usage: ./build-docker [all|bachelor|master|doctor|workbook|guide] [all|blind|electronic|print]' >&2; exit 2; }
 [ "$#" -le 2 ] || usage
 compile() {
+    source_file=$1
+    shift
     docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
         --user "$(id -u):$(id -g)" -v "$PWD:/src:ro" -v "$PWD/build:/out" \
-        "$image" sysu-build --extract "example/$1.tex"
+        "$image" sysu-build --extract "example/$source_file.tex" "$@"
 }
 mkdir -p build
-if [ "$degrees" = guide ]; then
+if [ "$degrees" = workbook ] || [ "$degrees" = guide ]; then
     [ "$#" -eq 1 ] || usage
-    compile guide
+    compile workbook --output sysuthesis-workbook.pdf
+    # Existing scripts may consume build/guide.pdf after the legacy command.
+    if [ "$degrees" = guide ]; then
+        cp build/sysuthesis-workbook.pdf build/guide.pdf
+    fi
     exit 0
 fi
 case "$degrees" in all) degrees="bachelor master doctor";; bachelor|master|doctor) ;; *) usage;; esac

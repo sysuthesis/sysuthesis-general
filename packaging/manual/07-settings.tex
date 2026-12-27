@@ -8,7 +8,7 @@
 \toprule
 参数 & 可选值与用途\\\midrule
 \file{DegreeName} & \file{bachelor} 本科、\file{master} 硕士、\file{doctor} 博士。\\
-\file{OutputMode} & \file{electronic} 电子提交、\file{blind} 盲审、\file{print} 双面印刷、\file{guide} 排版练习册。练习册不读取个人信息，忽略学位选择。\\
+\file{OutputMode} & \file{electronic} 电子提交、\file{blind} 盲审、\file{print} 双面印刷、\file{workbook} 排版练习册。练习册不读取个人信息，忽略学位选择。\\
 \bottomrule
 \end{tabularx}
 
@@ -38,14 +38,14 @@
   student-id = {00000000},
   department = {数学学院},
   department* = {School of Mathematics},
-  supervisors = {示例导师~教授},
-  supervisors* = {Prof.~Example},
+  supervisors = {张示例~教授, 李示例~副教授},
+  supervisors* = {Prof.~Zhang, Assoc.~Prof.~Li},
   date = {2026/06/01},
   secret-level = {公开}, thesis-code = {00000000}
 }
 \end{latexblock}
 \sub{第二步：保持中英文一致}
-英文姓名和院系名按学籍或院系提供的正式写法填写。不要把学号当作数值处理。日期、保密级别和论文编号要与实际审批材料核对。
+多位导师用英文逗号分隔，中英文顺序一致。超宽时模板按导师换行。请核对封面、扉页和英文摘要，尤其是最后一位导师的姓名。不要把学号当作数值处理。日期、保密级别和论文编号要与实际审批材料核对。
 \sub{第三步：核对读取结果}
 先生成电子稿。如果仍显示“示例同学”，检查文件位置和扩展名，尤其是 Windows 隐藏扩展名后的 \file{identity.tex.txt}。若生成的是盲审稿，就不会读取身份副本。
 \tryit{文件夹名不能保护隐私}{任何能够读取项目的协作者都可能读到该目录。共享源码前另做一份脱敏副本，检查压缩包清单和历史版本。}

@@ -1,0 +1,43 @@
+% Shared by the thesis, workbook and manual. LPPL 1.3c or later.
+\RequirePackage{longtable,booktabs,array}
+% Keep a distinct longtable width cache for each list without numbering ordinary tables.
+\newcounter{sysuglist}
+\newcommand{\ThesisListTable}[4]{%
+  \ThesisListHeading{#1}%
+  \begingroup
+  \renewcommand{\LTcaptype}{sysuglist}%
+  \renewcommand{\arraystretch}{1.25}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}
+    >{\raggedright\arraybackslash}p{#2\linewidth}
+    >{\raggedright\arraybackslash}p{\dimexpr.83\linewidth-#2\linewidth-4\tabcolsep\relax}@{}}
+    \toprule #3 \\ \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    #4
+  \end{longtable}%
+  \endgroup}
+\newcommand{\ThesisSymbols}[1]{%
+  \ThesisListTable{符号说明表}{.62}{符号 & 含义 & 单位}{#1}}
+\newcommand{\ThesisAbbreviations}[1]{%
+  \ThesisListTable{缩略语表}{.49}{缩略语 & 英文全称 & 中文名称}{#1}}
+
+% Keep a normal keyword intact. Let an unusually long phrase wrap naturally.
+\ExplSyntaxOn
+\box_new:N \l_sysug_keyword_box
+\seq_new:N \l_sysug_keywords_seq
+\cs_new_protected:Npn \sysug_keywords:nn #1#2
+  {
+    \raggedright \leavevmode
+    \seq_set_from_clist:Nn \l_sysug_keywords_seq {#2}
+    \seq_map_indexed_inline:Nn \l_sysug_keywords_seq
+      {
+        \hbox_set:Nn \l_sysug_keyword_box { ##2 }
+        \dim_compare:nNnTF { \box_wd:N \l_sysug_keyword_box } > { \linewidth - 1em }
+          { ##2 } { \box_use:N \l_sysug_keyword_box }
+        \int_compare:nNnT {##1} < {\seq_count:N \l_sysug_keywords_seq}
+          { \nobreak #1 }
+      }
+  }
+\cs_generate_variant:Nn \sysug_keywords:nn { nV }
+\ExplSyntaxOff

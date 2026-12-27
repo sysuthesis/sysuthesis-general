@@ -1,21 +1,21 @@
 \topic{选一条适合自己的编译路径}\label{start}
 \href{https://github.com/sysuthesis/thesis/releases}{下载与你使用的版本对应的 \file{sysuthesis-online.zip}}。这个项目包也能在本地使用，已自带 Renier Tan 的文档类、\file{sysuvisual} 和 2015 顺序编码、2025 顺序编码及著者出版年样式。无需逐个安装这些文件。
 \sub{路径一：浏览器直接写作}
-在 Overleaf 或 TeXPage 中将 ZIP 导入为新项目，选择 \file{main.tex} 和 XeLaTeX，开启自动文献编译。电脑上无需安装 TeX 或 Docker。
+在 Overleaf 或 TeXPage 中将 ZIP 导入为新项目，选择 \file{main.tex} 和 \XeLaTeX{}，开启自动文献编译。电脑上无需安装 \TeX{} 或 Docker。
 \sub{路径二：本地有 Docker}
 安装并启动 \href{https://docs.docker.com/get-docker/desktop}{Docker Desktop} 或已有的 Docker 服务。解压项目包，在有 \file{main.tex} 的目录打开终端。macOS、Linux 或 Windows 的 WSL 中运行
 \begin{shellblock}
 sh build-docker.sh
 \end{shellblock}
-首次运行需联网下载编译镜像。成功后打开 \file{build/main.pdf}。镜像已提供 XeLaTeX、BibLaTeX、Biber 和中文字体。旧包若无脚本，改用路径三或下载仓库源码，运行 \file{sh build-docker bachelor electronic}。
-\sub{路径三：本机安装 TeX}
-macOS 下载并安装完整版 \href{https://tug.org/mactex/mactex-download.html}{MacTeX.pkg}。Windows 或 Linux 按 \href{https://tug.org/texlive/quickinstall.html}{TeX Live 官方说明}选择完整安装。重开终端，进入解压后的项目目录，执行
+首次运行需联网下载编译镜像。成功后打开 \file{build/main.pdf}。镜像已提供 \XeLaTeX{}、\ManualBib\LaTeX{}、Biber 和中文字体。旧包若无脚本，改用路径三或下载仓库源码，运行 \file{sh build-docker bachelor electronic}。
+\sub{路径三：本机安装 \TeX{}}
+macOS 下载并安装完整版 \href{https://tug.org/mactex/mactex-download.html}{MacTeX.pkg}。Windows 或 Linux 按 \href{https://tug.org/texlive/quickinstall.html}{\TeX{} Live 官方说明}选择完整安装。重开终端，进入解压后的项目目录，执行
 \begin{shellblock}
 latexmk -xelatex -no-shell-escape main.tex
 \end{shellblock}
 打开 \file{main.pdf}。若提示找不到命令，先看第~\pageref{deps}~页的依赖检查。使用 \file{sysuthesis-general.zip} 的读者也请先看该页。
 \sub{阅读路线}
-初次接触 LaTeX，可先完成第~\pageref{first}~页的中文短文练习，再看第~\pageref{projectfiles}~页的文件结构。已有论文的读者可直接从第~\pageref{writing}~页开始。点击页脚返回目录，按需查找图表、引用和版式示例。
+初次接触 \LaTeX{}，可先完成第~\pageref{first}~页的中文短文练习，再看第~\pageref{projectfiles}~页的文件结构。已有论文的读者可直接从第~\pageref{writing}~页开始。点击页脚返回目录，按需查找图表、引用和版式示例。
 \topic{Windows、macOS 和 Linux 如何选}
 \sub{Windows}
 只用浏览器时可跳过本页。如果已有 Docker Desktop 且 WSL 已接入 Docker，在 WSL 终端进入解压目录，确认能看到 \file{main.tex} 和 \file{build-docker.sh}。下面的路径仅作示意，请替换为自己的路径。
@@ -24,7 +24,7 @@ cd "/mnt/c/Users/Student/Documents/My Thesis"
 docker version
 sh build-docker.sh
 \end{shellblock}
-若直接在 PowerShell 中写作且已安装完整 TeX Live，用 \file{latexmk} 编译。没有 WSL 时不必为了运行 Shell 脚本另配环境。
+若直接在 PowerShell 中写作且已安装完整 \TeX{} Live，用 \file{latexmk} 编译。没有 WSL 时不必为了运行 Shell 脚本另配环境。
 \sub{macOS}
 在访达中解压，将文件夹拖到终端的 \file{cd} 命令后面。已有 Docker 时运行上一段最后两行。使用 MacTeX 时重开终端，检查编译器路径。
 \begin{shellblock}
@@ -33,7 +33,7 @@ command -v biber
 latexmk -xelatex -no-shell-escape main.tex
 \end{shellblock}
 \sub{Linux}
-已安装 Docker 的用户可直接运行脚本。原生编译时优先沿用本机已有的 TeX 管理方式。脚本用当前用户身份运行，项目目录需可创建 \file{build/}，无需以管理员身份编译。
+已安装 Docker 的用户可直接运行脚本。原生编译时优先沿用本机已有的 \TeX{} 管理方式。脚本用当前用户身份运行，项目目录需可创建 \file{build/}，无需以管理员身份编译。
 \sub{两条本地路径的区别}
 Docker 首次运行需下载镜像，之后用本机缓存，编译容器关闭网络。原生编译直接使用本机字体，结果可能有少量换行差异。
 \tryit{找不到 PDF？}{Docker 输出在 \file{build/main.pdf}。原生命令输出在根目录 \file{main.pdf}。比较文件时间和最后一次编译结果。}

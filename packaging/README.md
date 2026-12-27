@@ -1,10 +1,18 @@
-# SYSUThesis General — v1.3.0-beta.3
+# SYSUThesis General — v1.3.0-beta.4
 
 Community-maintained thesis examples and formatting extensions for Sun Yat-sen University. This is an unofficial companion to Renier Tan's sysuthesis class. It provides three degree tracks, anonymous review, electronic and duplex output, and a separate typesetting workbook. Always check your department's current requirements.
 
 ## Start without installing software
 
 Import sysuthesis-online.zip in Overleaf or TeXPage. Select main.tex and XeLaTeX. Switch to GB/T 7714-2015 by changing only the style in setup.tex to gb7714-2015. The writing ZIP includes the 2015 numeric and both 2025 styles.
+
+## Optional lists and keywords
+
+In content.tex, uncomment the desired lines between `\tableofcontents` and `\mainmatter`. Edit chapters/symbols.tex and chapters/abbreviations.tex for your own entries. The workbook demonstrates all four lists. Use a short caption in brackets for a shorter list entry. In setup.tex, separate both keyword lists with ASCII commas, keeping the same order in both languages.
+
+## Check the output before submission
+
+Search the build log for `SYSUThesis:`. A master's blind review should report `master / blind` and `identity skipped (anonymous)`. For an electronic or print copy, `using sample identity.tex` means the root example is still in use. Check `private/identity.tex`. Verify the latest build succeeded before using an existing PDF, and inspect the text, figures and metadata for identifying details.
 
 ## Compile
 
@@ -20,7 +28,7 @@ In the folder containing main.tex, run the following command or select main.tex 
 latexmk -xelatex -no-shell-escape main.tex
 ```
 
-Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind, print or guide. The guide mode ignores the selected degree. Keep the relative folders intact. Edit setup.tex, content.tex, chapters/ and references.bib. Copy identity.tex to private/identity.tex before entering personal details. Review the text, figures and metadata manually before anonymous submission. Upload printed signature pages only to a trusted private project.
+Set DegreeName to bachelor, master or doctor and OutputMode to electronic, blind, print or workbook. Workbook mode ignores the selected degree and also accepts the legacy value guide. Keep the relative folders intact. Edit setup.tex, content.tex, chapters/ and references.bib. Copy identity.tex to private/identity.tex before entering personal details. Review the text, figures and metadata manually before anonymous submission. Upload printed signature pages only to a trusted private project.
 
 Dependencies include ctex, fontspec, unicode-math, etoolbox, booktabs, biblatex-gb7714-2015 (including 2025 styles or install the four 2025 files separately), listings, keytheorems, pdfpages, subcaption, longtable, algorithm2e, TikZ and PGFPlots. The class selects system fonts or substitutes depending on the environment. Only XeLaTeX is supported here.
 
@@ -28,7 +36,7 @@ The default style is gb7714-2025 for all degrees. Set style in setup.tex to gb77
 
 ## License and maintenance
 
-Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/, charts/ and references.bib next to the manual source. The examples use Biber with gb7714-2025, keytheorems, algorithm2e, subcaption, longtable and the mwe test image. Noto Serif and Sans CJK SC are preferred with Fandol as fallback. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
+Copyright 2026 SYSUThesis Community. This work is maintained by the contributors of https://github.com/sysuthesis/thesis under the LaTeX Project Public License, version 1.3c or later. Maintenance status: maintained. The companion work consists of the files listed in MANIFEST.txt except the separately attributed upstream files. Build the manual with latexmk -xelatex sysuthesis-manual.tex from this directory. Keep manual/, charts/, chapters/, front-lists.tex and references.bib next to the manual source. The examples use Biber with gb7714-2025, keytheorems, algorithm2e, subcaption, longtable and the mwe test image. Noto Serif and Sans CJK SC are preferred with Fandol as fallback. The manual uses tcolorbox, listings, xeCJK-listings and the Inconsolata fonts (inconsolata). Each chart and its code listing share the same source file.
 
 The upstream class and sysuvisual are maintained by Renier Tan, copyright 2024–2026, LPPL 1.3c or later. https://ctan.org/pkg/sysuthesis · https://github.com/irenier/sysuthesis
 

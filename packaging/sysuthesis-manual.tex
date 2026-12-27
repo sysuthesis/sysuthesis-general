@@ -21,6 +21,10 @@
 \newcommand{\fangsong}{\CJKfamily{zhfs}}
 \usepackage[margin=26mm,headheight=18pt]{geometry}
 \usepackage{amsmath,amssymb,multirow,tikz,xcolor,booktabs,tabularx,fancyhdr,hyperref}
+\usepackage{metalogo}
+\DeclareRobustCommand{\ManualBib}{B\kern-.05em{\brandfont\scshape ib}\kern-.08em}
+\pdfstringdefDisableCommands{%
+  \def\TeX{TeX}\def\LaTeX{LaTeX}\def\XeLaTeX{XeLaTeX}\def\ManualBib{Bib}}
 \usepackage{subcaption,longtable,keytheorems}
 \usepackage[ruled]{algorithm2e}
 \newkeytheorem{occupancy}[name=命题]
@@ -35,7 +39,7 @@
 \hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={\SYSUThesis{} General 使用手册}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}\sffamily \SYSUThesis{} General}
-\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.3}
+\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.4}
 \fancyfoot[L]{\small\hyperlink{contents.0}{返回目录}\quad{\color{ink} / \quad 中山大学本硕博论文模板}}
 \fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -54,13 +58,13 @@
 \newcommand{\toclevel@manualchapter}{1}
 \newcommand{\toclevel@manualtopic}{2}
 \newcommand{\contentshead}{\thispagestyle{empty}%
-  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.3\par}
+  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.4\par}
   {\color{pine}\hrule height 1pt}\vspace{7pt}
   {\LARGE\heiti\color{ink}目录\hfill{\small 点击标题跳转，点击页脚返回目录}\par}}
 \newcommand{\manualcontents}{%
   \clearpage\pdfbookmark[0]{目录}{contents}%
   \begingroup
-    \setlength{\parskip}{0pt}\linespread{1}\fontsize{10}{13.6}\selectfont
+    \setlength{\parskip}{0pt}\linespread{1}\fontsize{10}{12.2}\selectfont
     \hypersetup{linkcolor=ink,linktoc=all}\contentshead\@starttoc{toc}%
   \endgroup
   \clearpage\pagenumbering{arabic}}
@@ -102,7 +106,10 @@
   pgfmathsetmacro,pgfmathtruncatemacro,pgfmathprintnumber}}
 \lstdefinestyle{shellcode}{style=source,language=bash,
   morekeywords={sh,latexmk,xelatex,biber,pdftotext,pdfinfo,kpsewhich,tlmgr}}
-\lstdefinestyle{bibcode}{style=source,morekeywords={book,author,title,edition,address,publisher,year},
+\lstdefinestyle{bibcode}{style=source,morekeywords={book,article,thesis,inproceedings,proceedings,collection,incollection,
+    report,standard,patent,online,database,dataset,software,archive,map,author,title,edition,
+    address,publisher,year,translator,editor,location,journaltitle,volume,number,pages,type,
+    institution,booktitle,date,entrysubtype,url,urldate,version},
   morecomment=[l]{\%}}
 \tcbset{manualcode/.style={enhanced,listing only,boxrule=.4pt,arc=2pt,
   colback=codepaper,colframe=codeedge,boxsep=0pt,
@@ -112,7 +119,7 @@
     text=pine,inner sep=0pt] at ([xshift=-6pt,yshift=-7pt]frame.north east) {#1};}}}
 \newtcblisting{treeblock}{manualcode=Files,listing options={style=source}}
 \newtcblisting{jsonblock}{manualcode=JSON,listing options={style=source}}
-\newtcblisting{latexblock}{manualcode=LaTeX,listing options={style=latexcode}}
+\newtcblisting{latexblock}{manualcode={\LaTeX},listing options={style=latexcode}}
 % Keep results in normal page flow for footnotes, floats and long tables.
 \newenvironment{printresult}{%
   \par\addvspace{6pt}\setlength{\parskip}{0pt}%
@@ -125,12 +132,37 @@
   \par\nobreak\vspace{4pt}{\color{pine!30}\hrule height .4pt}\vspace{3pt}}
 \newcommand{\showresult}{\begin{printresult}\input{\jobname.listing}\end{printresult}}
 \newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
-\newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
+\newtcblisting{bibblock}{manualcode={\ManualBib\TeX},listing options={style=bibcode}}
 
 \newcommand{\tryit}[2]{\begin{tcolorbox}[colback=codepaper,colframe=pine,
   boxrule=0pt,borderline west={2pt}{0pt}{pine},arc=1pt]
   {\heiti\color{pine}#1}\quad #2\end{tcolorbox}}
-\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip}
+\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip}
+\input{front-lists.tex}
+\newcommand{\ThesisListHeading}[1]{\par{\centering\heiti\large #1\par}}
+\newcommand{\listdemo}[1]{%
+  \tcbinputlisting{manualcode={\LaTeX},listing file={chapters/#1.tex},listing options={style=latexcode}}%
+  \begin{printresult}\input{chapters/#1}\end{printresult}}
+% Read the displayed setup fields, then run the template's keyword formatter.
+\ExplSyntaxOn
+\cs_new_protected:Npn \manual_keyword_line:nnn #1#2#3
+  {
+    \par\noindent
+    \hbox_set:Nn \l_tmpa_box {\bfseries #1}
+    \box_use:N \l_tmpa_box
+    \parbox[t]{\dim_eval:n{\linewidth-\box_wd:N \l_tmpa_box}}
+      {\sysug_keywords:nn {#2}{#3}}\par
+  }
+\keys_define:nn {manual/keywords}
+  {
+    keywords .code:n = {\manual_keyword_line:nnn {关键词：}{，\allowbreak}{#1}},
+    keywords* .code:n = {\medskip\manual_keyword_line:nnn {Keywords:~}{,\space}{#1}}
+  }
+\newcommand{\keyworddemo}{
+  \file_get:nnN {\jobname.listing} {\ExplSyntaxOff} \l_tmpa_tl
+  \keys_set:nV {manual/keywords} \l_tmpa_tl
+}
+\ExplSyntaxOff
 \input{charts/style}
 \newcommand{\chartpage}[6]{%
   \topic{#3}\noindent\file{charts/#2.tex}\quad #4\par
@@ -151,10 +183,11 @@
 \manualchapter{第 1 章}{模板介绍}{01-overview}
 \manualchapter{第 2 章}{安装与环境配置}{02-environment}
 \manualchapter{第 3 章}{编辑器与首次编译}{03-editors}
-\manualpart{第二篇\texorpdfstring{\quad}{ }LaTeX 基础}
-\manualchapter{第 4 章}{LaTeX 入门}{04-basics}
+\manualpart{第二篇\texorpdfstring{\quad}{ }\LaTeX{} 基础}
+\manualchapter{第 4 章}{\LaTeX{} 入门}{04-basics}
 \manualchapter{第 5 章}{项目文件结构}{05-project}
 \manualchapter{第 6 章}{基础排版}{06-typography}
+\addtocontents{toc}{\protect\newpage\protect\contentshead}
 \manualpart{第三篇\texorpdfstring{\quad}{ }使用 \SYSUThesis{} 撰写论文}
 \manualchapter{第 7 章}{模板配置}{07-settings}
 \manualchapter{第 8 章}{论文基本结构}{08-structure}
@@ -170,12 +203,12 @@
 \manualchapter{第 15 章}{论文提交}{15-submission}
 \addtocontents{toc}{\protect\appendixtoc}
 \manualpart{附录\texorpdfstring{\quad}{ }速查与维护}
-\manualchapter{附录 A}{常用 LaTeX 命令速查}{A-commands}
+\manualchapter{附录 A}{常用 \LaTeX{} 命令速查}{A-commands}
 \manualchapter{附录 B}{模板配置参数}{B-parameters}
 \manualchapter{附录 C}{编译错误与常见问题}{C-faq}
 \manualchapter{附录 D}{依赖宏包与手动安装}{D-dependencies}
 \manualchapter{附录 E}{版本迁移与兼容性}{E-migration}
 \manualchapter{附录 F}{项目许可、致谢与贡献}{F-community}
-\manualchapter{附录 G}{常用 LaTeX 工具与开发环境}{G-tools}
+\manualchapter{附录 G}{常用 \LaTeX{} 工具与开发环境}{G-tools}
 \label{manualend}
 \end{document}

@@ -17,13 +17,13 @@ workbook.tex            排版练习册正文
 workbook-preamble.tex   练习册导言区
 \end{treeblock}
 \sub{编译一次，哪些文件会参与？}
-\file{main.tex} 加载文档类 \file{sysuthesis.cls}，再读入 \file{setup.tex}。配置文件加载扩展 \file{sysuthesis-general.sty}，盲审模式跳过身份信息。正文通过 \verb|\input{chapters/fieldwork}| 插入章节。Biber 读取文献库，随后 XeLaTeX 更新编号、目录与 PDF。选择练习册模式时，入口改读练习册的导言区和正文。
+\file{main.tex} 加载文档类 \file{sysuthesis.cls}，再读入 \file{setup.tex}。配置文件加载扩展 \file{sysuthesis-general.sty}，盲审模式跳过身份信息。正文通过 \verb|\input{chapters/fieldwork}| 插入章节。Biber 读取文献库，随后 \XeLaTeX{} 更新编号、目录与 PDF。选择练习册模式时，入口改读练习册的导言区和正文。
 \sub{从 GitHub 下载的是完整源码}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 项目包 & 仓库中的对应位置\\\midrule
 \file{main.tex} & 在 \file{example/} 下按学位与用途选入口，如 \file{master-blind.tex}。从仓库根目录运行 \file{sh build-docker master blind}。\\
 \file{content-preamble.tex} & 与正文合在 \file{example/content.tex}。导言区在文档环境之前。\\
-\file{workbook.tex} & \file{example/guide.tex}，包含练习册导言区。\\
+\file{workbook.tex} & \file{example/workbook.tex}，包含练习册导言区。\\
 \bottomrule
 \end{tabularx}
 \sub{保存和备份}

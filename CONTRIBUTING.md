@@ -22,7 +22,7 @@
 | 改动 | 建议验证 |
 | --- | --- |
 | Markdown | 预览页面，打开修改过的相对链接和锚点 |
-| 单个示例或练习册 | `./build-docker master blind`（换成对应组合）或 `./build-docker guide` |
+| 单个示例或练习册 | `./build-docker master blind`（换成对应组合）或 `./build-docker workbook` |
 | 通用版式、文献、隐私 | `./build-docker` 后运行 `python3 tests/check.py` 和 `./tests/front.sh` |
 | 手册或打包 | 提交到本地分支后按[发行包验证步骤](docs/distribution.md)重建并验证两个 ZIP |
 

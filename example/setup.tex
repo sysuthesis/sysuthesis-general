@@ -6,8 +6,13 @@
   keywords = {自习空间, 座位利用率, 分时观测},
   keywords* = {study spaces, seat occupancy, time sampling}
 }
-\ifBlind\else
-  \InputIfFileExists{private/identity.tex}{}{\input{identity}}
+% 姓名、学号等只填在 private/identity.tex。日志只记录来源。
+\ifBlind
+  \typeout{SYSUThesis: identity skipped (anonymous)}
+\else
+  \InputIfFileExists{private/identity.tex}
+    {\typeout{SYSUThesis: using private/identity.tex}}
+    {\typeout{SYSUThesis: using sample identity.tex}\input{identity}}
 \fi
 % 参考文献：gb7714-2025 / gb7714-2015 / gb7714-2025ay
 \sysusetup[bib]{backend=biblatex,resource=references.bib,style=gb7714-2025}

@@ -12,17 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 IMAGE = os.getenv("SYSU_TEX_IMAGE", "ghcr.io/sysuthesis/texlive:debian13")
 UPSTREAM_SHA256 = "676ab54766531a6573374443d4614700af32df23ab40f928f7e445a379c2b9d1"
-STYLES = [f"gb7714-{style}.{ext}" for style in ("2015", "2025", "2025ay")
+VERSIONS = ("2015", "2025", "2025ay")
+PREVIEWS = [f"manual/citation-{style}.pdf" for style in VERSIONS]
+STYLES = [f"gb7714-{style}.{ext}" for style in VERSIONS
           for ext in ("bbx", "cbx")]
 MANUAL_FILES = [f"manual/{name}.tex" for name in """
-    cover 01-overview 02-environment 03-editors 04-basics 05-project
+    citation-sample cover 01-overview 02-environment 03-editors 04-basics 05-project
     06-typography 07-settings 08-structure 09-writing 10-references 11-floats
     12-mathematics 13-charts 14-requirements 15-submission A-commands
     B-parameters C-faq D-dependencies E-migration F-community G-tools
 """.split()]
 CHARTS = "bars box errorbars flow gallery gantt heatmap histogram interval line pie scatter style tree"
-FILES = ["sysuthesis-general.sty", "setup.tex", "identity.tex", "references.bib"]
-FILES += [f"chapters/{s}.tex" for s in ("bounds", "fieldwork", "weights")]
+FILES = ["front-lists.tex", "sysuthesis-general.sty", "setup.tex", "identity.tex", "references.bib"]
+FILES += [f"chapters/{s}.tex" for s in ("bounds", "fieldwork", "weights", "symbols", "abbreviations")]
 FILES += [f"charts/{s}.tex" for s in CHARTS.split()]
 
 
@@ -46,8 +48,8 @@ def write_zip(path, files, prefix=""):
             archive.writestr(info, data, compress_type=ZIP_DEFLATED)
 
 
-def split_document(data, guide=False):
-    if guide:
+def split_document(data, workbook=False):
+    if workbook:
         data = data.split(br"\input{setup}", 1)[1]
     pre, rest = data.split(br"\begin{document}", 1)
     body, tail = rest.split(br"\end{document}", 1)
@@ -69,8 +71,8 @@ def build(ref):
     common["LICENSE"] = read("LICENSE")
     for name in ("main.tex", "README.md", "README-zh.md"):
         common[name] = read("packaging/" + name)
-    for source, target in (("content", "content"), ("guide", "workbook")):
-        pre, body = split_document(read(f"example/{source}.tex"), source == "guide")
+    for target in ("content", "workbook"):
+        pre, body = split_document(read(f"example/{target}.tex"), target == "workbook")
         common[target + "-preamble.tex"] = pre
         common[target + ".tex"] = body
 
@@ -80,6 +82,9 @@ def build(ref):
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         work = Path(tmp)
         (work / "sysuthesis.dtx").write_bytes(dtx)
+        (work / "chapters").mkdir()
+        for name in ("front-lists.tex", "chapters/symbols.tex", "chapters/abbreviations.tex"):
+            (work / name).write_bytes(common[name])
         (work / "charts").mkdir()
         for chart in CHARTS.split():
             path = f"charts/{chart}.tex"
@@ -89,18 +94,32 @@ def build(ref):
         for path, data in chapters.items():
             (work / path).write_bytes(data)
         (work / "references.bib").write_bytes(common["references.bib"])
-        for name in ("gb7714-2025.bbx", "gb7714-2025.cbx"):
+        for name in STYLES:
             (work / name).write_bytes(read("example/" + name))
+        # Each biblatex style needs its own preamble, Biber job and auxiliary files.
+        for version in VERSIONS:
+            (work / f"citation-{version}.tex").write_text(
+                rf"\PassOptionsToPackage{{style=gb7714-{version}}}{{biblatex}}"
+                r"\input{manual/citation-sample}" + "\n")
         manual = "sysuthesis-manual"
         (work / (manual + ".tex")).write_bytes(read("packaging/" + manual + ".tex"))
         docker("sh", "-ec", """
           cd /work
           xetex -no-shell-escape -halt-on-error -interaction=batchmode sysuthesis.dtx
+          for src in citation-*.tex; do
+            job=${src%.tex}
+            latexmk -norc -silent -xelatex -no-shell-escape -halt-on-error "$src"
+            test -s "$job.bbl"
+            if grep -E 'Missing character:|Overfull|undefined|Empty bibliography' "$job.log"; then exit 1; fi
+            mv "$job.pdf" manual/
+          done
           latexmk -norc -silent -xelatex -no-shell-escape -halt-on-error sysuthesis-manual.tex
           test -s sysuthesis-manual.bbl
           if grep -E 'Missing character:|Overfull|Warning:' sysuthesis-manual.log; then exit 1; fi
         """, mounts=[(work, "/work")])
         ctan = {**common, **chapters}
+        for preview in PREVIEWS:
+            ctan[preview] = (work / preview).read_bytes()
         for ext in ("tex", "pdf"):
             filename = manual + "." + ext
             ctan[filename] = (work / filename).read_bytes()

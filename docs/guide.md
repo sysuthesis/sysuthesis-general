@@ -1,6 +1,6 @@
 # SYSUThesis 论文写作与排版手册
 
-第一次使用可先下载[Beta.3 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip)和[完整手册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-manual.pdf)，直接用浏览器写作。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
+第一次使用可先下载[Beta.4 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip)和[完整手册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-manual.pdf)，直接用浏览器写作。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
 
 [LaTeX 入门](#latex-入门) · [项目文件结构](#项目文件结构) · [第一次编译](#第一次编译) · [跟做一次完整修改](#跟做一次完整修改) · [填写封面和摘要](#填写封面和摘要) · [常用版式速查](#常用版式速查) · [分章与目录](#分章与目录) · [插图和表格](#插图和表格) · [公式与定理](#公式与定理) · [算法与代码](#算法与代码) · [文献与脚注](#文献与脚注) · [附录与致谢](#附录与致谢) · [盲审与定稿](#盲审与定稿) · [排错](#排错)
 
@@ -40,7 +40,7 @@
 | 添加宏包 | `content-preamble.tex` | `example/content.tex` 的导言区 |
 | 摘要、正文、分章 | `content.tex`、`chapters/` | `example/content.tex`、`example/chapters/` |
 | 图表与文献库 | `charts/`、`references.bib` | `example/charts/`、`example/references.bib` |
-| 练习册 | `workbook-preamble.tex`、`workbook.tex` | `example/guide.tex` |
+| 练习册 | `workbook-preamble.tex`、`workbook.tex` | `example/workbook.tex` |
 
 练习写完后，只将正文片段移入模板，保留模板原有的文档类、文档环境和目录。项目中的 `.cls` 是文档类，`.sty` 是宏包，通常不需要修改。备份时保留源码、文献、样式、图片和定稿 PDF。`.aux`、`.toc`、`.bcf`、`.bbl` 是可重新生成的辅助文件，`.log` 是排错日志。
 
@@ -48,7 +48,7 @@
 
 本地写作也可用内置文档类和文献样式的项目包。参阅[本地安装](distribution.md#本地安装)，选择 Docker 或完整 TeX 环境即可。
 
-在线用户请下载[Beta.3 共用项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip)，在 Overleaf 或 TeXPage 导入 ZIP 并选择 XeLaTeX。项目包以 `main.tex` 为入口，本手册下文的 `example/` 路径在 ZIP 中对应根目录，导言区和正文分别放在 `content-preamble.tex` 和 `content.tex`。练习册对应 `workbook-preamble.tex` 与 `workbook.tex`。不要在这些文件中再添加文档起止命令。参阅[发行包与迁移](distribution.md)。
+在线用户请下载[Beta.4 共用项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip)，在 Overleaf 或 TeXPage 导入 ZIP 并选择 XeLaTeX。项目包以 `main.tex` 为入口，本手册下文的 `example/` 路径在 ZIP 中对应根目录，导言区和正文分别放在 `content-preamble.tex` 和 `content.tex`。练习册对应 `workbook-preamble.tex` 与 `workbook.tex`。不要在这些文件中再添加文档起止命令。参阅[发行包与迁移](distribution.md)。
 
 
 安装并启动 Docker，确认 `docker version` 同时显示客户端和服务端版本。macOS、Linux 用终端，Windows 可在已接通 Docker 的 WSL 中运行。下载 ZIP 并解压，或按下列命令克隆。已解压的用户从包含 `build-docker` 的目录运行最后两行即可。
@@ -57,20 +57,22 @@
 git clone https://github.com/sysuthesis/thesis.git
 cd thesis
 ./build-docker master electronic
-./build-docker guide
+./build-docker workbook
 ```
 
-第一份成品是 `build/master-electronic.pdf`。第二份是 `build/guide.pdf`，可对照[排版练习册源码](../example/guide.tex)学习。练习册省略封面和摘要，专门展示正文排版。无需把它整体插入论文。
+第一份成品是 `build/master-electronic.pdf`。第二份是 `build/sysuthesis-workbook.pdf`，可对照[排版练习册源码](../example/workbook.tex)学习。练习册省略封面和摘要，专门展示正文排版。无需把它整体插入论文。
+
+旧命令 `./build-docker guide` 会同时写出新文件和 `build/guide.pdf`，方便已有脚本继续工作。在新版在线项目的 `main.tex` 中，`OutputMode` 可填 `workbook` 或旧值 `guide`。
 
 | 练习册印刷页码 | 可复制的场景 | 额外宏包 |
 | --- | --- | --- |
-| I–III | 目录、插图目录、表格目录 | 无 |
+| I–V | 目录、插图目录、表格目录、符号说明表和缩略语表 | 无 |
 | 1 | 脚注、列表、定义、带编号的多行公式、定理与证明 | 定理示例用 `keytheorems` |
 | 2–3 | 并排子图、三线表、重复表头和续表 | `subcaption`、`longtable` |
 | 4 | 算法伪代码、Python 源码 | `algorithm2e`、`listings` |
 | 5 | 从计数到加权结果、并列公式和复算代码 | `listings` |
 | 6–11 | 12 种统计图与示意图 | `pgfplots`、TikZ |
-| 12–13 | 文献、附录和字段释义 | 无 |
+| 12–14 | 常用文献类型、参考文献、附录和字段释义 | 无 |
 
 **选择入口。** 第一个参数是 `bachelor`（本科）、`master`（硕士）或 `doctor`（博士），第二个是 `blind`、`electronic` 或 `print`。只写学位会依次生成三个版本。完全省略参数生成九份论文，练习册单独编译。第一次拉取镜像较慢，后续可复用本地镜像。
 
@@ -185,7 +187,7 @@ State the question, method, main finding and limitations.
 
 ## 常用版式速查
 
-[下载 v1.3.0-beta.3 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-manual.pdf)。第 6 章展示常用版式，第 9 章讲解引用与脚注，第 13 章逐页展示十二种图表和源码，附录 G 介绍常用工具与开发环境。下表中的设置可先在副本中练习，正式论文请核对学院要求。
+[下载 v1.3.0-beta.4 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-manual.pdf)。第 6 章展示常用版式，第 9 章讲解引用与脚注，第 13 章逐页展示十二种图表和源码，附录 G 介绍常用工具与开发环境。下表中的设置可先在副本中练习，正式论文请核对学院要求。
 
 | 目的 | 示例 | 注意事项 |
 | --- | --- | --- |
@@ -240,6 +242,23 @@ State the question, method, main finding and limitations.
 
 空一行分段，避免用多个 `\\` 垫空白。标题和编号由模板处理。`\chapter*` 不编号，也不会自动写入目录。需要图表目录时，在 `\tableofcontents` 后、`\mainmatter` 前加 `\listoffigures` 和 `\listoftables`。没有相应内容可不加。
 
+### 可选前置页与关键词
+
+通用模板的 `content.tex` 已预留以下四行，按院系要求取消相应注释。练习册默认全部开启。使用旧版时请连同扩展和章节文件一起更新。
+
+```tex
+\tableofcontents
+\listoffigures
+\listoftables
+\input{chapters/symbols}
+\input{chapters/abbreviations}
+\mainmatter
+```
+
+图表目录会读取题名，长题名用 `\caption[目录短名]{正文完整题名}`。重新编译到页码稳定。编辑[符号说明表](../example/chapters/symbols.tex)和[缩略语表](../example/chapters/abbreviations.tex)中的三列条目，表头会在新页重复。它们不占用正文表号。四项沿用前置页页码并带有 PDF 书签。
+
+`setup.tex` 中用 `keywords` 填中文、`keywords*` 填英文，均用英文逗号分隔，按同一顺序填写。普通短语整组换行。摘要环境会在结尾自动输出关键词，正文中不用重复输入。
+
 **路径和引用。** 编译工作目录是 `example/`，即使在子文件里也从这里写相对路径。章节、图、表、公式、附录分别用 `ch:`、`fig:`、`tab:`、`eq:`、`app:` 前缀，每个标签全篇唯一。引用页码用 `\pageref{ch:method}`。
 
 ## 插图和表格
@@ -277,7 +296,7 @@ State the question, method, main finding and limitations.
 
 ### 十二种可编辑图表
 
-[下载练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf)并打开第 5 章。每幅图都是独立的矢量绘图源码，可在 [charts](../example/charts) 中直接修改。下表按正文印刷页码排列，PDF 阅读器中的物理页码需加 3。
+[下载练习册](../README.md#排版练习册)并打开第 5 章。每幅图都是独立的矢量绘图源码，可在 [charts](../example/charts) 中直接修改。下表按正文印刷页码排列，PDF 阅读器中的物理页码需加 3。
 
 | 页 | 场景与源码 | 如何替换数据 |
 | --- | --- | --- |
@@ -294,7 +313,7 @@ State the question, method, main finding and limitations.
 | 11 | [误差棒图](../example/charts/errorbars.tex) | 输入均值和误差幅度，注明标准差、标准误或置信区间 |
 | 11 | [甘特图](../example/charts/gantt.tex) | 修改任务名、起止周及颜色，扩展工期时同步调整周数 |
 
-在 `example/setup.tex` 开头增加 `\input{charts/style}`，然后将以下环境放进正文章节。若练习册也要编译，请把 `guide.tex` 中相同的样式导入移除，避免重复定义。下面以折线图为例，其他图只需替换文件名、图题和标签。
+在 `example/setup.tex` 开头增加 `\input{charts/style}`，然后将以下环境放进正文章节。若练习册也要编译，请把 `workbook.tex` 中相同的样式导入移除，避免重复定义。下面以折线图为例，其他图只需替换文件名、图题和标签。
 
 ```tex
 egin{figure}[htbp]
@@ -356,7 +375,7 @@ valid = total > 0
 
 ## 文献与脚注
 
-从 v1.2.0 起，`setup.tex` 默认使用 `backend=biblatex,resource=references.bib,style=gb7714-2025`。Beta.3 写作包已包含全部三种文献样式。若学院指定 GB/T 7714-2015，只改为 `style=gb7714-2015`；著者—出版年制使用 `style=gb7714-2025ay`。修改后清理旧辅助文件，重新编译。
+从 v1.2.0 起，`setup.tex` 默认使用 `backend=biblatex,resource=references.bib,style=gb7714-2025`。Beta.4 写作包已包含全部三种文献样式。若学院指定 GB/T 7714-2015，只改为 `style=gb7714-2015`；著者—出版年制使用 `style=gb7714-2025ay`。修改后清理旧辅助文件，重新编译。
 
 
 在 `references.bib` 追加文献条目。现有 `cochran` 是书籍示例。下面是期刊条目的填写框架，使用前替换为核实过的真实信息。
@@ -373,7 +392,9 @@ valid = total > 0
 }
 ```
 
-- 一般引用用 `\cite{cochran}`，括号引用用 `\parencite{cochran}`，需要作者融入句子时用 `	extcite{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
+手册第 10 章按类型对照 `.bib` 源码与实际排印结果。[示例库](../example/references.bib)里以 `demo` 开头的 20 条记录均为虚构练习材料。可在练习册试写 `\cite{demopaper,demoenglish}`，对照文末编号。正式写作请换成实际查阅的文献，避免用 `\nocite{*}` 把所有示例列入文献表。
+
+- 一般引用用 `\cite{cochran}`，括号引用用 `\parencite{cochran}`，需要作者融入句子时用 `\textcite{cochran}`。同处多篇用 `\cite{cochran,survey2026}`，先添加第二个条目。
 - BibTeX 作者之间用 `and`，英文姓名可按 `Family, Given` 填写。题名中要保留大小写的缩写用大括号保护，如 `{GIS}`。
 - 补充解释用 `\footnote{这里说明调查口径。}`。脚注和文献引用用途不同。正文中的百分号、下划线、与号、井号分别写作 `\%`、`\_`、`\&`、`\#`。
 - 本项目由 latexmk 自动调用 Biber，未引用的条目默认不列出。保留 `\appendix`，该命令触发参考文献输出。不要额外写一遍 `\bibliography`。

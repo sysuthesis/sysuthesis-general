@@ -1,16 +1,16 @@
 \topic{在浏览器里完成第一次编译}\label{cloud}
 \sub{Overleaf}
-1.\quad 登录后新建项目，选上传项目，将\href{\projecturl}{内置项目 ZIP} 整包上传。也可以使用\href{https://www.overleaf.com/docs?snip_uri=https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip}{直接导入入口}。若远程读取失败，改为手动上传同一 ZIP。\par
-2.\quad 在项目设置中将主文档设为 \file{main.tex}，编译器设为 XeLaTeX。先保留默认设置编译，等目录和参考文献出现。\par
+1.\quad 登录后新建项目，选上传项目，将\href{\projecturl}{内置项目 ZIP} 整包上传。也可以使用\href{https://www.overleaf.com/docs?snip_uri=https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip}{直接导入入口}。若远程读取失败，改为手动上传同一 ZIP。\par
+2.\quad 在项目设置中将主文档设为 \file{main.tex}，编译器设为 \XeLaTeX{}。先保留默认设置编译，等目录和参考文献出现。\par
 3.\quad 在 \file{setup.tex} 把题名改为“校园座位观测练习”，再编译。预览中的中文题名应随之变化。\par
 \sub{TeXPage}
 1.\quad 登录\href{https://www.texpage.com/}{TeXPage}，用导入压缩包的方式建立项目。展开文件列表，检查 \file{main.tex} 与 \file{setup.tex} 同级，目录 \file{chapters/} 和 \file{charts/} 均在。\par
-2.\quad 在项目编译设置中选 XeLaTeX 和 \file{main.tex}。确认平台自动处理文献。若引用未解析，按附录 C 先检查日志。\par
+2.\quad 在项目编译设置中选 \XeLaTeX{} 和 \file{main.tex}。确认平台自动处理文献。若引用未解析，按附录 C 先检查日志。\par
 3.\quad 打开主文件切换为硕士盲审，重新编译。检查匿名处理后再下载 PDF。平台的按钮名称与可选环境可能随版本变化。\par
 \sub{两个平台都适用的检查}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 现象 & 最先检查\\\midrule
-预览仍是练习册 & 将输出模式从 \file{guide} 改成 \file{electronic}。\\
+预览仍是练习册 & 将输出模式从 \file{workbook} 改成 \file{electronic}。\\
 编辑后没有变化 & 确认没有打开另一个副本，检查主文件和第一条错误。\\
 大图编译超时 & 在副本中只引入一张图，确认问题所在，再考虑本地编译。\\
 \bottomrule
@@ -20,7 +20,7 @@
 \sub{先验证终端，再使用编辑器}
 用 VS Code 打开解压后的整个文件夹。在集成终端运行第~\pageref{start}~页的命令。成功生成 PDF 后，再配置编辑器快捷方式。
 \sub{已有 Docker 的读者}
-用扩展面板搜索 LaTeX Workshop，核对发布者 James Yu。扩展用于编辑与预览。要让构建按钮也运行本包的脚本，在项目的 \file{.vscode/settings.json} 合并以下配置。适用于 macOS、Linux 或 VS Code 的 WSL 窗口。
+用扩展面板搜索 \LaTeX{} Workshop，核对发布者 James Yu。扩展用于编辑与预览。要让构建按钮也运行本包的脚本，在项目的 \file{.vscode/settings.json} 合并以下配置。适用于 macOS、Linux 或 VS Code 的 WSL 窗口。
 \begin{jsonblock}
 {
   "latex-workshop.latex.tools": [{
@@ -36,7 +36,7 @@
   "latex-workshop.latex.autoBuild.run": "never"
 }
 \end{jsonblock}
-打开 \file{main.tex}，通过命令面板选择 LaTeX Workshop 的配方构建命令，选 \file{SYSU Docker}。完成后用扩展的 PDF 预览命令打开结果。脚本仅导出 PDF，未导出反向搜索文件。每次修改后保存并手动构建。
-\sub{已有完整 TeX Live 的读者}
+打开 \file{main.tex}，通过命令面板选择 \LaTeX{} Workshop 的配方构建命令，选 \file{SYSU Docker}。完成后用扩展的 PDF 预览命令打开结果。脚本仅导出 PDF，未导出反向搜索文件。每次修改后保存并手动构建。
+\sub{已有完整 \TeX{} Live 的读者}
 无需上面的 Docker 配方。在终端运行 \file{latexmk -xelatex main.tex}，打开 \file{main.pdf}。若编辑器与终端看到的程序不同，重启编辑器后再试。
 \tryit{保留原配置}{已有工具和配方时，把新条目追加到对应数组。不要用整段示例覆盖其他项目设置。}

@@ -1,16 +1,30 @@
 % !TeX program = xelatex
 % SYSUThesis General — change only the two values below, then recompile.
 % 学位：bachelor 本科 / master 硕士 / doctor 博士
-% 输出：electronic 电子版 / blind 盲审 / print 双面 / guide 排版练习册
+% 输出：electronic 电子版 / blind 盲审 / print 双面 / workbook 排版练习册
 \def\DegreeName{bachelor}
 \def\OutputMode{electronic}
 
+% Check before the upstream class suggests an engine unsupported by this template.
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \GenericError{}{Select XeLaTeX for main.tex}
+    {Change the project compiler to XeLaTeX and recompile from scratch.}
+    {Locally run latexmk -xelatex main.tex.}
+  \expandafter\stop
+\fi
 \RequirePackage{etoolbox}
-\newcommand{\InvalidChoice}{\GenericError{}{Invalid degree or mode in main.tex}
-  {Check the first two settings in main.tex}{Use the exact lowercase names.}\stop}
+\newcommand{\InvalidChoice}[2]{%
+  \GenericError{}{Invalid #1 in main.tex. Use #2}
+    {Edit #1 at the top of main.tex, then recompile.}
+    {Use lowercase names without spaces.}\stop}
 \ifdefstring{\DegreeName}{bachelor}{}{%
-  \ifdefstring{\DegreeName}{master}{}{\ifdefstring{\DegreeName}{doctor}{}{\InvalidChoice}}}
-\ifdefstring{\OutputMode}{guide}{%
+  \ifdefstring{\DegreeName}{master}{}{\ifdefstring{\DegreeName}{doctor}{}{%
+    \InvalidChoice{DegreeName}{bachelor, master or doctor}}}}
+% Older projects used guide for the same workbook.
+\ifdefstring{\OutputMode}{guide}{\def\OutputMode{workbook}}{}
+\ifdefstring{\OutputMode}{workbook}{%
+  \typeout{SYSUThesis: workbook (degree ignored)}%
   \def\DegreeName{master}\def\OutputMode{blind}\def\BodyFile{workbook}%
 }{\def\BodyFile{content}}
 \ifdefstring{\OutputMode}{blind}{\PassOptionsToClass{oneside,anonymous}{sysuthesis}}{%
@@ -18,7 +32,9 @@
     \ifdefstring{\OutputMode}{electronic}{%
       \ifdefstring{\DegreeName}{bachelor}{\PassOptionsToClass{oneside}{sysuthesis}}
         {\PassOptionsToClass{twoside}{sysuthesis}}%
-    }{\InvalidChoice}}}
+    }{\InvalidChoice{OutputMode}{electronic, blind, print or workbook}}}}
+\ifdefstring{\BodyFile}{content}{%
+  \typeout{SYSUThesis: \DegreeName\space / \OutputMode}}{}
 \documentclass{sysuthesis}
 \edef\SetDegree{\noexpand\sysusetup[option]{type=\DegreeName}}
 \SetDegree

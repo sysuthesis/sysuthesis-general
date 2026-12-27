@@ -36,6 +36,6 @@
 
 ## 从旧仓库迁移
 
-本模板原在 sysuthesis/thesis 仓库发布，最后一版为 v1.3.0-beta.5。现仓库的版本号从 v0.1.0 重新开始。
+本模板原在 sysuthesis/thesis 仓库发布。两个仓库的版本号分别编排，现仓库的所有版本都比旧仓库新。
 
 保留原工程备份，在新工程中迁移正文、图表、文献和个人配置。不要直接覆盖新的 setup.tex、sysuthesis-general.sty 或 main.tex。旧 content.tex 的文档环境、导言区不要复制到在线包的正文中。原仓库的 Docker 命令仍可使用。

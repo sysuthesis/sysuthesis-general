@@ -1,5 +1,5 @@
 \chapter{版本迁移}\label{app:migration}
-本模板原在 \href{https://github.com/sysuthesis/thesis}{sysuthesis/thesis} 仓库发布，版本号为 v1.0.0 至 v1.3.0-beta.5。迁到现仓库后，版本号从 v0.1.0 重新开始，因此 v0.1.0 比这些版本更新。
+本模板原在 \href{https://github.com/sysuthesis/thesis}{sysuthesis/thesis} 仓库发布。两个仓库的版本号分别编排，现仓库的所有版本都比旧仓库新。
 
 不要用新文件直接覆盖旧项目。请在新文件夹中解压当前写作包，编译示例，再逐项迁移内容。
 \begin{reftable}
@@ -16,10 +16,10 @@
 \end{tabularx}
 \end{reftable}
 
-\section{从 v1.1.0 迁移}
+\section{使用 BibTeX 的旧项目}
 将 \cs{citep} 改为 \cs{cite} 或 \cs{parencite}。文献处理工具改为 Biber。
 
-\section{从 v1.2.0 及 v1.3.0 测试版迁移}
+\section{从旧仓库迁移后的变化}
 练习册由 \file{guide.pdf} 更名为 \file{sysuthesis-workbook.pdf}，对应的 \key{OutputMode} 由 \key{guide} 改为 \key{workbook}，旧值仍可使用。写作包内置了 2015 版文献样式和 Docker 脚本。
 
 本科论文的默认文献样式由 GB/T 7714—2025 改为 GB/T 7714—2015。需要沿用 2025 版时，按\secref{sec:bibstyle}修改。

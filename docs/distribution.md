@@ -71,7 +71,7 @@ kpsewhich gb7714-2025.cbx
 
 ## 旧项目迁移
 
-以下步骤适用于从 [sysuthesis/thesis](https://github.com/sysuthesis/thesis) 的 v1.x 版本迁移。现仓库的版本号从 v0.1.0 重新开始，内容接续 v1.3.0-beta.5。
+以下步骤适用于从旧仓库 [sysuthesis/thesis](https://github.com/sysuthesis/thesis) 迁移。两个仓库的版本号分别编排，现仓库的所有版本都比旧仓库新。
 
 1. 保留旧项目副本，先试编全新示例。已有 Docker 命令和九个入口继续可用。
 2. 按字段迁移 `setup.tex` 中的题名、关键词、专业。版式和匿名逻辑已移入扩展，旧设置不要整份覆盖。迁移身份信息到私人目录。

@@ -62,7 +62,7 @@ cd sysuthesis-general
 
 第一份成品是 `build/master-electronic.pdf`。第二份是 `build/sysuthesis-workbook.pdf`，可对照[排版练习册源码](../example/workbook.tex)学习。练习册省略封面和摘要，专门展示正文排版。无需把它整体插入论文。
 
-旧命令 `./build-docker guide` 会同时写出新文件和 `build/guide.pdf`，方便已有脚本继续工作。在新版在线项目的 `main.tex` 中，`OutputMode` 可填 `workbook` 或旧值 `guide`。
+旧命令 `./build-docker guide` 会同时写出新文件和 `build/guide.pdf`，方便已有脚本继续工作。在写作 ZIP 的 `main.tex` 中，`OutputMode` 可填 `workbook` 或旧值 `guide`。
 
 | 练习册印刷页码 | 可复制的场景 | 额外宏包 |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ State the question, method, main finding and limitations.
 
 ### 可选前置页与关键词
 
-通用模板的 `content.tex` 已预留以下四行，按院系要求取消相应注释。练习册默认全部开启。使用旧版时请连同扩展和章节文件一起更新。
+通用模板的 `content.tex` 已预留以下四行，按院系要求取消相应注释。练习册默认全部开启。从旧项目迁移时，请连同扩展和章节文件一起更新。
 
 ```tex
 \tableofcontents

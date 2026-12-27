@@ -1,0 +1,7 @@
+\begin{tikzpicture}
+\begin{axis}[study,xmin=8,xmax=20,ymin=0,ymax=100,
+  xtick={9,14,19},xticklabels={09:00,14:00,19:00},
+  ylabel={利用率（\%）},nodes near coords,clip=false]
+  \addplot[roomA,mark=*,mark size=2.6pt] coordinates {(9,40) (14,70) (19,90)};
+\end{axis}
+\end{tikzpicture}

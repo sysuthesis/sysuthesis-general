@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[study,ybar,bar width=14mm,ymin=0,ymax=110,
+  ytick={0,25,50,75,100},ylabel={利用率（\%）},
+  symbolic x coords={工作日,周末},xtick=data,enlarge x limits=.65,
+  nodes near coords,legend style={at={(.5,1.02)},anchor=south}]
+  \addplot[draw=roomA,fill=roomA!80] coordinates {(工作日,90) (周末,57.5)};
+  \addplot[draw=roomB,pattern=north east lines,pattern color=roomB]
+    coordinates {(工作日,50) (周末,85)};
+  \legend{甲室,乙室}
+\end{axis}
+\end{tikzpicture}

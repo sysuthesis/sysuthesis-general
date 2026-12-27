@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,node distance=9mm and 13mm]
+\node[stepbox] (raw) {导入观测记录};
+\node[query,right=of raw] (ok) {容量有效？};
+\node[stepbox,right=of ok] (rate) {计算利用率};
+\node[actionbox,below=of ok] (audit) {记录异常原因};
+\node[stepbox,below=of rate] (pool) {按日型汇总};
+\node[stepbox,below=of raw] (log) {生成异常清单};
+\draw[edgepath] (raw)--(ok);
+\draw[edgepath] (ok)--node[answer,above]{是}(rate);
+\draw[edgepath] (ok)--node[answer,right]{否}(audit);
+\draw[edgepath] (audit)--(log);
+\draw[edgepath] (rate)--(pool);
+\end{tikzpicture}

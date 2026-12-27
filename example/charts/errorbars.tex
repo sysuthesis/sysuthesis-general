@@ -1,0 +1,9 @@
+% 均值和样本标准差，单位均为百分点尺度，n=6。
+\begin{tikzpicture}
+\begin{axis}[study,xmin=.4,xmax=2.6,ymin=0,ymax=100,
+  xtick={1,2},xticklabels={甲室,乙室},ylabel={利用率（\%）}]
+  \addplot[only marks,mark=*,mark size=3pt,roomA,
+    error bars/.cd,y dir=both,y explicit,error bar style={thick,ink}]
+    coordinates {(1,79.1667) +- (0,17.15129) (2,61.6667) +- (0,18.61899)};
+\end{axis}
+\end{tikzpicture}

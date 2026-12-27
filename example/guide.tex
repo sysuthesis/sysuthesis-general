@@ -4,6 +4,7 @@
 \def\DegreeName{master}
 \def\OutputMode{blind}
 \input{setup}
+\input{charts/style}
 \sysusetup[info]{title={论文排版练习册},keywords={排版,图表,引用}}
 \usepackage{subcaption,longtable,listings,keytheorems}
 \usepackage[ruled]{algorithm2e}
@@ -131,6 +132,40 @@ def occupancy(n, total):
         return None
     return n / total
 \end{lstlisting}
+\chapter{从原始记录到可复核的结论}
+\section{选择分母}
+两间自习室的利用率分别为 90\% 和 50\%。怎样把它们写进摘要？先看表~\ref{tab:denominator}。前两列保留原始计数，最后一列才给出比率，读者可以据此重算合计值。
+\begin{table}[ht]
+\centering
+\caption{按座位数汇总的利用率}\label{tab:denominator}
+\begin{tabular}{lrrr}
+\toprule
+房间 & 占用数 & 容量 & 利用率\\
+\midrule
+甲 & 72 & 80 & 90.00\%\\
+乙 & 20 & 40 & 50.00\%\\
+\midrule
+合计 & 92 & 120 & 76.67\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{并列呈现两种计算口径}
+\begin{align}
+  R_{\mathrm{room}} &= \tfrac12(0.9+0.5)=70\%,\label{eq:room}\\
+  R_{\mathrm{seat}} &= (72+20)/(80+40)\approx76.67\%.\label{eq:seat}
+\end{align}
+式~\eqref{eq:room} 给每个房间相同的权重，式~\eqref{eq:seat} 给每个座位相同的权重。二者之差约为 6.67 个百分点。汇报时说明对象、分母和时点，避免只写“平均利用率较高”。
+
+\section{让读者复算}
+\begin{lstlisting}[language=Python,basicstyle=\small\ttfamily,frame=single]
+rooms = [(72, 80), (20, 40)]
+by_room = sum(n / c for n, c in rooms) / len(rooms)
+by_seat = sum(n for n, c in rooms) / sum(c for n, c in rooms)
+print(f"{by_room:.2%}", f"{by_seat:.2%}")
+\end{lstlisting}
+运行结果应为 70.00\% 和 76.67\%。保留计算过程的精度，在最终输出时统一舍入。字段说明见附录~\ref{app:fields}。
+\input{charts/gallery}
 \appendix
 \chapter{字段定义}\label{app:fields}
 \begin{description}

@@ -2,7 +2,7 @@
 
 一份正文，按学位和用途生成盲审、电子提交、双面印刷三种 PDF。由校友社区维护，未经学校认证。提交前请先看[规范对照与例外](docs/requirements.md)，再核对本学院当届通知。[MBA 专用模板](https://github.com/sysuthesis/mbathesis)单独维护。
 
-**[中文使用手册](docs/guide.md)** · [排版练习册源码](example/guide.tex) · [下载九份论文样例](https://github.com/sysuthesis/thesis/releases/latest)
+**[中文使用手册](docs/guide.md)** · [下载排版练习册 PDF](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [排版练习册源码](example/guide.tex) · [下载九份论文样例](https://github.com/sysuthesis/thesis/releases/latest)
 
 | 我想做什么 | 阅读位置 |
 | --- | --- |
@@ -10,6 +10,12 @@
 | 插图、三线表、跨页续表、自动编号 | [插图和表格](docs/guide.md#插图和表格) · [公式与定理](docs/guide.md#公式与定理) |
 | 排算法、贴代码、插入引用和脚注 | [算法与代码](docs/guide.md#算法与代码) · [文献与脚注](docs/guide.md#文献与脚注) |
 | 准备附录、匿名稿、签名页与印刷稿 | [附录与致谢](docs/guide.md#附录与致谢) · [盲审与定稿](docs/guide.md#盲审与定稿) · [排错](docs/guide.md#排错) |
+
+## 示例内容
+
+本科示例从校园自习室的分时计数出发，比较两间自习室在工作日和周末的利用率。硕士示例进一步讨论分层加权、复核阈值和敏感性分析。博士示例增加缺失观测的上下界证明与反例。附录提供 Python 复算代码，全部为模拟数据。
+
+[十二种可编辑图表](docs/guide.md#十二种可编辑图表)包括折线图、饼图、分组柱状图、散点图、流程图、决策树、热力图、区间图、直方图、箱线图、误差棒图和甘特图。每张图都有[独立源码](example/charts)。
 
 ## 快速开始
 
@@ -65,7 +71,7 @@ python3 tests/check.py
 
 ## 自动验证与发布
 
-[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），保存 7 天。练习册不进入 Release。
+[GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在每次推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），保存 7 天。
 
 只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 
@@ -74,4 +80,4 @@ git tag -a v1.0.1 -m 'SYSUThesis v1.0.1' HEAD
 git push origin refs/tags/v1.0.1
 ```
 
-发布任务直接使用本次验证通过的九份 PDF。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。
+发布任务直接使用本次验证通过的九份论文 PDF 和排版练习册 `guide.pdf`，共十份 PDF。验证失败、标签已移动或删除时不会发布。工作流不覆盖已有 Release。请在推送前确认示例中没有私人论文或签字材料。

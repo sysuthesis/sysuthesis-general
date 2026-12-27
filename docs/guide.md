@@ -23,7 +23,9 @@ cd thesis
 | 1 | 脚注、列表、定义、带编号的多行公式、定理与证明 | 定理示例用 `keytheorems` |
 | 2–3 | 并排子图、三线表、重复表头和续表 | `subcaption`、`longtable` |
 | 4 | 算法伪代码、Python 源码 | `algorithm2e`、`listings` |
-| 5–6 | 文献、附录和字段释义 | 无 |
+| 5 | 从计数到加权结果、并列公式和复算代码 | `listings` |
+| 6–11 | 12 种统计图与示意图 | `pgfplots`、TikZ |
+| 12–13 | 文献、附录和字段释义 | 无 |
 
 **选择入口。** 第一个参数是 `bachelor`（本科）、`master`（硕士）或 `doctor`（博士），第二个是 `blind`、`electronic` 或 `print`。只写学位会依次生成三个版本。完全省略参数生成九份论文，练习册单独编译。第一次拉取镜像较慢，后续可复用本地镜像。
 
@@ -69,6 +71,8 @@ State the question, method, main finding and limitations.
 本科中文摘要宜 300–500 字，硕士和博士一般分别不超过 1,200 和 2,000 字。具体来源、字体替代及学院例外见[规范核对表](requirements.md)。模板不会自动截断过长内容。
 
 ## 分章与目录
+
+仓库示例按学位选取[多日观测](../example/chapters/fieldwork.tex)、[加权估计](../example/chapters/weights.tex)和[缺测边界](../example/chapters/bounds.tex)。更换选题时请同时替换摘要、分章文件、结论和附录复算代码。
 
 短论文直接改 `content.tex`。长论文可创建 `example/chapters/`，将 `\mainmatter` 到 `\appendix` 之间的内容按章移到文件中，原位置改为
 
@@ -129,6 +133,38 @@ State the question, method, main finding and limitations.
 
 列格式 `lrr` 表示首列左对齐、后两列右对齐。长文本列可换成 `p{.45\linewidth}` 自动折行。跨页时在 `setup.tex` 增加 `\usepackage{longtable}`，按练习册复制整个 `longtable` 环境，直接放正文，外层不要套 `table`。`\endfirsthead` 前写首个表头，`\endhead` 前写续表标题和重复表头，`\endfoot` 前写转页提示，`\endlastfoot` 前写末页底线。只替换后面的数据行即可。
 
+### 十二种可编辑图表
+
+[下载练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf)并打开第 5 章。每幅图都是独立的矢量绘图源码，可在 [charts](../example/charts) 中直接修改。下表按正文印刷页码排列，PDF 阅读器中的物理页码需加 3。
+
+| 页 | 场景与源码 | 如何替换数据 |
+| --- | --- | --- |
+| 6 | [折线图](../example/charts/line.tex) | 修改 `coordinates` 中的时刻和百分数，保持时间顺序，按需调整刻度 |
+| 6 | [饼图](../example/charts/pie.tex) | 改顶部三类计数，扇区角度与占比自动计算。总数须为正，极小扇区需检查标签 |
+| 7 | [分组柱状图](../example/charts/bars.tex) | 两个系列使用相同的类别顺序，纵轴从零开始 |
+| 7 | [散点图](../example/charts/scatter.tex) | 每个点是一对观测。更新数据时同步调整重合标记和文字 |
+| 8 | [流程图](../example/charts/flow.tex) | 修改节点文字、相对位置与箭头，条件出口注明是或否 |
+| 8 | [决策树](../example/charts/tree.tex) | 按规则修改阈值和分支，核对边界值的走向 |
+| 9 | [热力图](../example/charts/heatmap.tex) | 修改日期与百分比矩阵。缺失值单独处理，不计为零 |
+| 9 | [区间图](../example/charts/interval.tex) | 每行填上下界，虚线标明决策阈值 |
+| 10 | [直方图](../example/charts/histogram.tex) | 输入各组左边界与频数，最后补右边界坐标；频数之和等于样本数 |
+| 10 | [箱线图](../example/charts/box.tex) | 输入须端、上下四分位数和中位数，离群点另填坐标 |
+| 11 | [误差棒图](../example/charts/errorbars.tex) | 输入均值和误差幅度，注明标准差、标准误或置信区间 |
+| 11 | [甘特图](../example/charts/gantt.tex) | 修改任务名、起止周及颜色，扩展工期时同步调整周数 |
+
+在 `example/setup.tex` 开头增加 `\input{charts/style}`，然后将以下环境放进正文章节。若练习册也要编译，请把 `guide.tex` 中相同的样式导入移除，避免重复定义。下面以折线图为例，其他图只需替换文件名、图题和标签。
+
+```tex
+egin{figure}[htbp]
+  \centering
+  \input{charts/line}
+  \caption{试测日自习室利用率}\label{fig:pilot}
+\end{figure}
+见图~ef{fig:pilot}。
+```
+
+图中的数值以教学案例为例。各图独立，修改一张图不会联动其他图或正文。改用自己的数据后，核对计量单位、图例、黑白打印效果及相邻图表的一致性。
+
 ## 公式与定理
 
 行内用 `$N>0$`。多行共用一个编号时，将 `aligned` 放在 `equation` 中。每行都需编号时改用 `align`，不要再嵌套 `equation`。
@@ -153,6 +189,8 @@ State the question, method, main finding and limitations.
 对各项的上下界分别求和，再除以正的样本数即可。
 \end{proof}
 ```
+
+证明末尾靠右的 **□** 表示“证毕”（Q.E.D.）。这是 `proof` 环境自动添加的结束符，无需手动输入。
 
 ## 算法与代码
 

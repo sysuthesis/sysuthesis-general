@@ -1,20 +1,34 @@
+\usepackage{listings}
+\ifDoctor
+  \usepackage{keytheorems}
+\fi
 \begin{document}
 \ThesisFront
 \frontmatter
 \begin{abstract}
-为说明分时观测能为校园自习空间管理提供哪些信息，本文以一间设有八十个座位的自习室为例，构造一组模拟数据，比较同一天早间、午后和晚间三个时点的座位利用率。观测时记录可用座位总数和正在使用的座位数，将临时停用的座位从总数中扣除，再按统一口径计算各时点的比例。结果显示，三个时点分别有三十二、五十六和七十二个座位正在使用，利用率依次为百分之四十、百分之七十和百分之九十。晚间观测时仅剩八个空位，比早间少四十个。尽管晚间观测值最高，单次记录仍无法确定高峰的起止时间，也无法判断是否有人因缺少座位而离开。若要据此决定是否延长开放时间，建议在多个教学周内分别抽取工作日和周末，加密晚间观测，并同步记录等候人数。示例仅用于说明分析方法，不能据此推断全校的实际座位需求。
+校园自习室的引导标识应当固定指向同一地点，还是随日期调整？本文用模拟数据先比较一间自习室早、中、晚三个时点的利用率，再对两间容量不同的自习室进行六日晚间配对观测。每次记录可用座位总数和正在使用的座位数，并核对空余数与占用数之和。试测时晚间利用率最高，达到百分之九十。进一步分组发现，工作日晚间甲室比乙室高四十个百分点，周末甲室反而低二十七点五个百分点。固定指引在周末可能把学生引向空位更少的房间。观察时点的空位数不能反映高峰持续时间，也不能直接推算等候人数。建议在不同教学周轮换观测日，增加临近时点的计数，并在试行分时引导前后比较等候时间。本文只演示研究设计与分析方法，所有记录均为模拟数据，不代表实际校区的座位需求。
+\ifBachelor\else
+按每周五个工作日、两个周末日加权后，两室合计利用率估计为 73.81\%。周五占用达到 102 座时，实际周利用率将达到 75\% 的复核阈值。
+\ifDoctor 不对周五需求作额外假设时，容量约束给出的周利用率范围为 62.86\% 至 77.14\%。\fi
+\fi
 \end{abstract}
 \begin{abstract*}
-We use simulated data from an 80-seat campus study room to examine what time sampling can tell space managers. At each observation, we divide the number of occupied seats by the number of available seats, excluding seats temporarily out of service. Morning, afternoon and evening counts of 32, 56 and 72 yield occupancy rates of 40, 70 and 90 percent. Only eight seats remain free in the evening, 40 fewer than in the morning. The highest observed rate tells us neither how long the peak lasts nor whether students leave for lack of seats. Before extending opening hours, we recommend sampling weekdays and weekends over several teaching weeks, observing more frequently in the evening and recording queues. These simulated observations cannot establish actual campus-wide demand.
+Should signs direct students to the same study room every evening? After a three-point pilot, we simulate six evenings of paired counts in two rooms. Room A leads by 40 percentage points on weekdays but trails by 27.5 points on weekends. Fixed signs may send students to the busier room. We propose measuring queues before and after changing the signs. These data describe no actual campus.
+\ifBachelor\else
+Weighting by day type yields a weekly estimate of 73.81\%. A Friday count of at least 102 seats would trigger a review at 75\%.
+\ifDoctor Without assumptions on Friday demand, capacity alone bounds weekly occupancy between 62.86\% and 77.14\%.\fi
+\fi
 \end{abstract*}
 \tableofcontents
 \mainmatter
 \chapter{绪论}
-自习室座位紧张的时段如何识别？本文用模拟数据说明分时观测的用途与局限。
+一名学生在自习室门口看到“附近还有空位”的提示，步行几分钟后却发现另一间教室同样拥挤。管理者据此提出两种方案：每天晚间增开一间教室，或者根据附近教室的空座情况改变引导方向。两种方案依赖不同的信息。前者需要知道整个区域是否缺座，后者需要知道空位分布在哪里。
+
+本文首先用单日试测确定值得加密观测的时点，再比较不同房间在同一时点的座位使用情况。我们预先提出一个可以被数据推翻的判断：如果甲室总是更拥挤，固定指向乙室的提示就有依据；只要两室的排序在周末反转，就需要重新评估固定指引。
 \section{相关研究}
-抽样设计需要先界定总体与抽样单位\cite{cochran}。本文以单个时点为观测单位，比较同一间自习室的使用情况。
+抽样设计需要先界定总体与抽样单位\cite{cochran}。本文把一次房间与时点的组合视为一条记录。计数可以回答“现在有多少空座”，而回答“今天有多少学生用过这间教室”还需要识别座位周转。两次观测中出现同一位使用者是允许的，不能将累计占用数解读为独立人数。
 \section{观测方法}
-本文选取早、中、晚三个时点记录已使用的座位数。若要估计全校平均利用率，还需设计覆盖不同日期和场地的抽样方案。
+试测时先核对平面图与现场可用座位数，再选取早、中、晚三个时点记录已使用的座位数。为减少重复计数，观察员从入口一侧逐排清点，随后反向清点空座；若两项之和与可用总数不符，须在离场前重新清点。若要估计全校平均利用率，还需设计覆盖不同日期和场地的抽样方案。
 \section{指标定义}
 设可用座位总数为 $N$，时点 $t$ 的已使用座位数为 $n_t$，则利用率为
 \begin{equation}\label{eq:rate}
@@ -45,12 +59,50 @@ We use simulated data from an 80-seat campus study room to examine what time sam
 \end{tabular}
 \caption{各时点座位利用率（模拟数据）}\label{fig:occupancy}
 \end{figure}
+\section{为何还需要第二间自习室}
+晚间甲室有八个空座。若附近乙室还有二十个空座，结伴前来的十名学生可以在乙室入座。若乙室只剩两座，同样的十人就必须分散就座。两个情景都符合甲室的试测记录，对应的应对措施却不相同。下一章据此把观察对象扩展到两间自习室。
+\input{chapters/fieldwork}
+\ifBachelor\else
+  \input{chapters/weights}
+  \ifDoctor
+    \input{chapters/bounds}
+  \fi
+\fi
 \chapter{结论}
+\noindent\textbf{研究发现。}
+甲室在工作日晚间更紧张，乙室在周末更紧张。若只能先试行一种措施，可以从按日型更换引导标识开始。记录换楼时间和排队时长，才能判断学生是否真正受益。
+\ifBachelor\else
+两室的目标周加权估计低于复核阈值，但工作日甲室与周末乙室均超过阈值。应将局部复核与全周扩容分开决策。
+\ifDoctor 定理~\ref{thm:bounds} 还说明，仅凭已观测记录无法唯一判定全周是否触发复核；下一步应优先限制周五占用数的不确定范围。\fi
+\fi
+\par\noindent\textbf{局限与后续工作。}
 三个时点中，晚间的空位最少。要判断是否需要延长开放时间，还应在闭馆前连续观测，并记录等候人数。
 % 文档类在此处自动插入参考文献。
 \appendix
 \chapter{观测记录说明}
 每次记录观测时间、可用座位总数和已使用座位数。临时停用的座位不计入分母。
+
+\section*{录入与复核}
+每个日期和房间只保留一条记录。对重复行先核对原始记录，不将两次计数相加。表~\ref{tab:paired} 可用以下代码复算。列表中前四项是工作日，后两项是周末。
+\begin{lstlisting}[language=Python,basicstyle=\small\ttfamily,frame=single]
+a = [72, 68, 76, 72, 48, 44]
+b = [20, 22, 18, 20, 32, 36]
+for seats, capacity in [(a, 80), (b, 40)]:
+    assert all(0 <= n <= capacity for n in seats)
+    print(sum(seats[:4]) / (4 * capacity))
+    print(sum(seats[4:]) / (2 * capacity))
+\end{lstlisting}
+\ifBachelor\else
+\section*{目标周复算}
+以下代码接续上一段，先按天合并两室，再按日型加权。
+\begin{lstlisting}[language=Python,basicstyle=\small\ttfamily,frame=single]
+daily = [x + y for x, y in zip(a, b)]
+work = sum(daily[:4]) / 4
+rest = sum(daily[4:]) / 2
+print((5 * work + 2 * rest) / 840)
+print(0.75 * 840 - sum(daily))
+\end{lstlisting}
+\fi
 \ifBlind\else
   \ifBachelor
     \begin{acknowledgements}

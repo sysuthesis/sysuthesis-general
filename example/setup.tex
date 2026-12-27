@@ -1,4 +1,6 @@
 \usepackage{etoolbox,booktabs}
+\newif\ifDoctor
+\ifdefstring{\DegreeName}{doctor}{\Doctortrue}{}
 \newif\ifBlind
 \newif\ifBachelor
 \ifdefstring{\DegreeName}{bachelor}{\Bachelortrue}{}

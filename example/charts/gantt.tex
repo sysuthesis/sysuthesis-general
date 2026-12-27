@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.05cm,y=.7cm,font=\small]
+\foreach \week in {1,...,8}{
+  \node at (\week-.5,0) {第\week 周};
+  \draw[black!18] (\week,-.45)--(\week,-4.5);
+}
+\foreach \row/\task/\start/\finish/\shade in {
+  1/设计与试测/1/2/ink,2/同步观测/3/5/roomA,
+  3/核对与分析/4/6/roomB,4/撰写与复核/7/8/ink}{
+  \node[anchor=east] at (0,-\row) {\task};
+  \fill[\shade,rounded corners=2pt] (\start-1,-\row-.24) rectangle (\finish,-\row+.24);
+}
+\end{tikzpicture}

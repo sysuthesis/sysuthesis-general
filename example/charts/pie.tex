@@ -1,0 +1,21 @@
+% 修改三类座位数后，角度和百分比会同步更新。
+\begin{tikzpicture}[font=\small]
+\def\usedA{72}\def\usedB{20}\def\freeSeats{28}
+\pgfmathsetmacro{\totalSeats}{\usedA+\usedB+\freeSeats}
+\foreach \before/\valueN/\shade/\labelText in {
+  0/\usedA/roomA/甲室已占,
+  \usedA/\usedB/roomB/乙室已占,
+  {\usedA+\usedB}/\freeSeats/ink!30/两室空余}{
+  \pgfmathsetmacro{\startAngle}{90-360*((\before)/\totalSeats)}
+  \pgfmathsetmacro{\endAngle}{\startAngle-360*(\valueN/\totalSeats)}
+  \pgfmathsetmacro{\middleAngle}{(\startAngle+\endAngle)/2}
+  \pgfmathsetmacro{\share}{100*(\valueN/\totalSeats)}
+  \filldraw[fill=\shade,draw=white,line width=1.2pt]
+    (0,0)--(\startAngle:2cm) arc (\startAngle:\endAngle:2cm)--cycle;
+  \pgfmathtruncatemacro{\sideSign}{cos(\middleAngle)>0?1:-1}
+  \ifnum\sideSign=1 \def\labelAnchor{west}\else\def\labelAnchor{east}\fi
+  \draw[ink] (\middleAngle:1.85cm)--(\middleAngle:2.3cm)--++(\sideSign*0.4,0)
+    node[anchor=\labelAnchor,align=center]{\labelText\\
+    \valueN~座（\pgfmathprintnumber[fixed,precision=1]{\share}\%）};
+}
+\end{tikzpicture}

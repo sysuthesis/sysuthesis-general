@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small]
+\node[stepbox] (root) at (0,0) {利用率达到 75\%？};
+\node[stepbox] (normal) at (-3.5,-1.6) {维持日常观测};
+\node[stepbox] (queue) at (2,-1.6) {连续两次有人等候？};
+\node[actionbox] (watch) at (0,-3.3) {加密观测};
+\node[actionbox] (staff) at (4,-3.3) {现场复核与引导};
+\foreach \parentNode/\childNode/\result in {
+  root/normal/否,root/queue/是,queue/watch/否,queue/staff/是}{
+  \draw[edgepath] (\parentNode.south)--node[answer,midway]{\result}(\childNode.north);
+}
+\end{tikzpicture}

@@ -1,0 +1,95 @@
+\chapter{如何为研究问题选图}
+\section{时点变化与总体构成}
+\begin{figure}[ht]
+\centering
+\input{charts/line}
+\caption{甲室试测日三个时点的利用率}\label{fig:line}
+\end{figure}
+图~\ref{fig:line} 的横轴按时间间隔排列。三个圆点表示实际设定的模拟观测时点，连线只帮助比较变化方向。缺少中间时点，不能据此推断全天持续上升。
+
+\begin{figure}[ht]
+\centering
+\input{charts/pie}
+\caption{周一晚间两室共 120 个座位的构成}\label{fig:pie}
+\end{figure}
+图~\ref{fig:pie} 的三类座位互不重叠。甲室已占 72 座，占两室全部座位的 60\%，但占甲室自身容量的 90\%。先明确分母，再决定是否可以画成一个饼。
+
+\clearpage
+\section{组间差异与成对观测}
+\begin{figure}[ht]
+\centering
+\input{charts/bars}
+\caption{两室按日期类型分组的平均利用率}\label{fig:bars}
+\end{figure}
+图~\ref{fig:bars} 中，实心柱与斜线柱分别代表甲、乙两室。纵轴从零开始，读者可以直接比较柱高。甲室在工作日利用率更高，周末两室的排序反转。
+
+\begin{figure}[ht]
+\centering
+\input{charts/scatter}
+\caption{六晚同一时点的两室占用数}\label{fig:scatter}
+\end{figure}
+图~\ref{fig:scatter} 的一个坐标表示同一晚两间教室的观测。周一与周四重合，故六条记录只有五个不同位置。工作日与周末的分组差异会影响总体相关性，不能由此断定学生发生了转移。
+
+\clearpage
+\section{处理步骤与条件分支}
+\begin{figure}[ht]
+\centering
+\input{charts/flow}
+\caption{从原始记录到可分析样本的处理流程}\label{fig:flow}
+\end{figure}
+图~\ref{fig:flow} 描述记录如何通过质量检查。容量必须为正，且占用数应在零和容量之间。异常记录进入单独清单，保留复核依据。箭头表达处理次序，菱形处的出口都注明条件。
+
+\begin{figure}[ht]
+\centering
+\input{charts/tree}
+\caption{示范性的现场复核决策树}\label{fig:tree}
+\end{figure}
+图~\ref{fig:tree} 展示人工制定的两级规则。先检查利用率，再检查连续两次观测是否均有人等候。恰好 75\% 的记录进入右分支。例中的六晚计数没有等候信息，因而无法直接判断最后采取哪项行动。
+
+\clearpage
+\section{强度分布与不确定范围}
+\begin{figure}[ht]
+\centering
+\input{charts/heatmap}
+\caption{按房间与日期排列的晚间利用率热力图}\label{fig:heatmap}
+\end{figure}
+图~\ref{fig:heatmap} 颜色越深表示利用率越高。每格保留具体数值，便于黑白打印。周五无观测，图中省略该列；不能用零值填补缺测。
+
+\begin{figure}[ht]
+\centering
+\input{charts/interval}
+\caption{不同周五信息下的周利用率可行区间}\label{fig:interval}
+\end{figure}
+图~\ref{fig:interval} 以横线表示可行范围，虚线标出 75\% 阈值。六天占用总数为 528，设周五占用数为 $x$，则周利用率为 $(528+x)/840$。从上到下依次取 $0\le x\le120$、$0\le x\le100$ 和 $102\le x\le120$。端点来自容量约束，不能解释为统计置信限。
+
+\clearpage
+\section{分布形态与组内差异}
+\begin{figure}[ht]
+\centering
+\input{charts/histogram}
+\caption{两室十二次观测的利用率分布}
+\end{figure}
+将热力图的十二个数值按十个百分点分箱。区间左闭右开，最后一组包含 100\%。十二次观测中四次落在 50\% 到 60\% 之间，恰好 60\% 的记录计入下一组。纵轴表示观测次数，未按房间容量加权。
+
+\begin{figure}[ht]
+\centering
+\input{charts/box}
+\caption{两室六日晚间利用率的箱线图}
+\end{figure}
+把每间房间的六个数从小到大排列，用上下各三个数的中位数作为下、上四分位数。甲室中位数为 87.5\%，乙室为 52.5\%。箱体覆盖中间一半的数据，须线延伸至距箱体不超过 1.5 倍四分位距的最远观测。本例每组只有六个数，建议同时报告原始数据。
+
+\clearpage
+\section{离散程度与研究进度}
+\begin{figure}[ht]
+\centering
+\input{charts/errorbars}
+\caption{六日晚间利用率的均值及一个样本标准差}
+\end{figure}
+点表示六次观测的算术平均值，误差棒向上和向下各延伸一个样本标准差。计算时分母为 $6-1=5$。这里呈现的是不同晚间的波动，不能把误差棒的交叠程度直接当作显著性检验结果。
+
+\begin{figure}[ht]
+\centering
+\input{charts/gantt}
+\caption{八周观测研究的计划甘特图}
+\end{figure}
+开题报告可以用甘特图标出每项任务的起止周。第四、五周同时进行现场观测和数据核对，因而能在观测结束前发现异常并安排补测。用于结题报告时，可另起一行标出实际进度。

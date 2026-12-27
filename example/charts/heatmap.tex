@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,x=1.65cm,y=.85cm]
+\foreach \day [count=\i] in {周一,周二,周三,周四,周六,周日}
+  \node at (\i,1.8) {\day};
+\foreach \name/\row/\values in {
+  甲室/1/{90,85,95,90,60,55},乙室/0/{50,55,45,50,80,90}}{
+  \node at (0,\row) {\name};
+  \foreach \v [count=\i] in \values {
+    \ifnum\v>70 \def\fg{white}\else\def\fg{black}\fi
+    \fill[roomA!\v] (\i-.49,\row-.48) rectangle (\i+.49,\row+.48);
+    \node[text=\fg] at (\i,\row) {\v\%};
+  }
+}
+\end{tikzpicture}

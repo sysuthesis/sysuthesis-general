@@ -6,6 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/example/private"
 cp sysuthesis.dtx build-docker "$tmp/"
+cp -R example/chapters "$tmp/example/"
 cp example/*.tex example/references.bib "$tmp/example/"
 for degree in master doctor; do
     src="build/$degree-print.pdf"

@@ -38,12 +38,17 @@ def check(degree, mode):
     require(sizes.count("(A4)") == len(raw), "paper size")
     body = "".join(pages)
     require("??" not in body and "[1]COCHRAN" in body, "citation")
-    require(len(pages) == (23 if duplex else 8 if blind else 12), "page count")
+    extra = {"bachelor": 0, "master": 1, "doctor": 2}[degree]
+    expected = (25 if duplex else 10 if blind else 14) + 2 * extra
+    require(len(pages) == expected, "page count")
     if duplex:
-        require(not any(pages[1::2]) and all(pages[::2]), "blank versos")
+        # Each two-page case study occupies a full sheet, other chapters start recto.
+        require(all(pages[::2]), "empty recto")
+        require([i for i in range(2, expected, 2) if pages[i - 1]]
+                == [18 + 2 * i for i in range(extra + 1)], "unexpected verso")
     else:
         require(all(pages), "unexpected empty page")
-    content = pages[::2] if duplex else pages
+    content = [page for page in pages if page]
     if blind:
         data = json.loads(run("qpdf", "--json", pdf))
         searchable = compact(body + info + json.dumps(data, ensure_ascii=False))
@@ -65,7 +70,16 @@ def check(degree, mode):
                     and "使用授权声明" in declaration, "committee or statements")
         require(("致谢" if bachelor else "后记") in content[-1], "closing")
         content = content[3:]
-    order = ["摘要", "abstract", "目录", "绪论", "结果与讨论", "结论", "参考文献", "附录A"]
+    order = ["摘要", "abstract", "目录", "绪论", "结果与讨论", "从单日快照到多日观测",
+             "下一轮观测怎样改进"]
+    if not bachelor:
+        order.extend(["加权估计与运营决策", "对周五假设的敏感性"])
+        require("73.81%" in body and "LOHR" in body, "weighted estimate")
+    if degree == "doctor":
+        order.extend(["缺失观测下的识别边界", "反例与外推限制"])
+        require("62.86%" in body and "77.14%" in body, "bounds")
+    order.extend(["结论", "参考文献", "附录A"])
+    require(len(content) == len(order) + (0 if blind else 1), "section count")
     for page, label in zip(content, order):
         require(label.lower() in page.lower(), "section " + label)
     require("关键词" in content[0] and "Keywords" in content[1], "keyword placement")

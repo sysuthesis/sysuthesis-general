@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[study,xlabel={甲室占用数（座）},ylabel={乙室占用数（座）},
+  xmin=40,xmax=80,ymin=15,ymax=40,legend pos=north east]
+  % 周一与周四坐标相同，以空心外圈标出重复。
+  \addplot[only marks,mark=*,roomA,mark size=2.5pt]
+    coordinates {(72,20) (68,22) (76,18) (72,20)};
+  \addplot[only marks,mark=triangle*,roomB,mark size=3pt]
+    coordinates {(48,32) (44,36)};
+  \legend{工作日,周末}
+  \addplot[only marks,mark=o,ink,mark size=4.5pt,forget plot] coordinates {(72,20)};
+  \node[above,font=\small] at (axis cs:72,22) {两次};
+\end{axis}
+\end{tikzpicture}

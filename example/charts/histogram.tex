@@ -1,0 +1,8 @@
+% [40,50), [50,60), ... [90,100]，最后一个点仅标记右边界。
+\begin{tikzpicture}
+\begin{axis}[study,ybar interval,xtick={40,50,...,100},xmin=40,xmax=100,
+  ymin=0,ymax=4.6,ytick={0,1,...,4},xlabel={利用率（\%）},ylabel={观测次数}]
+  \addplot[draw=white,fill=roomA!80] coordinates
+    {(40,1) (50,4) (60,1) (70,0) (80,2) (90,4) (100,0)};
+\end{axis}
+\end{tikzpicture}

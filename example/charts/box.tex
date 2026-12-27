@@ -1,0 +1,10 @@
+% 以下须端是样本中 1.5 倍四分位距范围内的最远观测值。
+\begin{tikzpicture}
+\begin{axis}[study,xmin=35,xmax=100,ymin=.4,ymax=2.6,
+  ytick={1,2},yticklabels={乙室,甲室},xlabel={利用率（\%）},ymajorgrids=false]
+  \addplot+[boxplot prepared={draw position=2,lower whisker=55,lower quartile=60,
+    median=87.5,upper quartile=90,upper whisker=95},draw=roomA,fill=roomA!18] coordinates {};
+  \addplot+[boxplot prepared={draw position=1,lower whisker=45,lower quartile=50,
+    median=52.5,upper quartile=80,upper whisker=90},draw=roomB,fill=roomB!18] coordinates {};
+\end{axis}
+\end{tikzpicture}

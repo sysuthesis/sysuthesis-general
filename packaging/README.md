@@ -1,4 +1,4 @@
-# SYSUThesis General — v1.3.0-beta.4
+# SYSUThesis General — v1.3.0-beta.5
 
 Community-maintained thesis examples and formatting extensions for Sun Yat-sen University. This is an unofficial companion to Renier Tan's sysuthesis class. It provides three degree tracks, anonymous review, electronic and duplex output, and a separate typesetting workbook. Always check your department's current requirements.
 

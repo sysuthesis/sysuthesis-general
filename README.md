@@ -26,13 +26,13 @@
 3. 在 `setup.tex` 填题名、专业和关键词，在 `content.tex` 和 `chapters/` 写正文，在 `references.bib` 整理文献。先改一段，确认 PDF 更新后再迁入全文。
 4. 需要显示身份时，将 `identity.tex` 复制为 `private/identity.tex`，仅在私人项目中填写。送审前按[检查清单](#提交前检查)逐页复核。
 
-**试用新版**　[Beta.4 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-online.zip) · [配套手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-manual.pdf) · [版本说明](https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.4)。该包内置三种文献样式。已发布版本的文件名、章节和功能以随包说明为准。
+**试用新版**　[Beta.5 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-online.zip) · [配套手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-manual.pdf) · [版本说明](https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.5)。该包内置三种文献样式。已发布版本的文件名、章节和功能以随包说明为准。
 
 ## 排版练习册
 
-[下载 Beta.4 练习册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.4/sysuthesis-workbook.pdf) · [下载正式版练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [查看源码](example/workbook.tex)
+[下载 Beta.5 练习册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.5/sysuthesis-workbook.pdf) · [下载正式版练习册](https://github.com/sysuthesis/thesis/releases/latest/download/guide.pdf) · [查看源码](example/workbook.tex)
 
-Beta.4 将练习册从 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当前源码根目录运行以下命令。
+从 Beta.4 起，练习册由 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当前源码根目录运行以下命令。
 
 ```sh
 ./build-docker workbook
@@ -73,7 +73,7 @@ Beta.4 将练习册从 `guide.pdf` 更名为 `sysuthesis-workbook.pdf`。在当�
 
 ## 参考文献
 
-使用 BibLaTeX 和 Biber。只改 `setup.tex` 中的 `style` 值，保留 `resource=references.bib`，然后重新编译。旧包缺少样式时可换用内置三种样式的 Beta.4 写作包。
+使用 BibLaTeX 和 Biber。只改 `setup.tex` 中的 `style` 值，保留 `resource=references.bib`，然后重新编译。旧包缺少样式时可换用内置三种样式的 Beta.5 写作包。
 
 | 样式值 | 用途 | 本例中的区别 |
 | --- | --- | --- |

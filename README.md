@@ -93,7 +93,9 @@ python3 tests/check.py
 
 [GitHub Actions](https://github.com/sysuthesis/thesis/actions/workflows/thesis.yml) 在向 main 发起或更新 PR、推送分支或标签时编译九份示例，执行 PDF 检查和签字页替换测试。通过后可在运行页面下载 `thesis-pdfs`（九份论文）和 `typesetting-guide`（排版练习册），另有 `distribution`（两个 ZIP 和 PDF 手册），保存 7 天。
 
-只有向 `sysuthesis/thesis` 推送**新标签**才会发布正式版。任意标签名均会触发，建议使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
+只有向 `sysuthesis/thesis` 推送新标签才会发布。形如 `v1.3.0-beta.1` 的标签（支持 alpha、beta、rc 加序号）会标记为预发布，下载请从[版本列表](https://github.com/sysuthesis/thesis/releases)进入。主页和本文的 `releases/latest` 链接始终用于正式版。其他不符合规则的标签会被拒绝发布。
+
+正式版使用 `v主版本.次版本.修订号`。例如，确认目标提交后执行以下命令（版本号仅作示例）。
 
 ```sh
 git tag -a v1.2.1 -m 'SYSUThesis v1.2.1' HEAD

@@ -73,6 +73,10 @@ def build(ref):
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         work = Path(tmp)
         (work / "sysuthesis.dtx").write_bytes(dtx)
+        (work / "charts").mkdir()
+        for chart in CHARTS.split():
+            path = f"charts/{chart}.tex"
+            (work / path).write_bytes(common[path])
         manual = "sysuthesis-manual"
         (work / (manual + ".tex")).write_bytes(read("packaging/" + manual + ".tex"))
         docker("sh", "-ec", """

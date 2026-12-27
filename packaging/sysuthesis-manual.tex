@@ -8,7 +8,7 @@
 \hypersetup{colorlinks,urlcolor=pine,pdftitle={SYSUThesis General 使用手册}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}\sffamily SYSUThesis General}
-\fancyhead[R]{\small 通用版使用手册\quad 1.2.0}
+\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.1}
 \fancyfoot[L]{\small\color{ink}中山大学本硕博论文模板\quad / \quad 校友社区维护}
 \fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -17,6 +17,20 @@
   {\LARGE\heiti\color{ink}#2}\par\medskip}
 \newcommand{\sub}[1]{\par\smallskip{\large\heiti\color{pine}#1}\par}
 \newcommand{\file}[1]{\texttt{#1}}
+\usepackage{fvextra}
+\input{charts/style}
+\newcommand{\chartpage}[6]{%
+  \newpage
+  \topic{#1\quad charts/#2.tex}{#3}
+  #4\par
+  \begin{center}\input{charts/#2}\end{center}
+  \sub{绘图源码}
+  \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere,
+     frame=leftline,rulecolor=\color{pine},framesep=5pt,xleftmargin=6pt]{charts/#2.tex}
+  #5\par
+  \sub{动手改一次}
+  #6\par
+}
 \begin{document}
 \raggedright
 \topic{01\quad START}{从一份可编译的示例开始}
@@ -44,7 +58,7 @@ kpsewhich gb7714-2025.bbx
 kpsewhich gb7714-2025.cbx
 \end{verbatim}
 \sub{阅读路线}
-第 2--3 页替换示例，第 4--6 页排公式与图表，第 7--8 页管理引用，第 9--10 页核对交稿。可用 PDF 书签跳转。
+第 2--3 页替换示例，第 4--6 页排公式与图表，第 7--8 页管理引用，第 9--10 页核对交稿。第 11--22 页每页对照一幅图和完整绘图源码。使用前按第 2 页加载共享样式。第 23--28 页对照字体、字号、标题、引用脚注与分页。可用 PDF 书签跳转。
 
 若缺少 2025 样式，可从在线包复制配套的四个样式文件到主文件旁。在线包已提供上述文档类和 2025 样式。不同平台的字体和分页可能有差异。
 \newpage
@@ -323,4 +337,211 @@ pdfinfo build/master-blind.pdf
 \end{tabularx}
 \sub{项目与许可}
 \href{https://github.com/sysuthesis/thesis}{SYSUThesis General} 由校友社区维护。上游文档类 \href{https://ctan.org/pkg/sysuthesis}{sysuthesis} 由 Renier Tan 维护，2025 文献样式来自 \href{https://github.com/hushidong/biblatex-gb7714-2025}{Hu Zhenzhen 的项目}。本手册和配套扩展采用 LPPL 1.3c 或后续版本。请以所在院系的当届通知为准。
+\chartpage{01}{line}{折线图}{一天之内，利用率如何变化？}{每个坐标按“小时，百分数”填写。横轴的刻度和值一一对应，纵轴固定在 0 到 100。}{把 (19,90) 改成 (19,85)。末点应下降 5 个百分点，另两个点保持不变。若增加午间观测，记得同时增加刻度和时间标签。}
+\chartpage{02}{pie}{饼图}{两间自习室的 120 个座位如何分配？}{前三个计数分别表示甲室已占、乙室已占和两室空余。扇区与标注依据总数自动计算。}{把 72 和 28 改成 60 和 40。总数应仍为 120，甲室已占的扇区恰好占一半。}
+\chartpage{03}{bars}{分组柱状图}{工作日和周末，哪间自习室更满？}{每组数据对应一间教室。坐标中的中文类别需与横轴类别完全一致。图例按绘制顺序排列。}{把乙室周末的 85 改成 50，检查斜线柱是否低于实心柱。纵轴从零开始，避免放大差距。}
+\chartpage{04}{scatter}{散点图}{同一晚两个房间的占用数有何关系？}{每个点来自一次配对观测。圆点和三角形区分两种日期。两次 (72,20) 重合，空心外圈与文字强调重复。}{把第二个 (72,20) 改成 (74,24)，删除空心外圈和“两次”标注。现在六次观测应有六个可见位置。}
+\chartpage{05}{flow}{流程图}{容量异常的记录会去哪里？}{节点圆括号中是标识符，花括号中是显示文字。先定义各节点，再按处理次序连接。箭头上的“是”和“否”指明条件。}{把“记录异常原因”改成“人工复核”。保留节点标识符 audit，沿“否”分支检查能否到达异常清单。}
+\chartpage{06}{tree}{决策树}{达到利用率阈值后，需要现场复核吗？}{每组三元数据依次表示父节点、子节点和分支条件。横坐标控制左右间距，纵坐标控制层级。这是人工制定的规则示例。}{把阈值从 75\% 改成 80\%。取利用率 78\% 走一遍，结果应从继续判断等候情况变为维持日常观测。}
+\chartpage{07}{heatmap}{热力图}{两室的高峰集中在哪几天？}{一列对应一天，每行给出六个百分数。色深随数值变化。超过 70 时切换为白字，有助于阅读深色单元格。}{把甲室周六的 60 改成 85，检查第五个格子的底色和字色。新增一天时，两行数值也要各增加一个。}
+\chartpage{08}{interval}{区间图}{不同假设下，周利用率可能落在哪里？}{每行的两个横坐标表示下界和上界，纵坐标决定所在行。虚线标出 75\% 阈值。这里的范围来自容量约束。}{将虚线的两个横坐标都改为 76，观察中间一行能否达到新阈值。只改一个端点会把竖线画成斜线。}
+\chartpage{09}{histogram}{直方图}{观测值集中在哪个区间？}{横坐标是分组边界，纵坐标是该组的观测次数。最后的 (100,0) 只封闭右边界，各组频数之和为 12。}{将一条记录从 50 到 60 这一组移入 60 到 70 这一组。相邻两柱应变成 3 和 2，总频数保持 12。}
+\chartpage{10}{box}{箱线图}{两间自习室的中位数和离散程度有何差异？}{这里直接填写已经计算的须端、上下四分位数和中位数。横轴表示利用率。箱体中央的线表示中位数。}{试把甲室的中位数 87.5 改成 75，查看箱内竖线的位置。正式写作时要用原始观测重新计算全部统计量。}
+\chartpage{11}{errorbars}{误差棒图}{平均水平相差多少，观测值波动有多大？}{每组先填写横坐标与均值，随后填写横向和纵向误差。图中为均值上下各一个样本标准差，每室六次观测。}{将第一组的 17.15129 临时改为 10。圆点应保持原位，竖线应缩短。图注需写明误差的定义与单位。}
+\chartpage{12}{gantt}{甘特图}{哪些工作可以并行开展？}{每行依次填写行号、任务、起始周、结束周和颜色。起止周均计入工期，代码将起点向左移一格以对齐周界。}{将“同步观测”的结束周从 5 改成 6。任务应延长一周，并与“核对与分析”在第 4 至 6 周重叠。}
+\newpage
+\topic{01\quad TYPE}{中文字体、西文与局部强调}
+论文正文、封面和标题的默认字体由模板选择。以下样张在手册的 Fandol 字体环境中排印。不同操作系统的字形可能不同。先用花括号限制范围，再检查下一段是否恢复原样。
+\sub{同一句话换四种字体}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 写入正文的代码 & 实际效果\\\midrule
+\verb|{\songti 观测记录与分析}| & {\songti 观测记录与分析}\\
+\verb|{\heiti 观测记录与分析}| & {\heiti 观测记录与分析}\\
+\verb|{\kaishu 观测记录与分析}| & {\kaishu 观测记录与分析}\\
+\verb|{\fangsong 观测记录与分析}| & {\fangsong 观测记录与分析}\\
+\bottomrule
+\end{tabularx}
+\sub{同一行混排中英文}
+\begin{verbatim}
+{\heiti 指标定义}：占用率记作 $r_t$。
+英文术语为 \emph{occupancy rate}，
+字段名为 \texttt{seat\_count}。
+\end{verbatim}
+{\heiti 指标定义}：占用率记作 $r_t$。英文术语为 \emph{occupancy rate}，字段名为 \texttt{seat\_count}。
+\sub{粗体、斜体和等宽体}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 代码及效果 & 适合表达的内容\\\midrule
+\verb|\textbf{Total}| \quad \textbf{Total} & 西文粗体，用于表格汇总项等。\\
+\verb|\textit{in situ}| \quad \textit{in situ} & 明确要求斜体的西文。\\
+\verb|\texttt{main.tex}| \quad \texttt{main.tex} & 文件名、短命令和变量名。\\
+\verb|$\mathbf{x}$| \quad $\mathbf{x}$ & 数学模式中的粗体拉丁字母。\\
+\bottomrule
+\end{tabularx}
+\sub{检查字体问题}
+中文字体未必提供粗体或斜体。若出现字体替代警告，先看日志中的字体名和缺失字形，再核对 PDF。生僻姓名、数学符号和英文摘要要分别检查。不要在正文里为每段重复设置主字体。
+
+\newpage
+\begingroup\small\topic{02\quad SIZE}{字号、行距与段间距}
+\sub{用中文字号作局部调整}
+\verb|\zihao| 的负号表示“小”字号，例如 \verb|\zihao{-4}| 是小四号。下表仅供比较字形大小，不规定各类标题应使用哪一种。
+{\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule 字号 & 命令 & 同一段文字的实际大小\\\midrule
+二号 & \verb|\zihao{2}| & {\zihao{2}研究设计 2026}\\
+小二 & \verb|\zihao{-2}| & {\zihao{-2}研究设计 2026}\\
+三号 & \verb|\zihao{3}| & {\zihao{3}研究设计 2026}\\
+小三 & \verb|\zihao{-3}| & {\zihao{-3}研究设计 2026}\\
+四号 & \verb|\zihao{4}| & {\zihao{4}研究设计 2026}\\
+小四 & \verb|\zihao{-4}| & {\zihao{-4}研究设计 2026}\\
+五号 & \verb|\zihao{5}| & {\zihao{5}研究设计 2026}\\
+小五 & \verb|\zihao{-5}| & {\zihao{-5}研究设计 2026}\\
+\bottomrule
+\end{tabularx}\par}
+\sub{指定字号和基线距离}
+\begin{verbatim}
+{\fontsize{11pt}{18pt}\selectfont
+第一行说明观测范围。\\
+第二行说明计数方法。\par}
+\end{verbatim}
+{\fontsize{11pt}{18pt}\selectfont
+第一行说明观测范围。\\
+第二行说明计数方法。\par}
+第一个长度是字号，第二个是基线距离参数。已有行距倍率也会影响实际间距。把 \verb|\par| 放在右花括号前，让段落以当前设置结束。
+\sub{只改变一小段的间距}
+\begin{verbatim}
+{\setlength{\parskip}{4pt}
+ \linespread{1.1}\selectfont
+ 第一段说明。\par 第二段说明。\par}
+\end{verbatim}
+空行表示分段。普通正文让引擎自动换行，避免连续使用强制换行命令制造段间距。调整后检查跨页表格、图题与页脚是否受影响。
+
+\newpage
+\endgroup\topic{03\quad HEADINGS}{章、节、小节和目录层级}
+\sub{在正文中建立四级结构}
+在 \verb|\mainmatter| 后使用以下命令。标题中只写题名，编号由文档类生成。先观察学位对应的默认效果，再根据学院要求决定是否调整深度。
+\begin{verbatim}
+\chapter{研究设计}\label{ch:design}
+\section{样本选择}\label{sec:sample}
+\subsection{纳入条件}
+\subsubsection{开放时段}
+仅统计开放时段内的座位。
+\end{verbatim}
+\sub{层级示意}
+{\heiti\zihao{3}研究设计\par}
+\hspace*{1em}{\heiti\zihao{4}样本选择}\par
+\hspace*{2em}{\heiti\zihao{-4}纳入条件}\par
+\hspace*{3em}{\songti\bfseries 开放时段}\par
+这里用缩进表示父子关系，实际编号、对齐和字号请查看对应学位的样例 PDF。不要用粗体段落代替标题，否则目录和书签无法识别。
+\sub{控制目录和编号}
+章为第 0 级，节为第 1 级，小节为第 2 级，再下一层为第 3 级。下面示例让正文编号到第 3 级，目录只列到第 2 级。把设置放在已有目录命令前，保留一个目录命令。
+\begin{verbatim}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\end{verbatim}
+\sub{无编号标题}
+\begin{verbatim}
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+\end{verbatim}
+第二行将标题写进目录。若不打算收录则省略。模板已经生成的摘要、文献等条目无需重复添加。重新编译后检查目录、页眉和书签。
+
+\newpage
+\topic{04\quad NOTES}{文献引用、原文引述与脚注}
+\sub{同一句话里标注出处和说明}
+\begin{verbatim}
+先界定抽样单位\cite{cochran}。
+本次统计开放座位\footnote{检修中的座位不计入总数。}。
+\end{verbatim}
+\textcolor{pine}{排印示意}\quad 先界定抽样单位\textsuperscript{[1]}。
+本次统计开放座位\footnote{检修中的座位不计入总数。}。
+\par
+请在本页底部查看脚注。手册使用普通数字脚注，论文类使用带圈数字。这里的 [1] 表示示例文献在该段中最先出现，论文中的实际编号由 Biber 处理后生成。
+\sub{根据目的选命令}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 代码 & 用法\\\midrule
+\verb|\cite{cochran,lohr}| & 同时引用两本书，用英文逗号隔开。\\
+\verb|\parencite{lohr}| & 括号式引用，具体标点随文献样式变化。\\
+\verb|\cite[23]{cochran}| & 指定页码的语法示例。请用原书实际页码替换 23。\\
+\verb|\footnote{补充说明}| & 在页脚解释计算口径或术语。\\
+\verb|\ref{sec:sample}| & 引用论文内部的节号。\\
+\verb|\pageref{sec:sample}| & 引用该节所在的页码。\\
+\bottomrule
+\end{tabularx}
+\sub{较长引文单独成段}
+\begin{verbatim}
+\begin{quote}
+仅在开放时段记录可用座位数。
+\end{quote}
+\end{verbatim}
+\begin{quote}
+仅在开放时段记录可用座位数。
+\end{quote}
+这句为自拟示例。引用原文时按学院要求注明出处与页码。脚注尽量放在正常正文里，避免把脚注写进标题、图题或目录。表格中的解释可放在表下作表注。
+
+\newpage
+\begingroup\small\topic{05\quad PARAGRAPHS}{段落、对齐、列表与特殊字符}
+\sub{局部缩进与对齐}
+\begin{verbatim}
+{\setlength{\parindent}{2em}
+ \indent 第一段说明抽样地点。\par
+ \noindent 第二段直接列出数据来源。\par}
+{\centering 居中的图示说明\par}
+{\raggedleft 资料整理日期：2026 年 6 月\par}
+\end{verbatim}
+{\setlength{\parindent}{2em}
+ \indent 第一段说明抽样地点。\par
+ \noindent 第二段直接列出数据来源。\par}
+{\centering 居中的图示说明\par}
+{\raggedleft 资料整理日期：2026 年 6 月\par}
+\sub{按顺序列出操作}
+\begin{verbatim}
+\begin{enumerate}
+  \item 核对当日开放座位。
+  \item 记录同一时点的占用数。
+\end{enumerate}
+\end{verbatim}
+\begin{enumerate}
+  \item 核对当日开放座位。
+  \item 记录同一时点的占用数。
+\end{enumerate}
+并列项目可以将首尾两处 \file{enumerate} 改成 \file{itemize}。若每项开头都有术语，用 \file{description} 和 \verb|\item[术语]| 组织说明。
+\sub{容易触发编译错误的字符}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule 源码 & 输出 & 原因\\\midrule
+\verb|85\%| & 85\% & 百分号用于开始注释。\\
+\verb|A\&B| & A\&B & 表格用与号分列。\\
+\verb|room\_id| & room\_id & 下划线在数学环境中表示下标。\\
+\verb|\#1| & \#1 & 井号用于宏参数。\\
+\verb|\{x\}| & \{x\} & 花括号用于分组。\\
+\bottomrule
+\end{tabularx}
+网址优先用 \verb|\url{https://example.org/a_b}| 排印。行内代码可用 \verb|\verb+room_id+|，不要放进标题或图题参数。
+
+\newpage
+\endgroup\topic{06\quad PAGES}{分页、浮动体和交叉引用}
+\sub{从具体问题选择命令}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 目标 & 建议做法\\\midrule
+另起一页 & \verb|\newpage| 结束当前页，待排图表可能留到后面。\\
+先排完图表再换页 & \verb|\clearpage| 先输出尚未放置的浮动体，适合检查章末积压。\\
+双面稿从右页开始 & \verb|\cleardoublepage| 在双面模式可能补空白页。先让模板处理章首页。\\
+图表尽量靠近正文 & 用 \verb|[htbp]| 允许当前位置、页顶、页底或独立浮动页。位置并非固定。\\
+图太宽 & 用 \verb|width=.9\linewidth| 按当前栏宽调整，保留纵横比。\\
+图表目录 & 在目录后、正文前按需加入 \verb|\listoffigures| 和 \verb|\listoftables|。\\
+\bottomrule
+\end{tabularx}
+\sub{给不同对象使用不同的标签}
+\begin{verbatim}
+\section{观测结果}\label{sec:results}
+% 在对应的 figure 或 table 环境内
+\caption{晚间利用率}\label{fig:evening}
+% 在后文中
+见第~\ref{sec:results}~节的图~\ref{fig:evening}。
+\end{verbatim}
+图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
+\sub{最后检查一遍版面}
+1.\quad 在 PDF 中点击目录和图表编号，确认落点。若引用显示问号，先检查拼写与重复标签，再重新编译。\par
+2.\quad 用双页视图核对章首页、空白页和装订方向。电子稿与印刷稿的页序可能不同，避免手工删除空白页。\par
+3.\quad 调整页边距、页眉、行距或全局字号前保存原版，逐个比较封面、摘要、目录、正文、文献和附录。若学院有专用规范，按当届文件执行。
 \label{manualend}\end{document}

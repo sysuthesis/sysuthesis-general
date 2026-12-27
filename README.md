@@ -4,7 +4,7 @@
 
 ### 不装软件，直接开始写作
 
-**[试用 Beta.2 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip)** · [下载 64 页手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-manual.pdf) · [查看预发布说明](https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.2)
+**[试用 Beta.3 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip)** · [下载 66 页手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-manual.pdf) · [查看预发布说明](https://github.com/sysuthesis/thesis/releases/tag/v1.3.0-beta.3)
 
 1. 把这个 ZIP 直接导入 Overleaf 或 TeXPage，选 `main.tex` 和 XeLaTeX，先编译一次。
 2. 在 `main.tex` 选择学位和用途，在 `setup.tex` 修改题名与关键词。
@@ -34,7 +34,7 @@
 
 在线项目包也可在本地写作，内含文档类、校徽样式和 2025 版文献样式。[安装与排错](docs/distribution.md#本地安装)涵盖 Docker、MacTeX 和 TeX Live。导入后修改 `main.tex` 顶部的 `DegreeName`（`bachelor`、`master`、`doctor`）和 `OutputMode`（`electronic`、`blind`、`print`、`guide`）。默认本科电子版。项目包按本地 XeLaTeX 环境验收，在线服务的字体与编译时间限制可能不同。详见[打包与验证说明](docs/distribution.md)。
 
-**参考文献**　本硕博默认 GB/T 7714-2025 数字顺序制，统一采用 BibLaTeX 和 Biber。若学院指定 2015 版，请将 `setup.tex` 末行改为 `style=gb7714-2015`。另支持 `gb7714-2025ay` 著者—出版年制。旧版写作包缺少 2015 样式时请用上面的 Beta.2 包。
+**参考文献**　本硕博默认 GB/T 7714-2025 数字顺序制，统一采用 BibLaTeX 和 Biber。若学院指定 2015 版，请将 `setup.tex` 末行改为 `style=gb7714-2015`。另支持 `gb7714-2025ay` 著者—出版年制。旧版写作包缺少 2015 样式时请用上面的 Beta.3 包。
 
 ## 示例内容
 

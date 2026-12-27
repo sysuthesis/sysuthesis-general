@@ -2,7 +2,7 @@
 
 ## 新手入口
 
-将 [Beta.2 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip) 整包导入 Overleaf 或 TeXPage，选择 XeLaTeX 编译 `main.tex`。选择文献格式只需在 `setup.tex` 修改 `style`，没有额外的样式安装步骤。本地安装一节仅供希望在自己电脑上编译的用户参考。
+将 [Beta.3 写作 ZIP](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip) 整包导入 Overleaf 或 TeXPage，选择 XeLaTeX 编译 `main.tex`。选择文献格式只需在 `setup.tex` 修改 `style`，没有额外的样式安装步骤。本地安装一节仅供希望在自己电脑上编译的用户参考。
 
 ## 两种项目包
 

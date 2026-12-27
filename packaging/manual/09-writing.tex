@@ -1,3 +1,4 @@
+\begingroup\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.12}
 \topic{把小练习移进论文模板}
 \sub{哪些内容可以搬过去}
 回到论文项目。打开 \file{content.tex}，找到 \verb|\mainmatter| 后的正文。在一个已有章节内插入下面的片段，然后编译项目的主文件。
@@ -8,11 +9,12 @@
 
 第~\ref{sec:observation}~节说明了计数口径。
 \end{latexblock}
-\demosection{观测方法}\label{sec:observation}
+\begin{printresult}\demosection{观测方法}\label{sec:observation}
 每晚在同一时点清点座位\footnote{不计检修座位。}。
 抽样设计参考相关文献\cite{cochran}。
 
-第~\ref{sec:observation}~节说明了计数口径。手册按节连续编号，论文中还会带上章号。
+第~\ref{sec:observation}~节说明了计数口径。\end{printresult}
+手册按节连续编号，论文中还会带上章号。
 
 示例文献库已经有 \file{cochran}。编译后检查标题、脚注、文献表和节号。稍后替换成自己的文献时，需要同步修改引用键。
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -26,6 +28,7 @@
 \sub{练习：移动一个节}
 把这个节整体剪切到同一章另一个节之前。保留原有标签。重新编译后，检查目录顺序、正文节号和引用文字是否一起变化。如果移动后仍显示旧编号，确认编辑的是实际被主文件引入的章节。
 \tryit{检查重复标签}{在项目中搜索 \file{sec:observation}。一个标签应有一次定义，可以有多次引用。复制章节时给新章节使用不同的标签。}
+\endgroup
 \topic{文献引用、原文引述与脚注}
 \sub{同一句话里标注出处和说明}
 \begin{latexblock}

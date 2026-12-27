@@ -18,12 +18,12 @@ LaTeX 把文字和排版命令保存在纯文本文件中。编辑器用来写 \
 \begin{shellblock}
 latexmk -xelatex -no-shell-escape main.tex
 \end{shellblock}
-打开生成的 PDF，应该看到一个带编号的标题和两段文字。下框展示正文内容。
-\begin{tcolorbox}[colback=white,colframe=codeedge,boxrule=.5pt,arc=2pt]
+打开生成的 PDF，应该看到一个带编号的标题和两段文字。下方展示正文内容。
+\begin{printresult}
 \demosection{自习室观察}\par
 \hspace*{2em}今天开放了 80 个座位，其中 32 个有人使用。\par
 \hspace*{2em}上午的座位利用率为 40\%。
-\end{tcolorbox}
+\end{printresult}
 \sub{动手改一次}
 把 32 换成 48，再把 40 换成 60。保存后重新编译，检查两处是否都更新。这里的百分数是你输入的文字，LaTeX 不会自动重算。
 
@@ -44,13 +44,14 @@ latexmk -xelatex -no-shell-escape main.tex
 \end{tabularx}
 \sub{用环境组织内容}
 把下面几行放在练习文件的 \verb|\end{document}| 之前。环境的起止名称要一致。百分号后面是写给自己的注释，直到该行结束。
-\begin{demo}
+\begin{latexblock}
 % 下方是观测步骤
 \begin{enumerate}
   \item 核对开放座位。
   \item 清点已占座位。
 \end{enumerate}
-\end{demo}
+\end{latexblock}
+\showresult
 \sub{换行和分段}
 源码换行通常不会另起一段。留一个空行即可分段。要在正文中显示百分号，写成 \verb|40\%|。试着把环境首尾的 \file{enumerate} 都换成 \file{itemize}，观察编号如何变成项目符号。
 
@@ -58,18 +59,20 @@ latexmk -xelatex -no-shell-escape main.tex
 \topic{让公式和编号自动更新}
 \sub{把数学符号放进句子}
 行内公式用一对美元符号包住。下划线表示下标，尖号表示上标。上下标超过一个字符时，用花括号把它们分成一组。
-\begin{demo}
+\begin{latexblock}
 第 $t$ 次观测的占用数为 $n_t$。
 下一次为 $n_{t+1}$，其平方为 $n_{t+1}^2$。
-\end{demo}
+\end{latexblock}
+\showresult
 \sub{给独立公式取一个名字}
 把下面的代码加入练习文件正文。保留第~\pageref{first}~页练习里的 \file{amsmath} 宏包。分数命令后面的两个参数依次是分子和分母。
-\begin{demo}
+\begin{latexblock}
 \begin{equation}\label{eq:occupancy}
   r_t = \frac{n_t}{N_t}\times 100\%, \quad N_t>0.
 \end{equation}
 按式~\eqref{eq:occupancy}，48 个座位占 80 个座位的 60\%。
-\end{demo}
+\end{latexblock}
+\showresult
 \sub{为什么不直接输入“式 (1)”}
 \verb|\label| 给对象取名，\verb|\eqref| 按名字取回带括号的公式编号。试着在原公式上方再插入一条编号公式。
 \begin{latexblock}

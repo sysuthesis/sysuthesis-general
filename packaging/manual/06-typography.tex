@@ -15,7 +15,7 @@
 英文术语为 \emph{occupancy rate}，
 字段名为 \texttt{seat\_count}。
 \end{latexblock}
-{\heiti 指标定义}：占用率记作 $r_t$。英文术语为 \emph{occupancy rate}，字段名为 \texttt{seat\_count}。
+\showresult
 \sub{粗体、斜体和等宽体}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule 代码及效果 & 适合表达的内容\\\midrule
@@ -29,6 +29,7 @@
 中文字体未必提供粗体或斜体。若出现字体替代警告，先看日志中的字体名和缺失字形，再核对 PDF。生僻姓名、数学符号和英文摘要要分别检查。不要在正文里为每段重复设置主字体。
 
 \begingroup\small
+\setlength{\parskip}{2pt}\renewcommand{\arraystretch}{1.08}
 \topic{字号、行距与段间距}
 \sub{用中文字号作局部调整}
 \verb|\zihao| 的负号表示“小”字号，例如 \verb|\zihao{-4}| 是小四号。下表仅供比较字形大小，不规定各类标题应使用哪一种。
@@ -59,8 +60,7 @@
  \linespread{1.1}\selectfont
  第一段说明。\par 第二段说明。\par}
 \end{latexblock}
-{\setlength{\parskip}{4pt}\linespread{1.1}\selectfont
-第一段说明。\par 第二段说明。\par}
+\showresult
 空行表示分段。普通正文让引擎自动换行，避免连续使用强制换行命令制造段间距。调整后检查跨页表格、图题与页脚是否受影响。
 
 \endgroup
@@ -95,6 +95,7 @@
 第二行将标题写进目录。若不打算收录则省略。模板已经生成的摘要、文献等条目无需重复添加。重新编译后检查目录、页眉和书签。
 
 \begingroup\small
+\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.1}
 \topic{段落、对齐、列表与特殊字符}
 \sub{局部缩进与对齐}
 \begin{latexblock}
@@ -149,11 +150,12 @@
 \end{figure}
 见第~\ref{sec:results}~节的图~\ref{fig:evening}。
 \end{latexblock}
-\demosection{观测结果}\label{sec:results}
+\begin{printresult}\demosection{观测结果}\label{sec:results}
 \begin{figure}[htbp]
 \centering\rule{.9\linewidth}{3mm}
 \caption{晚间利用率}\label{fig:evening}
 \end{figure}
-见第~\ref{sec:results}~节的图~\ref{fig:evening}。图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
+见第~\ref{sec:results}~节的图~\ref{fig:evening}。\end{printresult}
+图表编号在执行标题命令时更新，标签应紧跟标题。节号、图号和式号分别使用不同前缀。波浪号连接相邻内容，防止编号独自换行。
 \tryit{检查落点}{点击上句中的节号与图号，分别跳到标题和图。双面打印前再用双页视图检查章首页和空白页。}
 \endgroup

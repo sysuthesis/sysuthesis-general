@@ -1,6 +1,6 @@
 # SYSUThesis 论文写作与排版手册
 
-第一次使用可先下载[Beta.2 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip)和[完整手册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-manual.pdf)，直接用浏览器写作。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
+第一次使用可先下载[Beta.3 内置项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip)和[完整手册 PDF](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-manual.pdf)，直接用浏览器写作。已有正文时，按下面的任务查找。所有命令默认在仓库根目录运行，示例基于主分支。早期 v1.0.0 压缩包不含练习册，请使用[当前源码](https://github.com/sysuthesis/thesis/archive/refs/heads/main.zip)。
 
 [LaTeX 入门](#latex-入门) · [项目文件结构](#项目文件结构) · [第一次编译](#第一次编译) · [跟做一次完整修改](#跟做一次完整修改) · [填写封面和摘要](#填写封面和摘要) · [常用版式速查](#常用版式速查) · [分章与目录](#分章与目录) · [插图和表格](#插图和表格) · [公式与定理](#公式与定理) · [算法与代码](#算法与代码) · [文献与脚注](#文献与脚注) · [附录与致谢](#附录与致谢) · [盲审与定稿](#盲审与定稿) · [排错](#排错)
 
@@ -48,7 +48,7 @@
 
 本地写作也可用内置文档类和文献样式的项目包。参阅[本地安装](distribution.md#本地安装)，选择 Docker 或完整 TeX 环境即可。
 
-在线用户请下载[Beta.2 共用项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip)，在 Overleaf 或 TeXPage 导入 ZIP 并选择 XeLaTeX。项目包以 `main.tex` 为入口，本手册下文的 `example/` 路径在 ZIP 中对应根目录，导言区和正文分别放在 `content-preamble.tex` 和 `content.tex`。练习册对应 `workbook-preamble.tex` 与 `workbook.tex`。不要在这些文件中再添加文档起止命令。参阅[发行包与迁移](distribution.md)。
+在线用户请下载[Beta.3 共用项目包](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip)，在 Overleaf 或 TeXPage 导入 ZIP 并选择 XeLaTeX。项目包以 `main.tex` 为入口，本手册下文的 `example/` 路径在 ZIP 中对应根目录，导言区和正文分别放在 `content-preamble.tex` 和 `content.tex`。练习册对应 `workbook-preamble.tex` 与 `workbook.tex`。不要在这些文件中再添加文档起止命令。参阅[发行包与迁移](distribution.md)。
 
 
 安装并启动 Docker，确认 `docker version` 同时显示客户端和服务端版本。macOS、Linux 用终端，Windows 可在已接通 Docker 的 WSL 中运行。下载 ZIP 并解压，或按下列命令克隆。已解压的用户从包含 `build-docker` 的目录运行最后两行即可。
@@ -185,7 +185,7 @@ State the question, method, main finding and limitations.
 
 ## 常用版式速查
 
-[下载 v1.3.0-beta.2 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-manual.pdf)。第 6 章展示常用版式，第 9 章讲解引用与脚注，第 13 章逐页展示十二种图表和源码，附录 G 介绍常用工具与开发环境。下表中的设置可先在副本中练习，正式论文请核对学院要求。
+[下载 v1.3.0-beta.3 使用手册](https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-manual.pdf)。第 6 章展示常用版式，第 9 章讲解引用与脚注，第 13 章逐页展示十二种图表和源码，附录 G 介绍常用工具与开发环境。下表中的设置可先在副本中练习，正式论文请核对学院要求。
 
 | 目的 | 示例 | 注意事项 |
 | --- | --- | --- |
@@ -356,7 +356,7 @@ valid = total > 0
 
 ## 文献与脚注
 
-从 v1.2.0 起，`setup.tex` 默认使用 `backend=biblatex,resource=references.bib,style=gb7714-2025`。Beta.2 写作包已包含全部三种文献样式。若学院指定 GB/T 7714-2015，只改为 `style=gb7714-2015`；著者—出版年制使用 `style=gb7714-2025ay`。修改后清理旧辅助文件，重新编译。
+从 v1.2.0 起，`setup.tex` 默认使用 `backend=biblatex,resource=references.bib,style=gb7714-2025`。Beta.3 写作包已包含全部三种文献样式。若学院指定 GB/T 7714-2015，只改为 `style=gb7714-2015`；著者—出版年制使用 `style=gb7714-2025ay`。修改后清理旧辅助文件，重新编译。
 
 
 在 `references.bib` 追加文献条目。现有 `cochran` 是书籍示例。下面是期刊条目的填写框架，使用前替换为核实过的真实信息。

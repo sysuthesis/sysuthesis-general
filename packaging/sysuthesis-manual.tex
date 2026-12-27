@@ -35,7 +35,7 @@
 \hypersetup{colorlinks,urlcolor=pine,citecolor=pine,linkcolor=pine,bookmarksopen=true,bookmarksopenlevel=0,pdftitle={\SYSUThesis{} General 使用手册}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{pine}\sffamily \SYSUThesis{} General}
-\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.2}
+\fancyhead[R]{\small 通用版使用手册\quad 1.3.0-beta.3}
 \fancyfoot[L]{\small\hyperlink{contents.0}{返回目录}\quad{\color{ink} / \quad 中山大学本硕博论文模板}}
 \fancyfoot[R]{\sffamily\thepage\quad / \quad \pageref*{manualend}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -54,7 +54,7 @@
 \newcommand{\toclevel@manualchapter}{1}
 \newcommand{\toclevel@manualtopic}{2}
 \newcommand{\contentshead}{\thispagestyle{empty}%
-  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.2\par}
+  {\sffamily\fontseries{b}\selectfont\color{pine}\SYSUThesis{} General\hfill v1.3.0-beta.3\par}
   {\color{pine}\hrule height 1pt}\vspace{7pt}
   {\LARGE\heiti\color{ink}目录\hfill{\small 点击标题跳转，点击页脚返回目录}\par}}
 \newcommand{\manualcontents}{%
@@ -113,17 +113,24 @@
 \newtcblisting{treeblock}{manualcode=Files,listing options={style=source}}
 \newtcblisting{jsonblock}{manualcode=JSON,listing options={style=source}}
 \newtcblisting{latexblock}{manualcode=LaTeX,listing options={style=latexcode}}
-% Floats and footnotes must run outside a box. Replay the preceding listing.
-\newcommand{\showresult}{\par\input{\jobname.listing}\par}
-\newtcblisting{demo}{manualcode=LaTeX,listing options={style=latexcode},
-  listing above text,after skip=4pt}
+% Keep results in normal page flow for footnotes, floats and long tables.
+\newenvironment{printresult}{%
+  \par\addvspace{6pt}\setlength{\parskip}{0pt}%
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+  \setlength{\intextsep}{5pt}\setlength{\topsep}{3pt}%
+  \noindent{\footnotesize\heiti\color{pine}排印效果\enspace
+    \textcolor{pine!35}{\leaders\hrule height .5pt\hfill}\kern0pt}\par
+  \nobreak\vspace{5pt}\ignorespaces
+}{%
+  \par\nobreak\vspace{4pt}{\color{pine!30}\hrule height .4pt}\vspace{3pt}}
+\newcommand{\showresult}{\begin{printresult}\input{\jobname.listing}\end{printresult}}
 \newtcblisting{shellblock}{manualcode=Shell,listing options={style=shellcode}}
 \newtcblisting{bibblock}{manualcode=BibTeX,listing options={style=bibcode}}
 
 \newcommand{\tryit}[2]{\begin{tcolorbox}[colback=codepaper,colframe=pine,
   boxrule=0pt,borderline west={2pt}{0pt}{pine},arc=1pt]
   {\heiti\color{pine}#1}\quad #2\end{tcolorbox}}
-\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.2/sysuthesis-online.zip}
+\newcommand{\projecturl}{https://github.com/sysuthesis/thesis/releases/download/v1.3.0-beta.3/sysuthesis-online.zip}
 \input{charts/style}
 \newcommand{\chartpage}[6]{%
   \topic{#3}\noindent\file{charts/#2.tex}\quad #4\par

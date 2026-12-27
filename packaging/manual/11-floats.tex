@@ -93,6 +93,7 @@
 \includegraphics[width=\linewidth]{figures/morning.pdf}
 \end{latexblock}
 \tryit{出现上下两行？}{检查两幅子图之间是否误留空行，再确认总宽度与间距之和没有超过正文宽度。}
+\begingroup\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.12}
 \topic{合并表头与单元格}
 \sub{用两行表头说明指标}
 第一行把三个时点合并成一个标题，第二行逐个列出时刻。首列跨两行需要在导言区加载 \verb|\usepackage{multirow}|。
@@ -117,3 +118,4 @@
 \sub{从列数排查报错}
 列声明中共有四列。第二行虽然第一格被上一行占用，仍要保留行首的分隔符。跨列表头占三列，局部横线相应覆盖第 2 至第 4 列。
 \tryit{动手改一次}{增加 21 点一列。同步修改列声明、合并列数、横线范围、时间表头和两行数据。完成后应有五列。}
+\endgroup
